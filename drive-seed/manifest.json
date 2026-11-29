@@ -441,7 +441,7 @@
       "title": "Skill — task (plan and task an epic)",
       "type": "DOCUMENT",
       "parent": "skills",
-      "content": "skills/task.md"
+      "content": "../.claude/skills/task/SKILL.md"
     },
     {
       "ref": "skillTaskPlanTemplate",
@@ -465,7 +465,7 @@
       "title": "Skill — pr (PageSpace-linked pull requests)",
       "type": "DOCUMENT",
       "parent": "skills",
-      "content": "skills/pr.md"
+      "content": "../.claude/skills/pr/SKILL.md"
     },
     {
       "ref": "skillReview",
@@ -473,7 +473,7 @@
       "title": "Skill — review (PageSpace-recorded reviews)",
       "type": "DOCUMENT",
       "parent": "skills",
-      "content": "skills/review.md"
+      "content": "../.claude/skills/review/SKILL.md"
     },
     {
       "ref": "skillHandoff",
@@ -481,7 +481,7 @@
       "title": "Skill — handoff (one-step builder handoff)",
       "type": "DOCUMENT",
       "parent": "skills",
-      "content": "skills/handoff.md"
+      "content": "../.claude/skills/handoff/SKILL.md"
     },
     {
       "ref": "skillTriage",
@@ -489,7 +489,7 @@
       "title": "Skill — triage (PR review comments)",
       "type": "DOCUMENT",
       "parent": "skills",
-      "content": "skills/triage.md"
+      "content": "../.claude/skills/triage/SKILL.md"
     },
 
     {
