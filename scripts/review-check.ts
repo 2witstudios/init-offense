@@ -1,7 +1,6 @@
 #!/usr/bin/env bun
 /**
  * bun review:check <recordPageId> --pr <n> [--sha <sha>] [--dispatch]
- * (ISSUE-122)
  *
  * Runs the exact `verifyReviewRecord` decision the review-record GitHub
  * check runs, against a specific record page and the PR's live head SHA and
@@ -20,6 +19,7 @@ import { loadProjectConfig } from './project-config';
 import {
   declaredBuilder,
   linkedPageIds,
+  loadRiskTiers,
   reviewRules,
   verifyReviewRecord,
   type PullRequest,
@@ -91,7 +91,7 @@ export async function main(
     readonly dispatch: boolean;
   },
 ): Promise<number> {
-  const rules = reviewRules(loadProjectConfig());
+  const rules = reviewRules(loadProjectConfig(), loadRiskTiers());
   const fetched = fetchPullRequest(repository, args.pr);
   const pr: PullRequest = args.sha
     ? { ...fetched.pr, headSha: args.sha }

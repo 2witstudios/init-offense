@@ -12,6 +12,10 @@ export const rules: ReviewRules = {
   driveId: 'drivexxxxxxxxxxxxxxxxxxx',
   apiUrl: 'https://pagespace.ai',
   integrationCommand: 'bun test:integration',
+  riskTiers: {
+    routine: ['apps/web/src/features/**', 'apps/web/e2e/**'],
+    protectedWithin: ['**/auth/**'],
+  },
 };
 
 /** `verifyReviewRecord` under the fake rules. */
