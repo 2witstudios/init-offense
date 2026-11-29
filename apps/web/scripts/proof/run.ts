@@ -60,9 +60,10 @@ if ('error' in parsed) {
   process.exit(2);
 }
 await mkdir(parsed.out, { recursive: true });
-const browser = await chromium.launch({
-  executablePath: process.env.PROOF_CHROMIUM_PATH,
-});
+const chromiumPath = process.env.PROOF_CHROMIUM_PATH;
+const browser = await chromium.launch(
+  chromiumPath ? { executablePath: chromiumPath } : {},
+);
 const queue = parsed.paths.map((path) => new URL(path, parsed.base).href);
 const seen = new Set(queue);
 let failed = false;

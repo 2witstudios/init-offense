@@ -53,6 +53,15 @@ PASS, FAIL, NOT RUN and cached results truthfully; no label or reviewer assertio
 can grant a documentation exemption for mixed, instruction or unknown changes.
 Do not rerun unchanged expensive failures merely to reproduce a known blocker.
 
+A change confined to the routine paths in `policy/risk-tiers.json` passes
+review-record on the required checks alone and needs no record; one written
+anyway is still binding.
+
+A finding that has come up before is not only fixed: file a task to add the
+lint rule, type or API that makes the mistake impossible, and name it in the
+record. Do not ask for a new sentence in a document where a check can hold
+the rule.
+
 ## Record and continuation
 
 Publish records in the project's Reviews folder, mentioning tasks, prompt and
