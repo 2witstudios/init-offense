@@ -37,7 +37,7 @@ const cutoff = (now: string, windowMs: number) => {
 };
 
 /**
- * The retention policy (ISSUE-8 AC5), one row per store. The database
+ * The retention policy, one row per store. The database
  * cutoffs come from the injected clock; Redis scores by its own `TIME`
  * (ADR 0033 §1.1), so its sweep takes no cutoff.
  */
@@ -57,7 +57,7 @@ export function retentionTargets({
   };
 }): readonly RetentionTarget[] {
   return [
-    /** AUTH-7.5a: expired rows are kept for a 24-hour grace before deletion. */
+    /** Expired rows are kept for a 24-hour grace before deletion. */
     {
       name: 'retention.verification',
       batchSize: 500,
@@ -69,7 +69,7 @@ export function retentionTargets({
         }),
     },
     /**
-     * RT-2.2: the delivery log is kept 24 hours. Batches are smaller than
+     * The delivery log is kept 24 hours. Batches are smaller than
      * the others because the outbox is write-heavy (every announced write
      * inserts a row) and each delete batch is its own autocommitted
      * statement whose duration holds back `pg_snapshot_xmin` for the whole
@@ -91,7 +91,7 @@ export function retentionTargets({
         }),
     },
     /**
-     * AUTH-7.5: a session is deleted the instant it is revoked
+     * A session is deleted the instant it is revoked
      * (`revokeOtherSessions`, `revokeSessionUnlessAddressHeld`), so this
      * sweep only ever finds sessions that ran to their own `expires_at` and
      * were never signed out of; it keeps the same 24-hour grace as
@@ -147,7 +147,7 @@ export function retentionTargets({
 }
 
 /**
- * The one bounded, idempotent retention sweep (ISSUE-8 AC5): each target in
+ * The one bounded, idempotent retention sweep: each target in
  * turn, in batches of its `batchSize` until a short batch or its
  * `maxBatches`, with one clock reading per run. A failing target is logged
  * and the sweep moves to the next, so one broken store never stops the
@@ -237,8 +237,7 @@ export function startRetentionSweep({
   /** Also sweep once now: processes restarted more often than hourly still prune. */
   readonly runOnStart?: boolean;
   /**
-   * Resolves true once the start-up run's dependencies are reachable
-   * (ISSUE-146): a freshly started Fly machine's Redis connection is not
+   * Resolves true once the start-up run's dependencies are reachable: a freshly started Fly machine's Redis connection is not
    * necessarily ready the instant this process starts listening, so
    * `runOnStart`'s one run waits here instead of logging a spurious
    * `retention.sweep.failed` on every cold boot. Resolving false or

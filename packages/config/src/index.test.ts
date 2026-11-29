@@ -75,4 +75,4 @@ describe('configuration', () => {
   });
 });
 // Authentication configuration has its own suite: auth-config.test.ts.
-// OPS_PROBE_TOKEN (AUTH-7.7) has its own suite: ops-probe-token.test.ts.
+// OPS_PROBE_TOKEN has its own suite: ops-probe-token.test.ts.

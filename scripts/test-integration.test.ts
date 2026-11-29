@@ -105,7 +105,7 @@ describe('running the suites', () => {
   });
 
   test("runs one workspace's suites at a time, never two against the shared test database", () => {
-    // ISSUE-61, ISSUE-100: @acme/db's out-of-order proof holds transaction
+    // @acme/db's out-of-order proof holds transaction
     // A open on outbox while it inserts B; @acme/web's fixtures CREATE
     // TRIGGER on outbox and session. Run side by side on one database, the
     // queued trigger waits on A and B's insert waits on the trigger: a lock

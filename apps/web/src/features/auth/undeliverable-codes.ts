@@ -11,7 +11,7 @@ export const EMAIL_UNDELIVERABLE = 'EMAIL_UNDELIVERABLE';
 /**
  * The address on file cannot receive the email-change approval, so the
  * change cannot be approved by email. Picking another new address would
- * not help (ISSUE-113).
+ * not help.
  */
 export const CURRENT_EMAIL_UNDELIVERABLE = 'CURRENT_EMAIL_UNDELIVERABLE';
 

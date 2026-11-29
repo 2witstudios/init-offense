@@ -13,7 +13,7 @@ const LIMITER_UNAVAILABLE = {
 } as const;
 
 /**
- * ISSUE-199: during a Redis outage `/api/ops/alerts` answers 200 with a
+ * During a Redis outage `/api/ops/alerts` answers 200 with a
  * snapshot marked `redisState: "unreachable"`, having evaluated only
  * `limiter_unavailable`. The probe must post that whether or not readiness
  * passes, as it did when the endpoint answered 500.

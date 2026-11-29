@@ -68,7 +68,7 @@ export function findFlyReleaseCommandProblem(
 }
 
 /**
- * ISSUE-102: Fly secrets are app-wide, and a release command inherits them,
+ * Fly secrets are app-wide, and a release command inherits them,
  * so the web app migrating in its own release would need the owner
  * credential on every web machine. Only the migrator app releases.
  */
@@ -79,7 +79,7 @@ export function findWebReleaseCommandProblem(flyToml: string): string | null {
 }
 
 /**
- * ISSUE-102: the migrator app holds the owner credential, so it must never
+ * The migrator app holds the owner credential, so it must never
  * boot a machine of its own: no services and no process groups, leaving
  * the release command's temporary machine as the only one.
  */
@@ -96,7 +96,7 @@ export function findMigratorAppProblem(migratorToml: string): string | null {
 }
 
 /**
- * ISSUE-102: the workflow deploys the migrator app, creating no machines,
+ * The workflow deploys the migrator app, creating no machines,
  * before the web app, so a failed migration stops the web release as Fly's
  * own release_command did.
  */
@@ -114,7 +114,7 @@ export function findWorkflowMigrationOrderProblem(
 }
 
 /**
- * ISSUE-39: DATABASE_URL (`acme_web`) and MIGRATION_DATABASE_URL (the
+ * DATABASE_URL (`acme_web`) and MIGRATION_DATABASE_URL (the
  * owner) are Fly secrets, in different apps (ADR 0041). Fly configs are
  * committed, so their [env] tables must never carry either.
  */
@@ -133,7 +133,7 @@ export function findFlyDatabaseSecretProblem(
 }
 
 /**
- * ISSUE-39: the release command migrates through the validated migration
+ * The release command migrates through the validated migration
  * credential, never by reading the runtime DATABASE_URL itself.
  */
 export function findMigrationCredentialProblem(
@@ -147,7 +147,7 @@ export function findMigrationCredentialProblem(
 }
 
 /**
- * Owner decision DEC-40 (ISSUE-175): the staging web app is always on.
+ * Owner decision the staging web app is always on.
  * fly-proxy never stops its machine for idleness and keeps one running.
  */
 export function findAlwaysOnProblem(flyToml: string): string | null {
@@ -165,7 +165,7 @@ export function findAlwaysOnProblem(flyToml: string): string | null {
 const KILL_TIMEOUT_MARGIN_S = 10;
 
 /**
- * ISSUE-214: Fly sends kill_signal and SIGKILLs a machine that has not
+ * Fly sends kill_signal and SIGKILLs a machine that has not
  * exited kill_timeout later (default 5 s). The server drains for up to
  * SHUTDOWN_DRAIN_DEADLINE_MS (apps/web/src/server/shutdown-budget.ts) and
  * then forces its own exit, so kill_timeout, a top-level key in seconds or
@@ -202,7 +202,7 @@ export function findKillTimeoutProblem(input: {
     : `fly.toml kill_timeout must be at least ${required} s (the ${drainSeconds} s shutdown drain plus ${KILL_TIMEOUT_MARGIN_S} s margin); Fly SIGKILLs a machine that has not exited by then (ISSUE-214)`;
 }
 
-/** The alert probe and the Incidents poster it spawns (ISSUE-225). */
+/** The alert probe and the Incidents poster it spawns. */
 const PROBE_ENTRIES = [
   'scripts/auth-alert-probe.ts',
   'scripts/notify-drive.ts',
@@ -252,7 +252,7 @@ function runtimeSpecifiers(path: string, source: string): string[] {
 }
 
 /**
- * ISSUE-225: the AUTH-7.7 probe and notify-drive must run with nothing
+ * The probe and notify-drive must run with nothing
  * installed, so a registry outage can never stop the probe from posting.
  * Walks their runtime import graph from the repository root (`read` takes
  * a root-relative path) and reports every bare package specifier and every
@@ -292,7 +292,7 @@ export function findProbeImportProblems(
 }
 
 /**
- * ISSUE-225: `auth-alerts.yml` installs nothing and runs the probe with
+ * `auth-alerts.yml` installs nothing and runs the probe with
  * `--no-install`, so nothing is ever fetched from the registry; its Bun
  * comes from `.bun-version`.
  */

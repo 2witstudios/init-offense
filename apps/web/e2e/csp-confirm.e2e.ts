@@ -8,8 +8,8 @@ import {
 import { watchCspViolations } from './support/csp';
 
 /**
- * AUTH-4.7's CSP proofs, split from csp.e2e.ts so they run on every
- * Playwright project (ISSUE-166's fourth criterion): the home page CSP test
+ * The CSP proofs, split from csp.e2e.ts so they run on every
+ * Playwright project (the fourth criterion): the home page CSP test
  * stays chromium-only, but the confirm and email-change pages' nonce and
  * violation-free rendering must hold on every engine, since Firefox and
  * WebKit enforce style-src nonces themselves.

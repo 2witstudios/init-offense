@@ -14,18 +14,17 @@ import { emailedLinkIdentifier } from '../src/features/auth/emailed-link-token';
 import { requireTestServices } from '@acme/config';
 
 /**
- * ISSUE-99 (AUTH-5.6: revoke outstanding old-address auth links): a sign-in
+ * A sign-in
  * link mailed to the old address before an email change completes must stop
  * working once the change completes. Before this, the completion only
  * switched the address, so the old link, redeemed afterwards, found no
  * account at the old address and signed up a brand-new one there.
  *
- * ISSUE-103: Better Auth 1.7.5's `/magic-link/verify` consumes the link,
+ * Better Auth 1.7.5's `/magic-link/verify` consumes the link,
  * looks the account up by email and inserts the session in separate
  * statements. A sign-in to the old address whose lookup lands before the
  * address switch commits, but whose session insert lands after the change's
- * revoke-all commits, is ordered after the revoke by the user-row lock
- * (ISSUE-22) and so survived it, still authenticated on the account that
+ * revoke-all commits, is ordered after the revoke by the user-row lock and so survived it, still authenticated on the account that
  * has moved away from the address it proved.
  */
 requireTestServices(process.env);
@@ -162,8 +161,7 @@ describe('ISSUE-99 an email change revokes the old address sign-in links', () =>
   });
 });
 
-// Advisory locks are per database, and every run has a database of its own
-// (ISSUE-238), so this key only needs to be distinct from any other
+// Advisory locks are per database, and every run has a database of its own, so this key only needs to be distinct from any other
 // advisory lock this codebase takes on the same connection.
 const INSERT_GATE_KEY = 103_001;
 
@@ -177,7 +175,7 @@ const sessionsOf = (userId: string) =>
  * account still holds `email`, until the test's advisory lock is released.
  * It fires after Better Auth has consumed the link and found the account,
  * and before the insert takes its foreign-key lock on the user row, so the
- * sign-in waits at exactly the point ISSUE-103 names. The email change's
+ * sign-in waits at exactly that point. The email change's
  * own session is inserted after the address switch and never waits.
  */
 const gateSessionInserts = async (userId: string, email: string) => {

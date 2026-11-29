@@ -1,5 +1,5 @@
 /**
- * The one piece of playwright-core the stall evidence uses (ISSUE-279): the
+ * The one piece of playwright-core the stall evidence uses: the
  * `debug` instance behind its DEBUG=pw:* logging, exported by the package
  * as `playwright-core/lib/utilsBundle` and shipped without types. Enabling
  * `pw:protocol` on it is how Playwright's own protocol log is switched on.

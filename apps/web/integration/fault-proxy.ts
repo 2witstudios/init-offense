@@ -7,7 +7,7 @@ import { testDatabaseUrl, testRedisUrl, type TestApp } from './fixtures';
 
 /**
  * A pausable TCP relay in front of a real service (PostgreSQL or Redis),
- * for AUTH-6.7 AC3: the shared local stack (ADR 0034) can never be stopped
+ * for the shared local stack (ADR 0034) can never be stopped
  * or reconfigured, so an outage-and-recovery proof needs a controllable
  * point of failure this checkout owns instead. `pause()` refuses new
  * connections and terminates every connection currently open through the
@@ -21,7 +21,7 @@ export type FaultProxy = {
   pause(): void;
   /**
    * Keeps every connection open but relays nothing in either direction: a
-   * dependency that stops answering rather than refusing (ISSUE-208). A
+   * dependency that stops answering rather than refusing. A
    * stalled connection has lost bytes, so it is not usable after resume.
    */
   stall(): void;

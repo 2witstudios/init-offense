@@ -5,7 +5,7 @@ import ts from 'typescript';
 import { bypassToken } from './runtime-role-gate-bypass';
 
 /**
- * ISSUE-39, ISSUE-193, ISSUE-206, ISSUE-218: production start-up refuses a
+ * Production start-up refuses a
  * DATABASE_URL role that can create or alter schema objects before Next
  * prepares, and no request reaches Next before both finish. That ordering
  * lives in startProductionServer (apps/web/src/server/listen-first.ts,
@@ -13,17 +13,15 @@ import { bypassToken } from './runtime-role-gate-bypass';
  * relative imports and every symbol through aliases and re-exports, so
  * comments and formatting never matter and no alias, shim, `.call`,
  * optional or second call slips past a text match. start.ts must:
- * - parse without a syntax error, and resolve every import (ISSUE-221);
+ * - parse without a syntax error, and resolve every import;
  * - never compose, prepare, listen, require, eval or import dynamically
- *   on its own, by any access form: `.`, `['…']` or destructuring
- *   (ISSUE-222, ISSUE-224). The host's require binding (a call or value
+ *   on its own, by any access form: `.`, `['…']` or destructuring. The host's require binding (a call or value
  *   reference to a require with no non-ambient declaration), any read of a
  *   `require` member off any owner, an import equals or a require-named
  *   import is refused; a key, interface member or local declared with
- *   that name is not (ISSUE-227, ISSUE-235). Any identifier or member
- *   named createRequire is refused, however it is imported or reached
- *   (ISSUE-239). eval and Function are refused as bare globals, as members
- *   off any owner and as destructured keys (ISSUE-240). Module's loader
+ *   that name is not. Any identifier or member
+ *   named createRequire is refused, however it is imported or reached. eval and Function are refused as bare globals, as members
+ *   off any owner and as destructured keys. Module's loader
  *   entry points (`_load`, `_resolveFilename`, `_compile`, `wrap`,
  *   `_extensions`, `_cache`, `runMain`, `register`, `registerHooks`,
  *   `Module` and the other underscore internals) are refused when they
@@ -31,31 +29,29 @@ import { bypassToken } from './runtime-role-gate-bypass';
  *   destructured key or import of it, through aliases, re-export shims,
  *   const aliases, `new Module(...)`, `Module.prototype` or a
  *   `getBuiltinModule` result. A local, field or key with the same name,
- *   or a type-only import, passes (ISSUE-258, ISSUE-262). Any
+ *   or a type-only import, passes. Any
  *   `getBuiltinModule` read or import, any non-type import or re-export
  *   of `vm` / `node:vm`, a destructured `constructor` key, and a
  *   `.constructor` value that is invoked (called or new'd, directly or
  *   through a variable invoked later in the file: Function from any
  *   function) is refused; a `.constructor` read that is never invoked,
- *   such as `err.constructor.name`, passes (ISSUE-263, ISSUE-266).
+ *   such as `err.constructor.name`, passes.
  *   Resolution sees through parentheses, commas, conditionals and
- *   `&&` / `||` / `??`, checking every operand that can yield the value
- *   (ISSUE-267). The same holds for every relative
- *   module start.ts loads, outside listen-first.ts's own imports
- *   (ISSUE-228);
+ *   `&&` / `||` / `??`, checking every operand that can yield the value. The same holds for every relative
+ *   module start.ts loads, outside listen-first.ts's own imports;
  * - import startProductionServer, unaliased, from ./listen-first;
  * - be the only module that references it (so no side-effect import can
  *   start a second server), exactly once, as the direct callee of the one
- *   call (ISSUE-224);
+ *   call;
  * - pass that call one object literal that sets refuseRole once, by a
  *   plain key, with no spread or computed key;
  * - set it to `() => refuseSchemaAlteringRole(app, 'acme_web')`, where
  *   refuseSchemaAlteringRole is @acme/db's import, not a local or shadow,
- *   and used nowhere else (ISSUE-223);
+ *   and used nowhere else;
  * - await the `started` the call returns.
  * `files` overlays repository-relative paths (a test's shim module).
  *
- * This contract is fixed (ISSUE-263): anything the gate cannot see is a
+ * This contract is fixed: anything the gate cannot see is a
  * documented limit below, not a reason for another round. What it cannot
  * see, each a way to start a second, unguarded server it would pass:
  * - names built at runtime: computed members (`globalThis['ev' + 'al']`,
@@ -67,7 +63,7 @@ import { bypassToken } from './runtime-role-gate-bypass';
  *   later, or anything else that is not an import, alias, const,
  *   destructure, member, `new` or `getBuiltinModule` of it;
  * - a `.constructor` value that is invoked, but not as the direct callee
- *   of a call or `new` (ISSUE-268): passed as an argument (to a function
+ *   of a call or `new`: passed as an argument (to a function
  *   that calls it, or to `Reflect.apply` / `Reflect.construct`); the owner
  *   of a member (`fn.constructor.call(null, src)`, `.apply(...)`,
  *   `.bind(null)(src)`) or the tag of a template (``fn.constructor`src` ``);
@@ -124,7 +120,7 @@ export function findRuntimeRoleGateProblem(
 }
 
 /** Refuses a start.ts that does not parse, naming TypeScript's first
- * syntax diagnostic: a recovered parse must never pass (ISSUE-221). */
+ * syntax diagnostic: a recovered parse must never pass. */
 const unparsed = (start: ts.SourceFile, diagnostic: ts.Diagnostic) =>
   `start.ts does not parse: ${ts.flattenDiagnosticMessageText(diagnostic.messageText, ' ')} (line ${
     start.getLineAndCharacterOfPosition(diagnostic.start ?? 0).line + 1
@@ -321,7 +317,7 @@ const reachingModules = (program: ts.Program): ts.SourceFile[] => {
 
 /** Every relative module in the program other than start.ts and the
  * modules listen-first.ts itself imports, which own the one listen and
- * prepare (ISSUE-228). */
+ * prepare. */
 const loadedModules = (program: ts.Program): ts.SourceFile[] => {
   const files = program.getSourceFiles();
   const gate = new Set<string>();
@@ -440,7 +436,7 @@ const realSources = new Map<string, ts.SourceFile>();
  * against the repository or `files` and package imports left out of the
  * program: only symbols reachable through relative modules matter here.
  * Every start.ts import must still resolve, a package one by TypeScript's
- * own module resolution, or the gate fails closed (ISSUE-221).
+ * own module resolution, or the gate fails closed.
  */
 const startProgram = (
   startTs: string,

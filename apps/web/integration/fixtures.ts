@@ -19,7 +19,7 @@ import { authTestEnv } from '../src/features/auth/auth-server.test-support';
 import { createMailbox, removeMailRecords } from './mailbox';
 
 /**
- * The one fixture module for the web integration suites (ISSUE-11): the
+ * The one fixture module for the web integration suites: the
  * test environment, the app a suite builds for itself, the accounts it
  * creates, their cleanup and their row counts. Suites that drive the REAL
  * route handlers (`/api/auth/[...all]`, `/auth/confirm`, the Resend webhook)
@@ -46,7 +46,7 @@ const CLIENT_SPACE = CLIENT_NETWORKS * 254;
  * Fresh client identities, as the ingress would stamp them, from the
  * benchmarking range. Each call is a new address, and consecutive calls are
  * in different /24s, so a suite's clients are independent of the per-/24
- * magic-link limit (AUTH-3.10) as well as the per-address one. The sequence
+ * magic-link limit as well as the per-address one. The sequence
  * refuses to repeat rather than wrap into an address a limit already
  * counted.
  */
@@ -110,7 +110,7 @@ export function createTestApp(
     clock: systemClock,
     ids: systemId,
     logDestination: { write: (line) => logLines.push(line) },
-    // ISSUE-237: no key the app writes can be immortal or outlive a run.
+    // No key the app writes can be immortal or outlive a run.
     redisClient: createBoundedTestClient(testRedisUrl),
     ...(afterResponseLimits ? { afterResponseLimits } : {}),
   });
@@ -146,7 +146,7 @@ export function createTestApp(
     });
   /** Removes exactly the keys this suite created in its own namespace. */
   // One UNLINK per SCAN page: a DEL per key overran the 30 s teardown for
-  // the ~12,000 keys the global-day ceiling suite leaves (ISSUE-192).
+  // the ~12,000 keys the global-day ceiling suite leaves.
   const clearRedisNamespace = async () => {
     const client = openTestRedis(testRedisUrl);
     await deleteNamespace(client, redisNamespace).finally(() => client.close());
@@ -349,7 +349,7 @@ export const counts = (account: Account): Promise<AccountCounts> =>
 
 /**
  * Removes exactly these accounts' records over one connection: the outbox
- * rows on their inbox topics (a session revoke appends one; ISSUE-192), the
+ * rows on their inbox topics (a session revoke appends one), the
  * users (sessions, accounts and passkeys cascade) and the verification rows
  * containing any of `markers` (by default the accounts' emails; a caller
  * whose emails all share a unique marker passes that, one scan instead of

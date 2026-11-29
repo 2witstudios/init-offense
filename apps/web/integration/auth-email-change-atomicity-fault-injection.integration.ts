@@ -6,12 +6,12 @@ import { cookieHeader, userIdOf } from './fixtures';
 import { requireTestServices } from '@acme/config';
 
 /**
- * ISSUE-23: the after-hook revoke-other-sessions failure path on
+ * The after-hook revoke-other-sessions failure path on
  * /verify-email was previously proven only by a rejecting stub
  * (revoke-others-on-verify-email.test.ts) or a fake handler that set the
  * header directly (confirm-email.test.ts). This forces a real database
  * fault into a live /verify-email redemption, through the confirm page
- * (per ISSUE-3 AC4), the same real-fault technique
+ * the same real-fault technique
  * auth-session-revoked-outbox.integration.ts uses: a topic-scoped
  * `BEFORE INSERT` trigger is a genuine Postgres-level failure of the exact
  * statement `appendOutboxEvent` issues, never a stub of the function under

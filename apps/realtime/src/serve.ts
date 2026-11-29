@@ -10,7 +10,7 @@ import {
 
 /**
  * Wires startup order (ADR 0032 §2) around `Bun.serve`: production first
- * refuses a schema-altering role (ISSUE-101), then `startOutboxDrain` is
+ * refuses a schema-altering role, then `startOutboxDrain` is
  * awaited (LISTEN, then the high-water mark), and only then does
  * `Bun.serve` accept sockets, with the drain loop's own cursor wired into
  * readiness as `outbox` (ADR 0031/0032's "delivery lag exposed for
@@ -35,16 +35,16 @@ export async function serveRealtime({
   readonly pollIntervalMs?: number;
   readonly timers?: IntervalTimers;
   readonly onQuery?: () => void;
-  /** Test seam only (RT-2.3b-f1 criterion 2): observes a reconnect independent of database content or other listeners' traffic. */
+  /** Test seam only: observes a reconnect independent of database content or other listeners' traffic. */
   readonly onListenWake?: () => void;
-  /** Test seam only (RT-2.3b review finding 2): proves sockets are never accepted before `startOutboxDrain` resolves. */
+  /** Test seam only: proves sockets are never accepted before `startOutboxDrain` resolves. */
   readonly serve?: typeof Bun.serve;
 }): Promise<{
   readonly server: ReturnType<typeof Bun.serve>;
   readonly drain: OutboxDrainControl;
 }> {
   // Production refuses a DATABASE_URL role that could create or alter schema
-  // objects before LISTEN or any socket is accepted (ISSUE-101).
+  // objects before LISTEN or any socket is accepted.
   await refuseSchemaAlteringRole(resources, 'acme_realtime');
   const drain = await startOutboxDrain({
     database: resources.database,

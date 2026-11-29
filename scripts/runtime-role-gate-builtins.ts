@@ -3,9 +3,8 @@ import ts from 'typescript';
 // Builtin loaders start.ts, and every module it loads, must never reach
 // (scripts/runtime-role-gate.ts): Module's internals, resolved to the real
 // `module` / `node:module` value binding rather than matched by name, so a
-// local `_cache` or a type-only import passes (ISSUE-258, ISSUE-262);
-// `vm` / `node:vm`; and Function reached through any `.constructor`
-// (ISSUE-263).
+// local `_cache` or a type-only import passes;
+// `vm` / `node:vm`; and Function reached through any `.constructor`.
 
 /** Module's loader entry points: each loads, resolves, compiles or hooks
  * code. In Bun 1.4.2 `_load` returns undefined, but `_compile` runs source
@@ -201,7 +200,7 @@ const resolvesToNodeModule = (
 
 /** The operands whose value an expression can yield: the right side of a
  * comma, both branches of a conditional, both sides of `&&`, `||` and
- * `??` (ISSUE-267). Undefined for any other expression. */
+ * `??`. Undefined for any other expression. */
 const yieldedOperands = (
   node: ts.Node,
 ): readonly ts.Expression[] | undefined => {
@@ -248,7 +247,7 @@ const isInvoked = (node: ts.Node) => {
  * called or new'd directly, or through a variable that is invoked later
  * in the same file. A destructured `constructor` key is always refused. A
  * read that is never invoked (`err.constructor.name`,
- * `v.constructor === Object`, `this.constructor`) passes (ISSUE-266). */
+ * `v.constructor === Object`, `this.constructor`) passes. */
 const constructorBypass = (checker: ts.TypeChecker, node: ts.Node) => {
   if (ts.isBindingElement(node)) return true;
   if (isInvoked(node)) return true;

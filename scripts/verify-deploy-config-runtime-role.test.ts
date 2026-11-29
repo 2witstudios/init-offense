@@ -2,11 +2,11 @@ import { setupRitewayBun } from 'riteway/bun';
 
 setupRitewayBun();
 
-// The start.ts runtime-role gate (ISSUE-39): start-up runs only through
-// startProductionServer (ISSUE-193), with exactly one @acme/db refusal
-// that nothing can duplicate, override or replace (ISSUE-206), read from the
+// The start.ts runtime-role gate: start-up runs only through
+// startProductionServer, with exactly one @acme/db refusal
+// that nothing can duplicate, override or replace, read from the
 // TypeScript AST with symbols resolved through aliases and re-exports, so
-// comments and formatting never matter (ISSUE-218).
+// comments and formatting never matter.
 import {
   append,
   bypass,
@@ -81,7 +81,7 @@ const harmless: readonly Row[] = [
 ];
 
 const refused: readonly Row[] = [
-  // ISSUE-193: start-up only through startProductionServer.
+  // Start-up only through startProductionServer.
   {
     shape: "ISSUE-193 review: Next's handler handed to createProductionServer",
     startTs: append(
@@ -114,7 +114,7 @@ const refused: readonly Row[] = [
     startTs: edit('await started;\n', ''),
     expected: MISSING,
   },
-  // ISSUE-206: the builder's six shapes.
+  // The builder's six shapes.
   {
     shape: 'ISSUE-206 review: a second call with a no-op refuseRole',
     startTs: append(
@@ -157,7 +157,7 @@ const refused: readonly Row[] = [
     },
     expected: NOT_FROM_DB,
   },
-  // ISSUE-218: the review's missed shapes.
+  // The review's missed shapes.
   {
     shape: 'ISSUE-218 review: an aliased import and an aliased second call',
     startTs: append(
@@ -218,7 +218,7 @@ const refused: readonly Row[] = [
     ),
     expected: OVERRIDDEN,
   },
-  // Shapes the ISSUE-206 review found caught, kept caught.
+  // Shapes the review found caught, kept caught.
   {
     shape: 'refuseRole through a shorthand variable',
     startTs: edit(REFUSAL, '  refuseRole,\n').replace(

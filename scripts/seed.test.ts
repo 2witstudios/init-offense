@@ -3,7 +3,7 @@ import { assert, describe, setupRitewayBun, test } from 'riteway/bun';
 setupRitewayBun();
 
 /**
- * ISSUE-8 AC4: `bun db:seed` writes dev and demo content only through
+ * `bun db:seed` writes dev and demo content only through
  * `@acme/db`'s adapter operations. The seed's behaviour is proven against
  * PostgreSQL by `packages/db/integration/seed.integration.test.ts`; this
  * guards the one rule a behaviour test cannot see, that the script holds no

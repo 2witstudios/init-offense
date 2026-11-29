@@ -8,7 +8,7 @@ import { builtinBypass } from './runtime-role-gate-builtins';
 // (Module internals, vm, .constructor) are in runtime-role-gate-builtins.ts.
 
 /** Members start.ts must never touch itself, by any access form and off
- * any owner (ISSUE-224, ISSUE-239, ISSUE-240, ISSUE-258). */
+ * any owner. */
 const BYPASS_MEMBERS = new Map<string, string>([
   ['listen', '.listen('],
   ['prepare', 'nextApp.prepare('],
@@ -19,8 +19,7 @@ const BYPASS_MEMBERS = new Map<string, string>([
 ]);
 
 /** A module-loading or gate-bypassing step start.ts must never take
- * itself, as the token it reports (ISSUE-193, ISSUE-222, ISSUE-224,
- * ISSUE-227, ISSUE-228). */
+ * itself, as the token it reports. */
 export const bypassToken = (
   checker: ts.TypeChecker,
   node: ts.Node,
@@ -59,7 +58,7 @@ const identifierBypass = (
   if (node.text === 'createProductionServer') return 'createProductionServer(';
   const loader = LOADERS.get(node.text);
   // Any identifier named createRequire, as main refused: an import alias,
-  // a namespace member or a destructured key reaches it too (ISSUE-239).
+  // a namespace member or a destructured key reaches it too.
   if (node.text === 'createRequire') return 'createRequire(';
   return loader && isValueReference(node) && isGlobal(checker, node)
     ? loader
@@ -68,7 +67,7 @@ const identifierBypass = (
 
 /** Any read of a `require` member: `module.require`, `g.require` for any
  * owner, `globalThis['require']`, `import.meta.require` or
- * `const { require } = module`, as main refused (ISSUE-235). */
+ * `const { require } = module`, as main refused. */
 const requireMember = (node: ts.Node): string => {
   const owner =
     ts.isPropertyAccessExpression(node) || ts.isElementAccessExpression(node)
@@ -112,7 +111,7 @@ const isGlobal = (checker: ts.TypeChecker, node: ts.Identifier) => {
 };
 
 /** A `declare`d or `declare global` binding only describes the host's
- * own one, so it never makes require or module local (ISSUE-235). */
+ * own one, so it never makes require or module local. */
 const isAmbient = (declaration: ts.Declaration) =>
   (declaration.flags & ts.NodeFlags.Ambient) !== 0 ||
   declaration.getSourceFile().isDeclarationFile;

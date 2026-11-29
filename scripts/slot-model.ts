@@ -34,7 +34,7 @@ const {
 // Lowercase words joined by single underscores; `_test` and `_e2e` are
 // reserved so every database and namespace name maps back to one slot.
 const slotIdPattern = /^[a-z0-9]+(?:_[a-z0-9]+)*$/;
-// `_test_run_<8 hex>` names one integration run's database (ISSUE-238).
+// `_test_run_<8 hex>` names one integration run's database.
 const reservedSuffix = /_(?:test|e2e)$|_test_run_[0-9a-f]{8}$/;
 
 export const e2eRole = {

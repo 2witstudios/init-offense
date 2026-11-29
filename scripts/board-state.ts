@@ -16,7 +16,7 @@ export const MERGED_STATUS = {
 
 const TASK_TITLE = new RegExp(String.raw`^(${TASK_CODE})\s+—`);
 
-/** The task code a leaf title starts with, e.g. `RT-2.2f — Given …`. */
+/** The task code a leaf title starts with, before its dash separator. */
 export const taskCode = (title: string): string | undefined =>
   TASK_TITLE.exec(title)?.[1];
 

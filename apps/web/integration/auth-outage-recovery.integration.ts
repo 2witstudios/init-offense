@@ -10,7 +10,7 @@ import { createApp } from '../src/server/app';
 import { createRoutes } from '../src/server/routes';
 
 /**
- * AUTH-6.7 AC3: instance restart is already proven by
+ * Instance restart is already proven by
  * `auth-migration-restart.integration.ts` (a live session, passkey and
  * username all survive a real application restart against the same
  * PostgreSQL). This suite covers the leaf's remaining three dependency

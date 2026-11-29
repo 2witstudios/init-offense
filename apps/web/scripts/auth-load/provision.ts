@@ -91,7 +91,7 @@ async function enrollPasskey(
  * `sessionAccountCount` signed-in accounts for the protected-read segment,
  * `passkeyAccountCount` accounts with one pre-enrolled software passkey
  * each for the passkey-assertion segment ("using pre-enrolled load
- * credentials", AUTH-6.7 AC4). Provisioning itself is sequential per
+ * credentials"). Provisioning itself is sequential per
  * account (the mail sink is matched by address, not arrival order, so this
  * need not be as careful as the integration suites' shared-mailbox
  * ordering) but accounts are independent, so callers may run several

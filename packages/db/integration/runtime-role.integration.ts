@@ -25,7 +25,7 @@ const problemsAs = async (role: 'owner' | 'acme_web' | 'acme_realtime') => {
 };
 
 /**
- * ISSUE-39, ISSUE-101: the check web and realtime startup run in
+ * The check web and realtime startup run in
  * production, against the real catalog of the migrated test database, as
  * the migration owner and as each runtime role.
  */

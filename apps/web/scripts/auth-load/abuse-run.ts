@@ -5,7 +5,7 @@ import { simulatedClients } from './client-identity';
 import { startTwoInstances } from './two-instances';
 
 /**
- * AUTH-6.7 AC4's companion run: "Run abusive/rate-limit load separately and
+ * The companion run: "Run abusive/rate-limit load separately and
  * assert the expected 429s." The baseline run in `run.ts` never approaches
  * a shipped ceiling; this run deliberately does, against the real
  * two-instance topology, and fails loudly if the shipped limiter admits

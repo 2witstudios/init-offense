@@ -15,7 +15,7 @@ const flows = await createPasskeyFlows();
 const { recordedEvents } = flows;
 const { signUp } = flows.account;
 
-// Split from auth-passkey-ceremony.integration.ts (AUTH-5.1 enrollment
+// Split from auth-passkey-ceremony.integration.ts (enrollment
 // stays there) to keep each file under the lint's line limit.
 describe('AUTH-5.2 passkey sign-in', () => {
   test('an enrolled authenticator completes the assertion and establishes a session', async () => {

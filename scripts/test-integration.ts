@@ -63,7 +63,7 @@ export function claimsIntegrationSuite(script: string, file: string): boolean {
 type RowCounts = Readonly<Record<string, number>>;
 
 /**
- * ISSUE-192: every table a run left with more rows than it started with.
+ * Every table a run left with more rows than it started with.
  * Suites remove exactly what they create, so a table that grew is a leak:
  * leaked rows accumulate run over run and slow every later run.
  */
@@ -92,7 +92,7 @@ export const redisSweepMessage = ({
 const LEAK_NAMES_SHOWN = 10;
 
 /**
- * ISSUE-237: the lines for keys a run left with no expiry. A key that can
+ * The lines for keys a run left with no expiry. A key that can
  * never expire is a leak by definition, so the run fails and names them.
  */
 export const redisLeakMessages = (immortal: readonly string[]): string[] =>
@@ -183,7 +183,7 @@ if (import.meta.main) {
   }
   const { files, rest } = withSelectedSuites(suites, process.argv.slice(2));
   const { databaseUrl, redisUrl } = requireTestSlotServices(process.env);
-  // ISSUE-237: whatever a crashed, killed or timed-out run left in this
+  // Whatever a crashed, killed or timed-out run left in this
   // slot's test Redis database goes first, so no run pays for an earlier one.
   const sweptMessage = redisSweepMessage(
     await withRedis(redisUrl, (client) =>
@@ -194,7 +194,7 @@ if (import.meta.main) {
     ),
   );
   if (sweptMessage) process.stderr.write(`${sweptMessage}\n`);
-  // ISSUE-238: the suites run against a database made for this run and
+  // The suites run against a database made for this run and
   // dropped after it, so nothing they write can outlive the run.
   const code = await withRunDatabase({
     slotDatabaseUrl: databaseUrl,

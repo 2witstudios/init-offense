@@ -2,7 +2,7 @@ import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 
 /**
- * AUTH-6.1: the e2e wrapper (apps/web/e2e/support/server.ts) adds a mail
+ * The e2e wrapper (apps/web/e2e/support/server.ts) adds a mail
  * capture and a reset endpoint around the production server; nothing under
  * apps/web/src imports it, so none of its markers should ever reach the
  * release artifact. This gate proves that by scanning the actual Next
@@ -21,7 +21,7 @@ export const FORBIDDEN_ARTIFACT_MARKERS = [
 const FORBIDDEN_ROUTE_PATHS = ['/mails', '/reset'] as const;
 
 /**
- * AUTH-6.3: server-only secret configuration must never reach the
+ * Server-only secret configuration must never reach the
  * browser-shipped bundle. `static/` is the one subtree Next actually serves
  * to the client (server chunks and route manifests live elsewhere in the
  * same build directory and are expected to reference server-only config);

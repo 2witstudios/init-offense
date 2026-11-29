@@ -10,7 +10,7 @@ export type MovedOn = { readonly next: string };
  * 16 fetch `to` from the public origin with the browser's cookies, to inline
  * the next page (`createRedirectRenderResult` in
  * next/dist/server/app-render/action-handler.js), and log a raw TypeError
- * when that fails (ISSUE-80). Next marks a scripted call with its
+ * when that fails. Next marks a scripted call with its
  * `Next-Action` header, which a native form post never carries.
  */
 export function moveOn(incoming: Headers, to: string): MovedOn {

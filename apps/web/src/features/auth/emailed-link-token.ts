@@ -1,7 +1,7 @@
 import { createHash } from 'node:crypto';
 
 /**
- * The zero-trust model every emailed link follows (ISSUE-2, ADR 0025): the
+ * The zero-trust model every emailed link follows (ADR 0025): the
  * link carries only an opaque CSPRNG token; the server stores its SHA3-256
  * digest keyed by purpose, with the subject in the row's value and its
  * expiry, and consumes it atomically once. Nothing about the account or the

@@ -6,7 +6,7 @@ import { linkFrom, tokenOf } from './fixtures';
 import { requireTestServices } from '@acme/config';
 
 /**
- * ISSUE-54 AC1: every auth mail goes through the one delivery path, and
+ * Every auth mail goes through the one delivery path, and
  * that path honours suppression (ADR 0025). Before, only the sign-in link
  * checked it: the passkey notices and the email-change mails went straight
  * to the transport, so a hard-bounced or complained address kept receiving

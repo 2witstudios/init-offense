@@ -10,7 +10,7 @@ import { adoptProcessApp } from '../../src/server/process-app';
 import { createMailCapture } from '../../e2e/support/mail-capture';
 
 /**
- * AUTH-6.7: one production application instance for the load harness's
+ * One production application instance for the load harness's
  * two-instance topology. Plain HTTP on `PORT`, its own private mail sink
  * on `LOAD_MAIL_PORT` for the workload's magic-link segment; `PUBLIC_APP_URL`
  * and every other config value are shared with its sibling instance
@@ -21,7 +21,7 @@ import { createMailCapture } from '../../e2e/support/mail-capture';
  */
 
 /**
- * ISSUE-150/151: this instance's forced-exit and parent-liveness seams.
+ * This instance's forced-exit and parent-liveness seams.
  * Exported so a test can call the real function this file wires (not a
  * copy of its logic) against injected fakes, and so a reversion of the
  * call below, or of its drain budget, fails that test. Every dependency

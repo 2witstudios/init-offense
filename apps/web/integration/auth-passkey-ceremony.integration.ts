@@ -4,7 +4,7 @@ import { counts, origin } from './fixtures';
 import { buildRegistrationResponse } from './webauthn-authenticator';
 import { requireTestServices } from '@acme/config';
 
-// AUTH-5.2 (sign-in) is split into
+// Sign-in is split into
 // auth-passkey-ceremony-sign-in.integration.ts to keep each file under the
 // lint's line limit.
 

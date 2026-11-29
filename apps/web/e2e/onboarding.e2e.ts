@@ -29,7 +29,7 @@ test('a claim made with JavaScript moves on without the server fetching the next
   );
   await claimUsername(page, uniqueName('scripted'));
   // A redirect() here makes Next fetch the next page from the public origin
-  // with the browser's cookies (ISSUE-80); it announces it with this header.
+  // with the browser's cookies; it announces it with this header.
   expect((await answered).headers()['x-action-redirect']).toBeUndefined();
   await expect(
     page.getByRole('heading', { name: /next time, one tap/i }),

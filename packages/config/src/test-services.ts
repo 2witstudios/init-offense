@@ -13,7 +13,7 @@ type TestServices = {
 };
 
 /**
- * Both readers share the Redis rule (ISSUE-245): TEST_REDIS_URL must be this
+ * Both readers share the Redis rule: TEST_REDIS_URL must be this
  * slot's own database on the server REDIS_URL names, so a suite or the runner
  * started against another slot's, dev's or e2e's Redis is refused before it
  * writes or deletes a key. Only the database rule differs.
@@ -75,20 +75,19 @@ const readTestServices = (
 const runDatabaseSchema = testServicesSchema(databaseUrl, 'run');
 const slotDatabaseSchema = testServicesSchema(databaseUrl, 'slot');
 /**
- * The one guard every integration suite calls (ISSUE-11; `bun evidence`
+ * The one guard every integration suite calls (`bun evidence`
  * checks each suite imports it). A missing or non-test service throws,
  * naming the fields and never their values: a suite never skips. The
  * database must be the one the runner made for this run, so a suite started
- * by hand against the slot database is refused rather than left to leak rows
- * (ISSUE-238), and the Redis URL must be this slot's own database on its own
- * server (ISSUE-245).
+ * by hand against the slot database is refused rather than left to leak rows, and the Redis URL must be this slot's own database on its own
+ * server.
  */
 export function requireTestServices(
   env: Record<string, string | undefined>,
 ): TestServices {
   return readTestServices(runDatabaseSchema, env);
 }
-/** The runner's view (ISSUE-238): the slot's `_test` database its per-run databases derive from, with the same Redis rule. */
+/** The runner's view: the slot's `_test` database its per-run databases derive from, with the same Redis rule. */
 export function requireTestSlotServices(
   env: Record<string, string | undefined>,
 ): TestServices {

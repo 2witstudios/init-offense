@@ -4,7 +4,7 @@ import { resolve } from 'node:path';
 const root = resolve(import.meta.dir, '..');
 
 /**
- * AUTH-6.3 AC4: prove that four targeted safeguards actually gate the
+ * Prove that four targeted safeguards actually gate the
  * behavior their tests claim, by sabotaging each one, showing its test
  * fails, restoring the real source, and showing the test passes again. Each
  * control mutates exactly one repository-owned file with a single, exact
@@ -49,7 +49,7 @@ const controls: readonly Control[] = [
   {
     name: 'passkey credential ownership on rename and removal',
     file: 'apps/web/src/features/auth/passkey-ownership-guard.ts',
-    // AUTH-6.3.1: Better Auth's own `requireResourceOwnership` (vendored
+    // Better Auth's own `requireResourceOwnership` (vendored
     // @better-auth/passkey, untracked) also enforces this, but it cannot be
     // sabotaged as a reviewable repo diff. This app-owned guard duplicates
     // the same guarantee ahead of it, so the guarantee has a repo-owned
@@ -65,7 +65,7 @@ const controls: readonly Control[] = [
   {
     name: 'token replay on an already-consumed emailed-link token',
     file: 'apps/web/src/features/auth/email-change.ts',
-    // AUTH-6.3.1 / ISSUE-2: every emailed link (sign-in and email-change) is
+    // Every emailed link (sign-in and email-change) is
     // an opaque, SHA3-hashed, single-use app-owned token. The magic-link
     // sign-in path's redemption is entirely vendored, but the email-change
     // path's `consume` is app-owned and calls the same atomic,

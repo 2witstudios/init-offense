@@ -175,7 +175,7 @@ const redeemAndAssertSession = async (
   setUserId: RunContext['setUserId'],
 ) => {
   // Redeem the way a person does: POST to the same-origin confirm page,
-  // which forwards into Better Auth internally (ISSUE-3: a direct GET to
+  // which forwards into Better Auth internally (a direct GET to
   // /api/auth/magic-link/verify is refused by the mounted route).
   const redemption = await redeemMagicLink(auth, token);
   const sessionCookie = redemption.headers.get('set-cookie')?.split(';')[0];

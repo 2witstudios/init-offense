@@ -12,10 +12,10 @@ import {
 setupRitewayBun();
 
 // Only the real CommonJS require binding is a bypass, never a property,
-// member or local that happens to be named require (ISSUE-227). A module
+// member or local that happens to be named require. A module
 // start.ts loads may not listen or prepare Next either, and require-like
 // escapes (import equals, globalThis['require'], eval, new Function) are
-// refused (ISSUE-228).
+// refused.
 const BOOT3 = 'apps/web/src/server/boot3.ts';
 const loads = (path: string, token: string) =>
   `start.ts loads ${path}, which bypasses the start-up gate with ${token}; start only through startProductionServer (ISSUE-228)`;
@@ -50,7 +50,7 @@ const harmless: readonly Row[] = [
 ];
 
 const refused: readonly Row[] = [
-  // ISSUE-239: createRequire refused under any name or access form, as main
+  // CreateRequire refused under any name or access form, as main
   // did, in start.ts and in a module it loads.
   {
     shape:
@@ -101,7 +101,7 @@ const refused: readonly Row[] = [
     },
     expected: loads(BOOT3, 'createRequire('),
   },
-  // ISSUE-235: every require member read is a bypass, as on main, and a
+  // Every require member read is a bypass, as on main, and a
   // declared (ambient) require or module is still the host's own binding.
   {
     shape: 'ISSUE-235 review: const g = globalThis; g.require(...)',

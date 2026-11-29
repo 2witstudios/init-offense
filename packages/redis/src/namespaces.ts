@@ -62,7 +62,7 @@ export async function deleteNamespace(
 const namespaceOf = (key: string): string => key.split(':')[0] ?? key;
 
 /**
- * ISSUE-237: removes every namespace under `prefix` whose newest key has been
+ * Removes every namespace under `prefix` whose newest key has been
  * idle (no read or write, `OBJECT IDLETIME`) longer than `idleMs`, the
  * debris of a run that crashed, was killed or timed out before its teardown.
  * A namespace with any fresh key is a run in progress and stays whole. Reads
@@ -124,7 +124,7 @@ async function unlinkKeysWithoutExpiry(
 }
 
 /**
- * ISSUE-237, ISSUE-245: unlinks every key of one namespace (`<namespace>:*`)
+ * Unlinks every key of one namespace (`<namespace>:*`)
  * that has no expiry and returns their names. A pattern that is anything
  * else, `*` included, is refused: the whole-database sweep is the runner's
  * (`scripts/redis-whole-database.ts`), out of every package export.
@@ -139,7 +139,7 @@ export async function deleteKeysWithoutExpiry(
 }
 
 /**
- * AUTH-7.6's post-restore step: deletes only the auth rate-limit counters
+ * The post-restore step: deletes only the auth rate-limit counters
  * (`<namespace>:v1:rl:*`, the keys `consumeRateLimit` writes), leaving
  * presence and ticket keys of the same namespace untouched. A restored
  * database's fresh sessions and verification rows must not be met with

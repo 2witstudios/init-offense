@@ -93,7 +93,7 @@ function resolvedPaths(destination: string): string[] {
 /**
  * As `safeLocalDestination`, but a destination that resolves to sign-in,
  * auth or api also falls back: those routes would loop a return trip or let
- * an emailed link's callback misuse them (ISSUE-167).
+ * an emailed link's callback misuse them.
  */
 export function returnableDestination(
   value: string | null | undefined,

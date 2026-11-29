@@ -60,9 +60,9 @@ export type MetricsSnapshot = {
   readonly rateLimitDeniedTotal: number;
   readonly rateLimitUnavailableTotal: number;
   readonly mailDeliveryFailuresTotal: number;
-  /** Saturated sign-in/sign-up work shed past its bound (ISSUE-185, DEC-73). */
+  /** Saturated sign-in/sign-up work shed past its bound. */
   readonly authMailShedTotal: number;
-  /** Magic-link requests denied for their network, by scope (AUTH-3.10). */
+  /** Magic-link requests denied for their network, by scope. */
   readonly networkDeniedByScope: Readonly<Record<NetworkScopeLabel, number>>;
   /** Keyed by `retention-sweep.ts`'s own target names — a small, fixed set, never arbitrary input. */
   readonly retentionSweepFailuresByOperation: Readonly<Record<string, number>>;
@@ -82,7 +82,7 @@ const statusClassOf = (status: number): StatusClass | undefined =>
   STATUS_CLASSES.find((cls) => cls[0] === String(Math.floor(status / 100)));
 
 /**
- * AUTH-7.7's bounded-cardinality dashboard source: in-memory, per-process
+ * The bounded-cardinality dashboard source: in-memory, per-process
  * counters over the same structured event stream `alert-recorder.ts` reads,
  * fed by the same `withAlertRecording` tap. Every label comes from a small,
  * known set (a status-code class, or one of `retentionTargets`' own target
@@ -208,7 +208,7 @@ export type MetricsStore = ReturnType<typeof createMetricsStore>;
 /**
  * Prometheus text exposition (0.0.4): the format Fly's `[metrics]` scrape
  * config and any Prometheus-compatible dashboard already understand, with
- * no new client library. See the AUTH-7.7 ADR for why this shape and not a
+ * no new client library. See the ADR for why this shape and not a
  * new vendor SDK.
  */
 export function formatPrometheusMetrics(snapshot: MetricsSnapshot): string {

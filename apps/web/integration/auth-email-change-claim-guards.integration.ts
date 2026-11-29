@@ -35,7 +35,7 @@ const claimByAnotherAccount = async (address: string) => {
 };
 
 // ADR 0025: redemption refuses a claim whose account no longer holds the
-// old address, or whose new address was taken in the meantime (ISSUE-2).
+// old address, or whose new address was taken in the meantime.
 describe('ISSUE-2 email-change claim guards at redemption', () => {
   test('a stale approval, redeemed after the account moved to another address, changes nothing', async () => {
     const { email, cookie } = await signUp();
@@ -148,7 +148,7 @@ describe('ISSUE-2 email-change claim guards at redemption', () => {
   });
 });
 
-// ISSUE-119: a signed-in account asking /change-email for a new address
+// A signed-in account asking /change-email for a new address
 // must not learn whether that address has an account. Before, a free
 // address mailed the approval notice to the requester's own inbox and a
 // taken one answered at once and mailed nothing (ADR 0025).

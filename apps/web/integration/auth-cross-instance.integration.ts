@@ -20,7 +20,7 @@ import {
 } from './webauthn-authenticator';
 
 /**
- * AUTH-6.7 AC1: two application instances over the same PostgreSQL database
+ * Two application instances over the same PostgreSQL database
  * and the same Redis namespace, with no sticky session or in-process state
  * bridging them. `instanceA` is the suite's own app (`testApp`); `instanceB`
  * is a second, independently composed `createApp` over the identical

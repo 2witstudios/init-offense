@@ -22,7 +22,7 @@ export async function requestConfirmLink(
 
 /**
  * A redeemed link revisited looks the same as an expired one to the person
- * (AUTH-4.7's expired state): sign up, redeem, clear the session, then
+ * (the expired state): sign up, redeem, clear the session, then
  * revisit (in the requested theme) and take the confirmation tap again.
  */
 export async function reachExpiredLink(
@@ -41,7 +41,7 @@ export async function reachExpiredLink(
   return email;
 }
 
-/** AUTH-4.7's "check your inbox" sent state, reached through a real resend. */
+/** The "check your inbox" sent state, reached through a real resend. */
 export async function reachSentState(
   page: Page,
   request: APIRequestContext,
@@ -67,7 +67,7 @@ export async function reachSentState(
 const PROBE_TOKEN = 'e2eRateLimitProbeNotARealToken00';
 
 /**
- * AUTH-4.7's "too many attempts" retry state, reached without exhausting a
+ * The "too many attempts" retry state, reached without exhausting a
  * real recipient or global ceiling: spending the redeem hop's shared
  * client+path bucket with a throwaway token first, then clicking the real
  * link's button, answers the same 429 a genuine burst would.
@@ -82,7 +82,7 @@ export async function reachRetryState(
   // to round-trip rather than land a 4xx (which still consumes the bucket).
   // One concurrent burst, the shape a real flood takes: the limiter consumes
   // atomically, so it counts the same as one-at-a-time probes, which cost
-  // 5-8 s of a 30 s test on a loaded machine (ISSUE-204).
+  // 5-8 s of a 30 s test on a loaded machine.
   await Promise.all(
     Array.from({ length: 110 }, () =>
       page.request.post('/auth/confirm', {

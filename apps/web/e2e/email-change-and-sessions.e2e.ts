@@ -58,7 +58,7 @@ async function memberWithSecondSession(
 
 /**
  * Submits an email change once the security page has hydrated: under load
- * hydration can lag first paint by seconds (ISSUE-84), and a click in that
+ * hydration can lag first paint by seconds, and a click in that
  * gap submits nothing the notice can answer.
  */
 async function submitEmailChange(page: Page, newEmail: string) {
@@ -115,9 +115,8 @@ async function requestAndApproveEmailChange(
 /**
  * Signs the page's own session out, then back in through the real sign-in
  * form with a fresh magic link, proving the given address now authenticates
- * the account. Sign-out works only once hydrated (ISSUE-93 keeps it a
- * script button), and under load the page can paint well before that
- * (ISSUE-84).
+ * the account. Sign-out works only once hydrated (it is a
+ * script button), and under load the page can paint well before that.
  */
 async function signOutAndSignInWithEmail(
   page: Page,
@@ -135,10 +134,10 @@ async function signOutAndSignInWithEmail(
 }
 
 /**
- * Session listing/revocation and recovery-email change (AUTH-5.5, AUTH-5.6):
+ * Session listing/revocation and recovery-email change:
  * unlike passkey-lifecycle.e2e.ts's WebAuthn ceremonies, none of this uses
  * CDP virtual authenticators, so it belongs in the cross-browser/mobile auth
- * journey specs rather than a Chromium-only file (ISSUE-167: the whole of
+ * journey specs rather than a Chromium-only file (the whole of
  * passkey-lifecycle.e2e.ts, sessions and email change included, used to be
  * excluded from Firefox and WebKit for no reason that applied to these
  * tests).

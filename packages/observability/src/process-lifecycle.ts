@@ -1,5 +1,5 @@
 /**
- * ISSUE-150: shutdown seams for ephemeral, non-serving processes (a
+ * Shutdown seams for ephemeral, non-serving processes (a
  * load-test harness instance, a one-shot job) that need a bounded exit on
  * a signal or on their parent dying, not `index.ts`'s graceful HTTP drain
  * (`installShutdownSignals`).

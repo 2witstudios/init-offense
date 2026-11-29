@@ -12,7 +12,7 @@ import {
 } from './workload';
 
 /**
- * AUTH-6.7 AC2/AC4: the timed baseline load run. Two application instances
+ * The timed baseline load run. Two application instances
  * behind one shared origin (`two-instances.ts`, or `--base-url` against an
  * already-deployed pair for a staging run — see the README's owner-approval
  * gate before ever pointing this at staging), 50 simulated clients rotating
@@ -155,13 +155,13 @@ async function main() {
   const tallies = tally(outcomes);
   const latenciesMs = outcomes.map((outcome) => outcome.latencyMs);
   // The success-rate threshold is over admitted traffic, never over the
-  // shipped limiter's own deliberate 429s (AUTH-6.7 AC4: "report deliberate
+  // shipped limiter's own deliberate 429s ("report deliberate
   // 429s ... separately"). Only the magic-link segment's 429s are excluded:
   // it sits right at the shipped global ceiling by construction (see
   // README), so counting its expected 429s against the 99% bar would fail
   // the run for exercising the workload exactly as specified, not for a
   // real capacity problem. A 429 storm on session-read or passkey-assertion
-  // stays in the admitted count and fails the bar (successRate, ISSUE-165).
+  // stays in the admitted count and fails the bar (successRate).
   const { admitted, rate: successRateValue } = successRate(tallies);
   const report = {
     label: args.label,

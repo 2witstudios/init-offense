@@ -8,7 +8,7 @@ import type { AuthEmailMessage } from './server';
  * The four database steps a saturated request's handed-off work makes (the
  * account lookup, the suppression read, the receipt write and the token
  * delete), each made to take `delayMs` and counted while it runs, so a test
- * can see how many run at once (ISSUE-247). `holdNext` keeps the next step
+ * can see how many run at once. `holdNext` keeps the next step
  * of a name from finishing until released. Steps made while a request is being answered
  * (its own suppression check) run too, so peaks are read with `measure`.
  */

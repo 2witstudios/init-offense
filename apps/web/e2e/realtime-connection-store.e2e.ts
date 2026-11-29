@@ -3,18 +3,17 @@ import { resolveE2EPorts } from '../playwright.config';
 import { buildRealtimeHarnessScript } from './support/realtime-harness';
 
 /**
- * RT-2.6a's browser proof (revision 4.14): the real
+ * The browser proof (revision 4.14): the real
  * `createBrowserConnectionStore` (bundled from source, not reimplemented)
  * driven in a real browser against the real `apps/realtime` scaffold booted
- * by this config's `webServer`. Ticket consumption is RT-2.4b, so every
+ * by this config's `webServer`. Ticket consumption is not built, so every
  * `hello` here is rejected 4001 auth_failed today
  * (apps/realtime/src/handlers/hello.ts), and the store never reaches
  * `open` — this proves single-socket-per-tab and the close-code reactions
  * only. The heartbeat/visibility/throttling rules are proven deterministically
  * with an injected scheduler in the unit suite instead
  * (connection-store.test.ts, connection-store-heartbeat-throttle.test.ts);
- * the browser-level throttling proof is RT-2.7's. `POST /api/realtime/ticket`
- * (RT-2.4a) is a parallel, unmerged leaf, so `window.fetch`'s answer for it
+ * the browser-level throttling proof is separate. `window.fetch`'s answer for `POST /api/realtime/ticket`
  * is stubbed here — "stub the fetch in tests" applies to this browser suite
  * exactly as it does to the unit suite.
  */
@@ -84,7 +83,7 @@ test('opens exactly one socket per tab even when many components mount, and the 
   expect(socketCountAfterMount).toBe(1);
 
   // The real scaffold rejects every hello with 4001 auth_failed today
-  // (ticket consumption is RT-2.4b). The store's documented reaction is to
+  // (ticket consumption is not built). The store's documented reaction is to
   // fetch a fresh ticket and reconnect, and to stop after 3 consecutive
   // failures with terminal signed-out (ADR 0031 §8). Waiting for that
   // terminal state, rather than asserting an exact socket count mid-flight,

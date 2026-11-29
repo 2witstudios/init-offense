@@ -8,7 +8,7 @@ setupRitewayBun();
 requireTestServices(process.env);
 
 /**
- * ISSUE-7: two apps built by `createApp` side by side in one process, over
+ * Two apps built by `createApp` side by side in one process, over
  * the same PostgreSQL and Redis, with different environments. Each request
  * is answered from its own app's configuration, limiter namespace and
  * mailbox, and building them touches no process-wide state.

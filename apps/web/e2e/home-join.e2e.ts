@@ -5,7 +5,7 @@ import { expectFocusOn } from './support/focus';
 import { resendByKeyboard } from './support/forms';
 import { effectsRan } from './support/hydration';
 
-// WAIT-2.1: the home page's join is the sign-in link request, so for the same
+// The home page's join is the sign-in link request, so for the same
 // request the home page answers exactly what /sign-in answers, including where
 // keyboard focus lands. Each scenario runs once per surface and the two
 // observations must be equal.

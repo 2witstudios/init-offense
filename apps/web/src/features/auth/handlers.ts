@@ -12,7 +12,7 @@ type Handler = (request: Request) => Promise<Response>;
  * magic-link one as a GET (`better-auth/dist/plugins/magic-link/index.mjs:116-117`),
  * so a direct link would redeem it without ever crossing the same-origin
  * POST confirm page (`confirm.ts`, `confirm-email.ts`) — a login-CSRF and a
- * `revokeOtherSessionsFor` bypass (ISSUE-3); the email-change one
+ * `revokeOtherSessionsFor` bypass; the email-change one
  * (`email-change.ts`) is held to the same rule. Only the confirm pages' internal
  * forward may redeem: `confirm-http-shared.ts`'s `createForward` calls
  * `server.handler` directly, never through this mounted route, so refusing

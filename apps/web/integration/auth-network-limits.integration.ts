@@ -6,7 +6,7 @@ import { CLIENT_IP_HEADER } from '../src/features/auth/client-ip';
 import { MAGIC_LINK_NETWORK_RULES } from '../src/features/auth/rate-limit';
 
 /**
- * AUTH-3.10 (DEC-78): Better Auth keys an IPv6 client by its /64, so one
+ * Better Auth keys an IPv6 client by its /64, so one
  * attacker with a /48 is 65,536 clients, each allowed 3 magic-link requests
  * a minute: about 3,277 a second, more than it takes to hold the handed-off
  * work's pool full and shed real users' sign-in mail (ADR 0025). The

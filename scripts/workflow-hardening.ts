@@ -2,7 +2,7 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 /**
- * ISSUE-1 (ADR 0040): every action a workflow runs is pinned to a full commit
+ * Every action a workflow runs is pinned to a full commit
  * SHA with its version as a trailing comment, which Dependabot reads to keep
  * proposing bumps; a tag is a mutable pointer whoever controls it can
  * retarget. Local (`./`) and `docker://` references are not tags.
@@ -43,7 +43,7 @@ const credentialKeys = (env: Record<string, unknown> | undefined) =>
     .map(([key]) => key);
 
 /**
- * Secrets are exposed only on the step that uses them (ISSUE-1): a workflow
+ * Secrets are exposed only on the step that uses them: a workflow
  * or job `env` credential reaches every step, third-party actions included,
  * and `secrets: inherit` hands a called workflow all of them.
  */

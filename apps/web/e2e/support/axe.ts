@@ -9,8 +9,7 @@ export async function assertNoSeriousFindings(page: Page) {
   await page.evaluate(() => document.fonts.ready);
   // Legacy mode is a cost cut, not a coverage choice. The default mode
   // gathers each frame's results in a second, blank page, which adds a page
-  // and several round trips to every scan (2.5x the time under load,
-  // ISSUE-198); the app renders no frames, so that orchestration covers
+  // and several round trips to every scan (2.5x the time under load); the app renders no frames, so that orchestration covers
   // nothing here. Legacy mode skips cross-origin frames, so a page that
   // gains one must fail here rather than be scanned with less coverage.
   expect(

@@ -18,7 +18,7 @@ export const signInNotices: Readonly<Record<SignInNotice, NoticeCopy>> = {
     title: 'We cannot send sign-in emails to this address.',
     body: 'Sign in with a passkey or use a different address.',
   },
-  // A 429 can come from a shared network's limit (AUTH-3.10), not the
+  // A 429 can come from a shared network's limit, not the
   // person's own requests, so it names the wait and the other way in.
   'rate-limited': {
     tone: 'error',

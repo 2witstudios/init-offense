@@ -11,7 +11,7 @@ import { createApp } from '../src/server/app';
 import { requireTestServices } from '@acme/config';
 
 /**
- * AUTH-6.2: proves a running app survives a migration re-application and a
+ * Proves a running app survives a migration re-application and a
  * resource restart without losing live auth state (session, passkey,
  * claimed username). `bun verify` already proves migrations are idempotent
  * against an empty database; this proves an *upgrade over live data* keeps

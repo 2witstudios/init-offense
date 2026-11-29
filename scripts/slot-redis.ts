@@ -1,5 +1,5 @@
 /**
- * The Redis database each slot's integration suites use (ADR 0034, ISSUE-237).
+ * The Redis database each slot's integration suites use (ADR 0034).
  * Integration suites write to a Redis database of the slot's own, so a run's
  * SCANs and teardown never walk another slot's keys. Main keeps database 1
  * (CI's too); worktree block n owns database 2 + n, above dev (0), main's
@@ -41,7 +41,7 @@ export function configValue(reply: unknown, name: string): string | undefined {
 /**
  * Why a Redis server cannot host this slot's test database, or undefined.
  * `databases` is fixed when Redis starts, so a shared Redis started before
- * ISSUE-237 (16 databases) is recreated once by the operator, never by
+ * the 16-database default was raised is recreated once by the operator, never by
  * slot:up, which must not restart the stack under every checkout.
  */
 export function redisDatabaseRefusal({

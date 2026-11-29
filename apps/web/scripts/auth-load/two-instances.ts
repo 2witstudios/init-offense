@@ -17,7 +17,7 @@ const webDir = new URL('../..', import.meta.url).pathname;
 
 /**
  * The options `startTwoInstances` spawns each instance process with.
- * Exported so a test can assert `stdin: 'pipe'` (ISSUE-150/151) without
+ * Exported so a test can assert `stdin: 'pipe'` without
  * spawning a real process: that pipe, never written to or closed here, is
  * the OS-delivered EOF the instance's `watchParentLiveness` relies on when
  * this driver process dies for any reason, including a SIGKILL that never
@@ -56,7 +56,7 @@ async function waitForReady(url: string, attempts: number): Promise<void> {
 }
 
 /**
- * AUTH-6.7: two production application instances over one shared
+ * Two production application instances over one shared
  * `DATABASE_URL` and `REDIS_NAMESPACE`, behind one shared TLS edge that
  * round-robins across them — one public origin, no sticky session, exactly
  * the topology the leaf's criteria run against. Each instance keeps its own
@@ -87,7 +87,7 @@ export async function startTwoInstances(
     // The harness's own loopback fetch to the shared TLS edge is the only
     // hop each instance sees; trusting it is what lets a caller-supplied
     // X-Forwarded-For assign each simulated client its own rate-limit
-    // identity (AUTH-6.7 AC2/AC4: "the test ingress's trusted connection
+    // identity ("the test ingress's trusted connection
     // setup, not spoofable public headers" — the header is trusted only
     // because it arrives through this explicitly configured loopback hop).
     AUTH_TRUSTED_PROXIES: '127.0.0.1',
@@ -101,7 +101,7 @@ export async function startTwoInstances(
     AUTH_EMAIL_FROM: 'Acme <no-reply@auth-load.acme.invalid>',
     RESEND_WEBHOOK_SECRET:
       'whsec_YXV0aC1sb2FkLXBsYWNlaG9sZGVyLW5vdC1hLXNlY3JldA==',
-    // AUTH-7.7: gates /api/ops/alerts and /api/ops/metrics; this harness
+    // Gates /api/ops/alerts and /api/ops/metrics; this harness
     // never calls them.
     OPS_PROBE_TOKEN: 'auth-load-ops-probe-token-placeholder-not-a-credential',
   };

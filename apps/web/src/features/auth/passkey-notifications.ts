@@ -22,7 +22,7 @@ const NOTIFIED_PATHS: Readonly<
  * Best-effort, like `revokeOthersOnEmailChangePlugin`: a notification
  * failure must never turn an already-completed passkey change into a
  * reported failure for the person who just added or removed it. A
- * suppressed address is skipped by `deliver` itself (ISSUE-54), which logs
+ * suppressed address is skipped by `deliver` itself, which logs
  * `auth.mail.suppressed`; that is not a failure.
  */
 export const passkeyNotificationsPlugin = (

@@ -10,7 +10,7 @@ import { createRedis } from '@acme/redis';
  * validates config and builds the logger, database and Redis from explicit
  * dependencies, reading no ambient state. `start.ts`, the process edge,
  * builds the one the server runs. Open sockets, subscriptions and the drain
- * cursor (RT-2.3b) are rebuilt on restart, never kept here.
+ * cursor are rebuilt on restart, never kept here.
  */
 export function createRealtimeApp({
   env,

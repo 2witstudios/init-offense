@@ -11,12 +11,11 @@ import { instrumented, type DatabaseEventSink } from './instrumented';
 import { deleteExpiredBatch, type RetentionBatch } from './retention';
 
 /**
- * Full validation of the append input (RT-2.2 hazard note, plan revision
- * 4.8 item 6, wired in per plan revision 4.11): `payload` must parse
+ * Full validation of the append input: `payload` must parse
  * against `@acme/protocol`'s `outboxPayloadSchema` (also satisfying the
  * table's `outbox_payload_is_object` CHECK, since every variant is a strict
  * object), and `appendOutboxEvent` below also checks the payload's `kind`
- * against RT-2.1c's storage-side family rule (`isPayloadStorableOnTopic`)
+ * against the storage-side family rule (`isPayloadStorableOnTopic`)
  * before the insert — a mismatched pair is a clean application-level
  * validation error here, not a raw Postgres CHECK violation surfacing deep
  * inside the caller's transaction.
@@ -188,8 +187,8 @@ export async function readOutboxHighWaterMark(
 }
 
 /**
- * The outbox area's production surface (ISSUE-8 AC1): its retention batch,
- * the RT-2.3b drain loop's two reads, wrapped with the one failure wrapper.
+ * The outbox area's production surface: its retention batch,
+ * the drain loop's two reads, wrapped with the one failure wrapper.
  * `appendOutboxEvent` runs inside a caller's own transaction and is composed
  * directly by the areas that need it (auth's `session.revoked`, rooms'
  * future write paths), not through this factory.
@@ -217,9 +216,9 @@ export const outboxOperations = ({
     );
   },
   /**
-   * The RT-2.3b drain loop's one range query per wakeup, bound to this
+   * The drain loop's one range query per wakeup, bound to this
    * instance's own connection pool so `apps/realtime` never touches the
-   * Drizzle handle directly (ISSUE-8 AC1's boundary).
+   * Drizzle handle directly (the boundary).
    */
   async drainOutbox(
     cursor: OutboxPosition,
@@ -229,7 +228,7 @@ export const outboxOperations = ({
       drainOutbox(database, cursor, limit),
     );
   },
-  /** The RT-2.3b startup read (ADR 0032 §2), bound the same way. */
+  /** The startup read (ADR 0032 §2), bound the same way. */
   async readOutboxHighWaterMark(): Promise<OutboxPosition> {
     return instrumented(eventSink, 'readOutboxHighWaterMark', () =>
       readOutboxHighWaterMark(database),

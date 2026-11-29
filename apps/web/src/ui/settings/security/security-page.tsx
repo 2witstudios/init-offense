@@ -31,7 +31,7 @@ const enrollment = createPasskeyEnrollment({
 });
 
 /**
- * Passkeys, sessions and recovery email in one place (AUTH-5.3, 5.5, 5.6).
+ * Passkeys, sessions and recovery email in one place (5.5, 5.6).
  * Removing a passkey or revoking a session still leaves magic-link access to
  * the verified email; this screen never removes that fallback.
  */

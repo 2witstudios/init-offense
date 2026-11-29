@@ -6,7 +6,7 @@ import type { Database } from '../src';
 // retention-concurrency.integration.ts.
 
 /**
- * One fixture per retained table (ISSUE-8 AC5): `insert` writes a row
+ * One fixture per retained table: `insert` writes a row
  * tagged with this run's marker and timed `at`; `left` counts the tagged
  * rows still stored. Rows are tagged so concurrent suites never collide.
  */

@@ -5,7 +5,7 @@ import { CLIENT_IP_HEADER } from '../src/features/auth/client-ip';
 import { requireTestServices } from '@acme/config';
 
 /**
- * ISSUE-3: split from `auth-magic-link.integration.ts` to keep each file
+ * Split from `auth-magic-link.integration.ts` to keep each file
  * under the lint's line limit. Proves the mounted `/api/auth` route refuses
  * to redeem `/magic-link/verify` directly (a login-CSRF and same-origin
  * bypass), while the confirm page's internal forward still works.

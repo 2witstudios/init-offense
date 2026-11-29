@@ -40,7 +40,7 @@ export function createFlows(testApp: TestApp = createTestApp()) {
   /**
    * The link a request that must succeed mailed. One that mailed nothing
    * fails with the answer it got instead, so a refusal or an outage names
-   * itself rather than surfacing as a TypeError in `tokenOf` (ISSUE-98).
+   * itself rather than surfacing as a TypeError in `tokenOf`.
    */
   const mailedLink = async ({
     response,

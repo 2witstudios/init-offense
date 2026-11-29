@@ -33,14 +33,14 @@ export const EMAIL_CHANGE_LINK_EXPIRES_IN_SECONDS = 300;
 /** The confirm page every email-change link opens (`confirm-email.ts`). */
 export const CONFIRM_EMAIL_PATH = '/auth/confirm-email';
 
-/** Where the notice to a taken new address points its owner (ISSUE-119). */
+/** Where the notice to a taken new address points its owner. */
 const SECURITY_SETTINGS_PATH = '/settings/security';
 
 /** The one redemption path; only the confirm page's internal forward reaches it. */
 export const EMAIL_CHANGE_VERIFY_PATH = '/email-change/verify';
 
 /**
- * ISSUE-99: the final step's one transaction (`@acme/db`'s
+ * The final step's one transaction (`@acme/db`'s
  * `completeEmailChange`): move the account to the new address and delete
  * every outstanding sign-in link (stored under `signInPurpose`) whose
  * subject is the old one. `stale` changed nothing.
@@ -72,7 +72,7 @@ const NEW_ADDRESS_REFUSALS: SuppressionRefusals = {
 };
 
 /**
- * ISSUE-113: the address on file cannot receive the approval notice, so a
+ * The address on file cannot receive the approval notice, so a
  * different new address would not help.
  */
 const CURRENT_ADDRESS_UNDELIVERABLE: UndeliverableRefusal = {
@@ -93,7 +93,7 @@ const invalidToken = () =>
   });
 
 /**
- * ISSUE-2: the recovery-email change (AUTH-5.6) on opaque stored tokens.
+ * The recovery-email change on opaque stored tokens.
  * Better Auth 1.7.5's own `/change-email` and `/verify-email` put the
  * account, the new address and the step inside a signed JWT that is never
  * stored and cannot be revoked. Here each emailed link carries only a
@@ -145,15 +145,15 @@ export const emailChangePlugin = (dependencies: {
           // Neither check depends on whether the new address has an
           // account, so each refusal answers the same either way. A
           // suppressed address on file cannot receive the
-          // approval notice (ISSUE-113, ISSUE-117). A suppressed new address
+          // approval notice. A suppressed new address
           // is refused now, before any mail, rather than after the old inbox
-          // approves (ISSUE-104).
+          // approves.
           await dependencies.checkSuppression(
             user.email,
             CURRENT_ADDRESS_REFUSALS,
           );
           await dependencies.checkSuppression(newEmail, NEW_ADDRESS_REFUSALS);
-          // ISSUE-119: the new address is not looked up here. Whether or
+          // The new address is not looked up here. Whether or
           // not it has an account, the requester gets the same approval
           // notice from the same work; a taken address is settled at the
           // approval hop, which only its owner's inbox can observe.
@@ -185,8 +185,7 @@ export const emailChangePlugin = (dependencies: {
           if (approved) {
             // The old inbox approved: prove the new one next. A new address
             // that already has an account gets a notice instead, with no
-            // link that redeems anything, and the approval answers the same
-            // (ISSUE-119): its owner is told, the requester learns nothing.
+            // link that redeems anything, and the approval answers the same: its owner is told, the requester learns nothing.
             const mail = (await isTaken(ctx, approved))
               ? renderAuthEmail({
                   kind: 'email-change-taken',
@@ -210,7 +209,7 @@ export const emailChangePlugin = (dependencies: {
           const verified = await consume(ctx, 'email-change-verify', token);
           if (!verified || (await isTaken(ctx, verified))) throw invalidToken();
           // The address switch and the revocation of every sign-in link
-          // still mailed to the old address commit together (ISSUE-99).
+          // still mailed to the old address commit together.
           const completion = await dependencies.completeEmailChange({
             ...verified,
             signInPurpose: 'sign-in',
@@ -267,7 +266,7 @@ export const emailChangePlugin = (dependencies: {
     return claim;
   }
 
-  /** Whether another account holds the claim's new address (ISSUE-2). */
+  /** Whether another account holds the claim's new address. */
   async function isTaken(
     ctx: GenericEndpointContext,
     claim: Claim,

@@ -128,8 +128,8 @@ describe('AUTH-3.4 shared atomic rate limits through the mounted handler', () =>
       }),
     );
     const keys = await redisKeys();
-    // The same requests also feed AUTH-7.7's per-minute auth-request
-    // buckets (ISSUE-173): a bounded, identifier-free key per minute.
+    // The same requests also feed the per-minute auth-request
+    // buckets: a bounded, identifier-free key per minute.
     const pattern = new RegExp(
       `^${redisNamespace}:v1:(rl:[0-9a-f]{64}|alert-http-(total|5xx)-[0-9]+)$`,
     );
@@ -167,7 +167,7 @@ describe('AUTH-3.4 shared atomic rate limits through the mounted handler', () =>
   });
 });
 
-// ISSUE-5 AC4's recipient-hour-ceiling and global-per-minute-ceiling tests
+// The recipient-hour-ceiling and global-per-minute-ceiling tests
 // live in auth-rate-limit-mail-ceilings.integration.ts (split to stay under
 // this file's line limit).
 

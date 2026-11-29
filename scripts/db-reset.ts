@@ -1,6 +1,6 @@
 /**
  * `bun db:reset`: drops and re-migrates one of this checkout's own slot
- * databases (ADR 0034), then provisions the test logins again (ISSUE-6).
+ * databases (ADR 0034), then provisions the test logins again.
  * Production, a non-loopback host or a missing ALLOW_DATABASE_RESET=yes is
  * refused before a connection opens. The slot is then decided from the
  * ownership records under the slot lock, exactly as `bun slot:up` decides

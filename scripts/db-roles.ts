@@ -1,7 +1,7 @@
 /**
  * `bun db:roles`: provisions the test logins on the migrated local or CI
  * cluster DATABASE_URL names, through the same `provisionTestRoles` that
- * `bun slot:up` and `bun db:reset` call (ISSUE-6: one place). Loopback only.
+ * `bun slot:up` and `bun db:reset` call (one place). Loopback only.
  */
 import { SQL } from 'bun';
 import { provisionTestRoles } from '@acme/db/slots';

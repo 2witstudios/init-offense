@@ -7,7 +7,7 @@ requireTestServices(process.env);
 setupRitewayBun();
 
 /**
- * ISSUE-63 (ISSUE-5 AC7): no response the browser can reach from the mounted
+ * No response the browser can reach from the mounted
  * `/api/auth/*` handler carries a session token or a client IP address. Every
  * request here goes through the real mounted route, exactly as the browser
  * client's `getSession()` and `signIn.passkey()` send it.

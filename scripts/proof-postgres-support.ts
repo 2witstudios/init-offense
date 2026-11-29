@@ -29,9 +29,9 @@ export const admin = new SQL(urlOf('postgres'), { max: 1 });
 export const SLOW = 'integration/auth-rate-limit-mail-ceilings.integration.ts';
 export const FAST = 'integration/composition-root.integration.ts';
 // Every process a proof starts or stops, killed however the proof ends (a
-// stopped suite is never left behind, ISSUE-273). Each is remembered with the
+// stopped suite is never left behind). Each is remembered with the
 // start time the OS reports, so cleanup never signals a pid that exited and
-// was reused by an unrelated process (ISSUE-271).
+// was reused by an unrelated process.
 const startTimeOf = (pid: number): string =>
   Bun.spawnSync(['ps', '-o', 'lstart=', '-p', String(pid)])
     .stdout.toString()
@@ -104,8 +104,7 @@ export async function tableCounts(
 /**
  * Waits for a run database of the slot that is not in `known` and holds rows.
  * There is no clock: it waits for the rows, however slow the machine, and
- * fails the moment `run` (the runner just started) exits without them
- * (ISSUE-261).
+ * fails the moment `run` (the runner just started) exits without them.
  */
 export async function waitForBusyRun(
   known: readonly string[],
@@ -169,7 +168,7 @@ export async function awaitLockFree(database: string): Promise<void> {
  * left and its runner's liveness lock is free: Postgres notices a dead client
  * a moment after the process is gone, longer on a loaded machine. The next
  * run's sweep must start after that, or it rightly skips a database that
- * still looks live (ISSUE-261). Fails, never proceeds, if it does not happen.
+ * still looks live. Fails, never proceeds, if it does not happen.
  */
 export async function awaitRunEnded(database: string): Promise<void> {
   const key = `hashtextextended('${database}', 0)`;
@@ -207,7 +206,7 @@ export async function awaitSessionsOlderThan(
 }
 
 /**
- * Ends a proof however it ended (ISSUE-273): kills every process it started
+ * Ends a proof however it ended: kills every process it started
  * or stopped, with their descendants, drops the run databases it left (the
  * proofs own the slot while they run), and closes the admin connection.
  */

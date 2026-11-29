@@ -1,5 +1,5 @@
 /**
- * One database per integration run (ADR 0034, ISSUE-238). The runner makes a
+ * One database per integration run (ADR 0034). The runner makes a
  * database of the run's own, migrates it, points the suites at it and drops
  * it afterwards, so no row a suite writes can outlive the run that wrote it.
  * A run that is killed cannot drop its database, so the next run drops it:
@@ -73,7 +73,7 @@ const backendPid = async (admin: SQL): Promise<number> => {
  * the database (`claimedBy`, from `claimTestRunDatabase`), and a connection
  * that Postgres cut and Bun silently re-established is a different backend
  * holding no lock. The runner checks this while the suites run and stops the
- * run when it is true (ISSUE-250).
+ * run when it is true.
  */
 export async function testRunLockLost(
   admin: SQL,
@@ -110,7 +110,7 @@ async function runDatabasesOf(admin: SQL, slotTestDatabase: string) {
 
 /**
  * How many sessions other than ours use the database, and how many of those
- * started within the run bound (ISSUE-260): a session older than the longest a
+ * started within the run bound: a session older than the longest a
  * run may last cannot belong to a live run.
  */
 async function sessionsOn(admin: SQL, name: string, maxRunMs: number) {
@@ -125,10 +125,10 @@ async function sessionsOn(admin: SQL, name: string, maxRunMs: number) {
 /**
  * Drops every run database of this slot whose runner is gone: the ones whose
  * liveness lock is free and that no session younger than `maxRunMs` uses. A
- * live run holds its lock, and a run that lost it (ISSUE-250) still has its
+ * live run holds its lock, and a run that lost it still has its
  * young suite sessions, so a sweep in another process, or another workspace's
  * run in the same slot, never touches it; an orphan that hangs past the bound
- * has its sessions terminated and its database dropped (ISSUE-260).
+ * has its sessions terminated and its database dropped.
  * Returns the names dropped.
  */
 export async function sweepTestRunDatabases(
@@ -145,9 +145,8 @@ export async function sweepTestRunDatabases(
     if (!free) continue;
     try {
       // A free lock with a session started within the run bound is a live
-      // run whose runner's connection was cut (ISSUE-250): never drop under
-      // a suite. Sessions all older than the bound are a hung orphan's
-      // (ISSUE-260); the forced drop below ends them.
+      // run whose runner's connection was cut: never drop under
+      // a suite. Sessions all older than the bound are a hung orphan's; the forced drop below ends them.
       if ((await sessionsOn(admin, name, maxRunMs)).young > 0) continue;
       await dropTestRunDatabase(admin, name);
       dropped.push(name);

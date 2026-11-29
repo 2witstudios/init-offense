@@ -3,6 +3,7 @@ import tseslint from 'typescript-eslint';
 import nextVitals from 'eslint-config-next/core-web-vitals';
 import betterTailwind from 'eslint-plugin-better-tailwindcss';
 import { getDefaultSelectors } from 'eslint-plugin-better-tailwindcss/defaults';
+import { commentRules } from './eslint.comments.mjs';
 
 /**
  * Shared between the repo-wide `no-restricted-syntax` entry and the
@@ -17,7 +18,7 @@ const exportStarRestriction = {
 };
 
 /**
- * ISSUE-11: an expected failure names what it expects. A bare `.toThrow()`
+ * An expected failure names what it expects. A bare `.toThrow()`
  * passes for any error, including a typo's TypeError; name the message,
  * pattern or class, or use `assertRejects` from `@acme/errors/testing`.
  * `.not.toThrow()` stays: with no argument it is the strict form.
@@ -32,7 +33,7 @@ const bareToThrowRestriction = {
 };
 
 /**
- * ISSUE-252: a Bun.serve with no hostname binds the wildcard address, and on
+ * A Bun.serve with no hostname binds the wildcard address, and on
  * macOS another process may hold the same port on 127.0.0.1; requests to
  * 127.0.0.1 then reach that process instead (an Ollama or GitHub listener
  * answered a probe test's request). Binding 127.0.0.1 explicitly makes the
@@ -44,17 +45,17 @@ const bunCallee =
 // Every spelling of the wildcard address: IPv4's all-zero forms ('0',
 // '0.0.0.0'), IPv6's (only zeros and colons, bracketed or not: '::', '::0',
 // '::0000', '0:0:0:0:0:0:0:0', '[::]'), the IPv4-mapped '::ffff:0.0.0.0',
-// and the empty string (ISSUE-278, ISSUE-283, ISSUE-286). Loopback ('::1',
+// and the empty string. Loopback ('::1',
 // '127.0.0.1', '::ffff:127.0.0.1') has a non-zero digit.
 const wildcardAddress =
   '/^(0+(\\.0+){0,3}|\\[?[0:]*:[0:]*\\]?|\\[?[0:]*:[fF]{4}:0+(\\.0+){3}\\]?|)$/';
 const bindMessage =
   "Bind the server's address (hostname or host: '127.0.0.1'): a wildcard bind can share its port with another process's loopback listener.";
 /**
- * ISSUE-254 closes the routes the first selector missed: a hostname nested
+ * The routes the first selector missed: a hostname nested
  * in the handler rather than the options, an explicit wildcard address,
  * globalThis.Bun, a destructured serve or listen, Bun.listen, and a node
- * server's listen() with no host. ISSUE-278, ISSUE-283 and ISSUE-286 add
+ * server's listen() with no host; also
  * serve or listen imported from 'bun', Bun under another name (an alias,
  * or 'bun' imported whole, by default name or dynamically), hostname:
  * undefined and every wildcard spelling. Production's listen(port, host, …)
@@ -66,11 +67,11 @@ const unboundServerRestrictions = [
   // The Identifier type matters: esquery reads a Literal's missing name as
   // the string 'undefined', which would match every hostname.
   `CallExpression[callee.property.name=/^(serve|listen)$/]${bunCallee} > ObjectExpression.arguments > Property[key.name='hostname'] > Identifier.value[name='undefined']`,
-  // ISSUE-278: serve and listen imported from 'bun', and Bun under another
+  // Serve and listen imported from 'bun', and Bun under another
   // name, reach the same servers without the Bun callee the selectors see.
   "ImportDeclaration[source.value='bun'] > ImportSpecifier[imported.name=/^(serve|listen)$/]",
   "VariableDeclarator[id.type='Identifier']:matches([init.name='Bun'], [init.object.name='globalThis'][init.property.name='Bun'])",
-  // ISSUE-283, ISSUE-286: 'bun' imported whole (namespace, default, the
+  // 'bun' imported whole (namespace, default, the
   // default by name, or dynamically) is Bun under another name.
   "ImportDeclaration[source.value='bun'] > :matches(ImportNamespaceSpecifier, ImportDefaultSpecifier)",
   "ImportDeclaration[source.value='bun'] > ImportSpecifier[imported.name='default']",
@@ -89,7 +90,7 @@ const unboundServerRestrictions = [
 ].map((selector) => ({ selector, message: bindMessage }));
 
 /**
- * ISSUE-245: an integration file reaches Redis only through the guarded
+ * An integration file reaches Redis only through the guarded
  * helper (`openTestRedis`, whose URL came from `requireTestServices`, which
  * refuses any database or server that is not the slot's own) and never
  * deletes database-wide, so running any one file directly can never touch
@@ -187,7 +188,7 @@ const bunRedisImport = {
 };
 
 /**
- * ISSUE-7's process edge: app code receives configuration and resources as
+ * The process edge: app code receives configuration and resources as
  * arguments from a composition root, so nothing in an app may mutate
  * process.env or globalThis, tests included (each builds its own app).
  * Shared by the repo-wide `no-restricted-syntax` entry and the apps'
@@ -230,7 +231,7 @@ const processMutationRestrictions = [
 const appImportRestrictions = [{ group: ['@acme/*/src/*'] }];
 
 /**
- * ISSUE-7: the web process edge (`server/process-app.ts`) holds the
+ * The web process edge (`server/process-app.ts`) holds the
  * process's app, so importing it is reaching a process-wide locator. Route
  * modules and server action modules (`actions.ts`) may bind `processRoute`
  * only; the process entries (proxy, instrumentation, production start, the
@@ -267,7 +268,7 @@ const processEntries = [
 ];
 
 /**
- * ISSUE-9: the domain and contract packages are pure, so they read no host
+ * The domain and contract packages are pure, so they read no host
  * clock, randomness, environment, timer or runtime at all; the app edges
  * inject each one. The repo-wide list above still applies on top.
  */
@@ -298,8 +299,7 @@ const purePackages = [
  * Every spec runs on the shared fixture (apps/web/e2e/support/fixtures.ts):
  * Playwright's own page fixture and a bare newPage have no bound, while the
  * shared ones fail a stalled page creation by name and keep the evidence
- * that tells the browser, the driver and our server apart (ISSUE-253,
- * ISSUE-276, ISSUE-277, ISSUE-279).
+ * that tells the browser, the driver and our server apart.
  */
 const fixtureMessage =
   'Import test from ./support/fixtures, the shared fixture with a bounded page and failure diagnostics.';
@@ -312,7 +312,7 @@ const sharedFixtureRestrictions = [
   ].map((selector) => ({ selector, message: fixtureMessage })),
   ...[
     "MemberExpression[computed=false][property.name='newPage']",
-    // ISSUE-283: c['newPage'] and c[`newPage`] reach the same method.
+    // C['newPage'] and c[`newPage`] reach the same method.
     "MemberExpression[computed=true][property.value='newPage']",
     "MemberExpression[computed=true] > TemplateLiteral.property[expressions.length=0] > TemplateElement[value.cooked='newPage']",
     "ObjectPattern > Property[key.name='newPage']",
@@ -370,8 +370,10 @@ export default [
   ...tseslint.configs.recommended,
   {
     files: ['**/*.{js,mjs,ts,tsx}'],
+    plugins: { acme: commentRules },
     rules: {
       'no-restricted-syntax': ['error', ...repoSyntaxRestrictions],
+      'acme/no-task-code-comments': 'error',
     },
   },
   // App Router only: the pages-dir heuristic cannot resolve from the repo root.
@@ -513,7 +515,7 @@ export default [
             '@acme/*/src/*',
             '@acme/db',
             '@acme/redis',
-            // ISSUE-167: packages/auth is the framework-free identity domain
+            // Packages/auth is the framework-free identity domain
             // (Identity, Requirement, username shape); Better Auth is a
             // delivery-layer detail apps/web composes, never a domain import.
             'better-auth',
@@ -553,7 +555,7 @@ export default [
     },
   },
   {
-    // The AUTH-6.7 load harness (apps/web/scripts/auth-load) is procedural
+    // The load harness (apps/web/scripts/auth-load) is procedural
     // CLI glue exactly like the root scripts/ tree, not application source.
     files: ['scripts/**/*.ts', 'apps/web/scripts/**/*.ts'],
     rules: {
@@ -710,7 +712,7 @@ export default [
       ],
     },
   },
-  // ISSUE-7: exactly one module per app reads process.env or globalThis,
+  // Exactly one module per app reads process.env or globalThis,
   // the process edge that builds the app (web: server/process-app.ts;
   // realtime: start.ts). Everything else receives what it needs as an
   // argument. Tests may read their test-service URLs; they may not write.

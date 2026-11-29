@@ -1,7 +1,7 @@
 import { sql, type SQL as DrizzleSql } from 'drizzle-orm';
 
 /**
- * What the connected role could do to the schema (ISSUE-39): read from the
+ * What the connected role could do to the schema: read from the
  * catalog for `current_user`. Membership counts as ownership because a
  * member can `set role` to the owner and alter what it owns.
  */
@@ -65,7 +65,7 @@ export function runtimeRoleProblems(
 }
 
 /**
- * Production serves only as its runtime role (ISSUE-39, ISSUE-101): the web
+ * Production serves only as its runtime role: the web
  * app as `acme_web`, the realtime service as `acme_realtime`; migrations
  * run as the owner from a separate release app (ADR 0041). Reads validated config,
  * so a development server running as the local owner still starts.

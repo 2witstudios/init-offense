@@ -1,6 +1,6 @@
 #!/usr/bin/env bun
 /**
- * Decides whether deploy-staging ships a main commit (ISSUE-51, owner
+ * Decides whether deploy-staging ships a main commit (owner
  * decision 2026-09-23): staging deploys when the CI gate job is green and
  * the Browser E2E run is green. The gate needs every CI job, the
  * dependency audit included (ADR 0039), so a new advisory holds staging
@@ -11,7 +11,7 @@
  * Both workflows trigger deploy-staging on completion. The one that
  * completes last decides (a tie goes to CI), so a commit ships once, and
  * only while it is still main's tip: a later re-run of an older commit's
- * CI or E2E never rolls staging back (ISSUE-59). Writes
+ * CI or E2E never rolls staging back. Writes
  * `deploy=true|false` to $GITHUB_OUTPUT when set, and the reason to stdout.
  */
 import { appendFileSync } from 'node:fs';

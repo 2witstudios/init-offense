@@ -14,7 +14,7 @@ const decodeAddress = (hex: string) =>
  * This machine's single default IPv4 gateway from the text of
  * `/proc/net/route`, or null when there is none or more than one. On Fly the
  * gateway is the host end of the machine's private link, the one address
- * fly-proxy connects from (measured on staging, ISSUE-162); an ambiguous
+ * fly-proxy connects from (measured on staging); an ambiguous
  * table resolves nothing rather than guess which hop is the proxy.
  */
 export function defaultGateway(routeTable: string): string | null {

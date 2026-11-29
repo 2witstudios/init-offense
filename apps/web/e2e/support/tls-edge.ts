@@ -6,15 +6,14 @@ import { join } from 'node:path';
  * A loopback TLS edge in front of a plain-HTTP production app instance:
  * production configuration requires an HTTPS origin (Secure session
  * cookies need one in a real client), so every local production-mode
- * server this repo starts — the browser suite's server and the AUTH-6.7
- * load harness's instances — fronts itself with one of these. The
+ * server this repo starts — the browser suite's server and the load harness's instances — fronts itself with one of these. The
  * certificate is self-signed per call, generated into a private temporary
  * directory and deleted once loaded, so the private key never sits on disk
- * under any directory a test artifact upload could pick up (ISSUE-78).
+ * under any directory a test artifact upload could pick up.
  *
  * `appPort` may be several ports: each request round-robins across them,
  * one public origin load-balancing across backend processes, which is how
- * the AUTH-6.7 load harness presents its two application instances as the
+ * the load harness presents its two application instances as the
  * one origin every session, cookie and origin check must agree on.
  */
 export function createSelfSignedTlsEdge({

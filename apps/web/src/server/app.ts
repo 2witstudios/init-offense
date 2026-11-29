@@ -37,7 +37,7 @@ export type AppDependencies = {
    * them with a few requests; production uses the defaults.
    */
   readonly afterResponseLimits?: AfterResponseLimits;
-  /** A ready Redis client in place of dialing `REDIS_URL`: the seam integration suites bound key expiry at (ISSUE-237). */
+  /** A ready Redis client in place of dialing `REDIS_URL`: the seam integration suites bound key expiry at. */
   readonly redisClient?: NonNullable<
     Parameters<typeof createRedis>[0]['client']
   >;
@@ -81,7 +81,7 @@ export function createApp({
     ...(redisClient ? { client: redisClient } : {}),
   });
   const alertRecorder = createAlertRecorder({ redis, clock });
-  // AUTH-7.7: every existing `logger.log` call site (auth, retention, HTTP)
+  // Every existing `logger.log` call site (auth, retention, HTTP)
   // feeds both the durable Redis alert state and the in-process metrics
   // counters, once each, with no per-site change.
   const logger = withAlertRecording(baseLogger, alertRecorder, metrics);
@@ -155,16 +155,16 @@ export function createApp({
     logger,
     database,
     redis,
-    /** AUTH-7.7's bounded-cardinality in-process counters (`/api/ops/metrics`). */
+    /** The bounded-cardinality in-process counters (`/api/ops/metrics`). */
     metrics,
-    /** The alert state this process keeps without Redis (ISSUE-191). */
+    /** The alert state this process keeps without Redis. */
     localAlertState: {
       limiterUnavailableSince: () => alertRecorder.limiterUnavailableSince(),
     },
     /** The composed auth server, validated and built on first use. */
     auth: (): AuthServer => (auth ??= composeAuth()),
     /**
-     * `OPS_PROBE_TOKEN` (AUTH-7.7): refuses, like the webhook secret, rather
+     * `OPS_PROBE_TOKEN`: refuses, like the webhook secret, rather
      * than serve `/api/ops/alerts`/`/api/ops/metrics` unauthenticated.
      */
     opsProbeToken: (): string => {
@@ -177,7 +177,7 @@ export function createApp({
     /**
      * Logs how much auth work handed off past its answer is still unfinished
      * (`auth.mail.abandoned`, a count only) when a shutdown's deadline cuts
-     * it off (ISSUE-214). Silent when there is none.
+     * it off. Silent when there is none.
      */
     reportUnfinishedWork: () => {
       const pending = auth?.pendingWork() ?? 0;
@@ -191,7 +191,7 @@ export function createApp({
     isDraining: drainState.isDraining,
     drain: drainState.drain,
     /**
-     * Drains, lets auth finish the work it answered before doing (ISSUE-185),
+     * Drains, lets auth finish the work it answered before doing,
      * then closes both pools.
      */
     close: async () => {

@@ -15,7 +15,7 @@ import {
   withoutPasskeyAutofill,
 } from './support/webauthn';
 
-// ISSUE-107: a form disables its field and button while its answer is on
+// A form disables its field and button while its answer is on
 // the way, and a disabled control loses focus. With JavaScript on, each
 // answer (sent, refused, or unavailable after a transport failure) must
 // hand keyboard focus back to the form's field, or to the next step's
@@ -28,7 +28,7 @@ test.beforeEach(async ({ request }) => {
 /** Types into `field` and submits with Enter, touching nothing else. */
 const submitByKeyboard = async (field: Locator, value: string) => {
   // The page streams in behind the root loading boundary; a focus sent
-  // before the reveal lands on the hidden copy (ISSUE-45).
+  // before the reveal lands on the hidden copy.
   await expect(field).toBeVisible();
   await field.focus();
   await expect(field).toBeFocused();
@@ -142,7 +142,7 @@ test('a sign-in link resend lost in transport returns focus to the email field',
   await assertNoSeriousFindings(page);
 });
 
-// ISSUE-118: the passkey button is disabled while its ceremony runs, the
+// The passkey button is disabled while its ceremony runs, the
 // same focus drop. A ceremony that ends without signing in hands focus
 // back to the email field its notice points to. These two endings reach
 // every engine; a cancelled ceremony needs Chromium's virtual

@@ -218,7 +218,7 @@ export function assertTtlSeconds(ttlSeconds: number) {
 /**
  * The most members one presence read or sweep may range. Bounds each
  * script's work and reply, and keeps the sweep's `unpack` well under Lua's
- * limit (ISSUE-46).
+ * limit.
  */
 export const PRESENCE_LIMIT_MAX = 1000;
 /** The most live connections `readUserConnections` returns for one user. */

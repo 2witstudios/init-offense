@@ -10,7 +10,7 @@ import {
 } from './support/stall-evidence';
 
 /**
- * ISSUE-279: a page creation that never finishes must leave the evidence
+ * A page creation that never finishes must leave the evidence
  * that says which layer stopped: the browser (a page-creation command it
  * never answered), the driver (Playwright's own event loop starved, so an
  * answer could not be read), or our server (its event loop silent in the

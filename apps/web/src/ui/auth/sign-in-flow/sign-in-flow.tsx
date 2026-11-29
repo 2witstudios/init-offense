@@ -71,7 +71,7 @@ export function SignInFlow({
   const { state, dispatch, now, postLink, resend, changeEmail } =
     useLinkRequest(requestLink, clock);
   // The passkey button is disabled while its ceremony runs, so its answer
-  // owes focus the same way (ISSUE-118). Each settle is a new object.
+  // owes focus the same way. Each settle is a new object.
   const [passkeyAnswer, setPasskeyAnswer] = useState<PasskeyOutcome>();
   useFocusAfterAnswer(
     passkeyAnswer,

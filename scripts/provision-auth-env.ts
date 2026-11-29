@@ -8,7 +8,7 @@
  * then on.
  * The value is written directly into .env and never printed or logged.
  * Provisions BETTER_AUTH_SECRET (session signing) and RECIPIENT_HASH_SECRET
- * (ADR 0044, ISSUE-141: keys the suppression ledger and per-recipient
+ * (ADR 0044, keys the suppression ledger and per-recipient
  * rate-limit buckets independently of BETTER_AUTH_SECRET) — two distinct
  * values, never the same one copied twice.
  * Usage: bun scripts/provision-auth-env.ts

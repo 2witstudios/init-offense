@@ -3,7 +3,7 @@ import { returnableDestination } from './redirect';
 /**
  * The emailed sign-in link opens a no-store confirmation page; the token is
  * only redeemed by an explicit same-origin POST (scanner safety). Besides
- * the opaque token (ISSUE-2) the link keeps only the requested local
+ * the opaque token the link keeps only the requested local
  * destinations, re-validated here and again on redemption; they grant
  * nothing. Better Auth's absent-destination default "/" becomes the
  * configured signed-in home (`appConfig.homeRoute`).

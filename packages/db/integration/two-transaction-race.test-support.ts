@@ -18,7 +18,7 @@ export type RaceRow = {
  * never advance past an earlier transaction that is still open, even though
  * a later one already committed. A third, uninvolved connection (`connC` /
  * `drizzleC`) is also opened, for the caller's own reads. `commitA` commits
- * A and returns once both rows are final (ISSUE-82): the cluster-wide
+ * A and returns once both rows are final: the cluster-wide
  * snapshot xmin can still be held back by another database's transaction.
  */
 export async function openOutOfOrderTransactions(

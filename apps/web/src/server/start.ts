@@ -23,16 +23,16 @@ const nextApp = next({ dev: false, port });
 // Production must not boot without validated auth configuration (secret,
 // Resend sender/key, webhook secret, HTTPS origin): building the server
 // reads it eagerly and its errors name fields only. startProductionServer
-// opens the port first behind a start-up gate (ISSUE-172), refuses a
+// opens the port first behind a start-up gate, refuses a
 // DATABASE_URL role that could create or alter schema objects, prepares
-// Next, and only then lets a request reach Next (ISSUE-39, ISSUE-193); a
+// Next, and only then lets a request reach Next; a
 // refusal rejects `started` and the process exits.
 const { server, started } = startProductionServer({
   app,
   nextApp,
   refuseRole: () => refuseSchemaAlteringRole(app, 'acme_web'),
   // The one read of the route table, for the `gateway` keyword in
-  // AUTH_TRUSTED_PROXIES (ISSUE-162); unreadable, it trusts nothing for it.
+  // AUTH_TRUSTED_PROXIES; unreadable, it trusts nothing for it.
   readRouteTable: () => {
     try {
       return readFileSync('/proc/net/route', 'utf8');
@@ -46,7 +46,7 @@ const { server, started } = startProductionServer({
 await started;
 // The one bounded retention sweep runs at start and then hourly in this
 // process; `unref` never holds it open. The start-up run waits for Redis to
-// answer first (ISSUE-146): a freshly started Fly machine's Redis connection
+// answer first: a freshly started Fly machine's Redis connection
 // is not necessarily ready the instant this process is ready, and
 // readiness already reports 503 correctly during that window (a live check
 // per request, never a boot flag) — this only stops the sweep from logging

@@ -168,7 +168,7 @@ const INLINE_COLOURS = ['background', 'color'] as const;
 /**
  * Each element that sets a colour inline with no `!important` dark-block
  * rule overriding that same property on it: a light value that would
- * survive into a dark client (ISSUE-167). Named `<tag class> property` so a
+ * survive into a dark client. Named `<tag class> property` so a
  * failure is findable.
  */
 export function inlineColoursWithoutDarkOverride(html: string): string[] {

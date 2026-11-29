@@ -11,7 +11,7 @@ setupRitewayBun();
 const { databaseUrl: url } = requireTestServices(process.env);
 
 /**
- * ISSUE-82: `pg_snapshot_xmin` is cluster-wide (ADR 0032 §1), so an
+ * `pg_snapshot_xmin` is cluster-wide (ADR 0032 §1), so an
  * xid-holding transaction in another database of the same PostgreSQL (on
  * the shared local stack, another checkout's slot) holds back this
  * database's drain. The `postgres` maintenance database stands in for that

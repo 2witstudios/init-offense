@@ -11,7 +11,7 @@ const OWNED_PASSKEY_PATHS = new Set([
 ]);
 
 /**
- * AUTH-6.3-AC4: "bypassing passkey credential ownership" is one of the four
+ * "bypassing passkey credential ownership" is one of the four
  * named negative controls, but the only code that refuses a rename or
  * removal of someone else's passkey is `requireResourceOwnership`, vendored
  * inside `@better-auth/passkey` (node_modules, untracked) — no repo-owned

@@ -13,7 +13,7 @@ requireTestServices(process.env);
 setupRitewayBun();
 
 /**
- * AUTH-7.6 AC1: the post-restore step a restored database's operator runs
+ * The post-restore step a restored database's operator runs
  * before it takes traffic. Proves the real path for both auth surfaces the
  * criterion names — a real session cookie AND a real, unredeemed magic-link
  * token — plus a real rate-limit key, through `database.purgeAllForRestore`

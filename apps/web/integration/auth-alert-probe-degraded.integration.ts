@@ -41,7 +41,7 @@ async function productionHeaders(): Promise<Headers> {
 type IncidentsPost = { readonly body: string; readonly headers: Headers };
 
 /**
- * A real Incidents receiver seam (ISSUE-210): a loopback server capturing
+ * A real Incidents receiver seam: a loopback server capturing
  * each post, behind the repository's self-signed TLS edge, since
  * notify-drive refuses a non-https webhook.
  */
@@ -110,7 +110,7 @@ async function runProbe(origin: string, webhookUrl: string) {
 }
 
 /**
- * ISSUE-199: with Redis unreachable to the instance answering
+ * With Redis unreachable to the instance answering
  * `/api/ops/alerts` but readiness still passing (a GET failure while PING
  * passes, or an instance that never saw the limiter fail), the endpoint
  * answers 200 with no condition and `redisState: "unreachable"`. The probe
@@ -197,7 +197,7 @@ describe('ISSUE-199 the probe over an unreadable alert state', () => {
 });
 
 /**
- * ISSUE-208: a Redis that stops answering (connections open, nothing
+ * A Redis that stops answering (connections open, nothing
  * relayed) must not hold `/api/ops/alerts` open: each read has its own
  * budget, and the endpoint answers an unreachable snapshot within it.
  */

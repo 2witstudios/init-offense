@@ -9,7 +9,7 @@ const NOW = '2026-09-25T12:00:00.000Z';
 const clock = { now: () => NOW };
 
 /**
- * ISSUE-191: the limiter shares the alert Redis, so its since-time is also
+ * The limiter shares the alert Redis, so its since-time is also
  * kept in process and must survive that Redis being unreadable.
  */
 describe('alert state with the limiter kept in process (ISSUE-191)', () => {

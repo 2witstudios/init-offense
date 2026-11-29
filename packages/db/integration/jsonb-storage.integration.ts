@@ -11,7 +11,7 @@ setupRitewayBun();
 const { databaseUrl: url } = requireTestServices(process.env);
 
 /**
- * ISSUE-4: drizzle-orm 0.45.2's built-in `jsonb()` double-encoded every
+ * Drizzle-orm 0.45.2's built-in `jsonb()` double-encoded every
  * write (`JSON.stringify` in `mapToDriverValue`, then Bun SQL serializes
  * the resulting string again), so `jsonb_typeof` reported `'string'` and
  * `->>` read NULL. These assertions read the stored bytes directly with a

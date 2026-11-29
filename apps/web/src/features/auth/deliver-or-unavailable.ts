@@ -9,7 +9,7 @@ import {
 /**
  * The one auth mail path (`send-mail.ts`): `suppressed`
  * when the recipient hard-bounced or complained, so nothing was sent
- * (ADR 0025, ISSUE-54).
+ * (ADR 0025).
  */
 export type Deliver = (
   message: AuthEmailMessage,

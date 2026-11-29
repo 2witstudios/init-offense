@@ -101,7 +101,7 @@ describe('clientNetworks (AUTH-3.10)', () => {
     { scope: 'ipv6_48' as const, network: `${prefix}::/48` },
   ];
 
-  /** Each IPv4-embedding or zone-id form, and the network it is its own (ISSUE-257). */
+  /** Each IPv4-embedding or zone-id form, and the network it is its own. */
   const forms = [
     ['::ffff:0:1.2.3.4', v4('1.2.3.0/24')],
     ['::ffff:0:5.6.7.8', v4('5.6.7.0/24')],

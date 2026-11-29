@@ -1,4 +1,4 @@
-/** A caller of one running AUTH-6.7 origin, over the self-signed edge. */
+/** A caller of one running load-test origin, over the self-signed edge. */
 export function createHttpClient(originUrl: string) {
   const fetchInsecure = (path: string, init: RequestInit = {}) =>
     fetch(`${originUrl}${path}`, {

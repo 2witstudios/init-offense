@@ -4,7 +4,7 @@ import { readFile } from 'node:fs/promises';
 import { openPage } from './fixtures';
 
 /**
- * The stall evidence's live controls (ISSUE-279, ISSUE-282): freezing this
+ * The stall evidence's live controls: freezing this
  * worker's browser with SIGSTOP so a page creation really stalls in the
  * browser, and thawing it however the attempt ends.
  */

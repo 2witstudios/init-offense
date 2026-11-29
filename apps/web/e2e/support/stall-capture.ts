@@ -17,7 +17,7 @@ import {
 } from './stall-evidence';
 
 /**
- * Collects what a stalled page creation leaves behind (ISSUE-279), so the
+ * Collects what a stalled page creation leaves behind, so the
  * next stall says whether the browser, the driver or our server stopped:
  * Playwright's protocol traffic for the test, the driver's event-loop
  * delay, the server log's requests and event-loop samples, and the host's
@@ -53,7 +53,7 @@ type Message = {
 /**
  * The target a create response returned (Chromium's and Firefox's targetId,
  * WebKit's pageProxyId) or an attach event is for, so the verdict keys the
- * new page to its own attach (ISSUE-287). An opaque handle, like a session.
+ * new page to its own attach. An opaque handle, like a session.
  */
 const targetOf = ({ method, params, result }: Message) =>
   attachEvents.has(method ?? '')
@@ -70,7 +70,7 @@ const reduce = (message: Message) => {
     // Chromium and Firefox address a page by sessionId, WebKit by pageProxyId.
     session: handle(sessionId ?? pageProxyId),
     // The session a new target's attach event opens, so the verdict judges
-    // only the new page's own commands (ISSUE-284).
+    // only the new page's own commands.
     opens: attachEvents.has(method ?? '')
       ? handle(params?.sessionId ?? params?.pageProxyId)
       : undefined,
@@ -141,7 +141,7 @@ export function startWindow() {
  * The whole evidence capture's budget, well inside the test's 30 s after a
  * 15 s bound: the first captured stall spent its remaining 15 s on ps and
  * the server log at load 222 and surfaced as a bare "Test timeout", not the
- * named failure (ISSUE-282). Reading gets most of it; writing the rest.
+ * named failure. Reading gets most of it; writing the rest.
  */
 export const CAPTURE_BUDGET_MS = 3_000;
 const READ_BUDGET_MS = 2_000;

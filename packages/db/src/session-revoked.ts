@@ -5,7 +5,7 @@ import { appendOutboxEvent } from './outbox';
 type Tx = Pick<BunSQLDatabase, 'execute' | 'insert'>;
 
 /**
- * The one `session.revoked` outbox append (ISSUE-8 AC2), run inside the
+ * The one `session.revoked` outbox append, run inside the
  * caller's transaction: one row on the revoked user's own inbox topic
  * (`user:<userId>:inbox`), naming that user. Shared by every revocation
  * path (`appendSessionRevoked`, `revokeOtherSessions`) so the event shape

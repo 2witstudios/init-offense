@@ -6,7 +6,7 @@ import { linkFrom, tokenOf } from './fixtures';
 import { requireTestServices } from '@acme/config';
 
 /**
- * ISSUE-121: since ISSUE-119 an approved change to a taken address mails
+ * An approved change to a taken address mails
  * that address's owner a notice, and a free one gets a verification link.
  * The new address is metered at /change-email by the same recipient windows
  * as a sign-in link (3 a minute, 10 an hour, 20 a day, ADR 0025) under an

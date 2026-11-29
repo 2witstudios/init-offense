@@ -21,7 +21,7 @@ test('a burst of notifications for many committed, distinct-payload rows produce
   const delivered: OutboxRow[] = [];
   const BURST_SIZE = 30;
   const topic = buildRoomTopic(systemId.next());
-  // Two counters, for two different regressions (RT-2.3b-f1 criterion 2):
+  // Two counters, for two different regressions:
   // `relevantQueries` (from the sink) is precise but, on its own, cannot
   // tell one coalesced query that happens to grab every row from many
   // uncoalesced queries that each happen to grab every row too (removing
@@ -183,7 +183,7 @@ test('a LISTEN reconnect drains from the in-memory cursor, missing nothing', asy
 
     // Two independent proofs: the reconnect itself happened (via
     // `onListenWake`, immune to any other suite's traffic on the shared
-    // channel — RT-2.3b-f1 criterion 2), and the row was actually
+    // channel), and the row was actually
     // delivered.
     await waitFor(() => listenWakeCount > listenWakesBeforeKill, 15_000);
     await waitFor(

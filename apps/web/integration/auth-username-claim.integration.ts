@@ -158,7 +158,7 @@ describe('AUTH-4.2 username claim', () => {
     });
   });
 
-  // /change-email is a real AUTH-5.6 surface (covered in its own suite), not
+  // /change-email is a real surface (covered in its own suite), not
   // a disabled path: only the general profile-update bypass stays closed.
   test('the general profile update surface is closed', async () => {
     const { email, cookie } = await signUp();

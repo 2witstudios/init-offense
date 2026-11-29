@@ -6,7 +6,7 @@ import { createBrowserConnectionStore } from '../../src/features/realtime/browse
  * `createBrowserConnectionStore` production wiring (real `WebSocket`,
  * `fetch`, `performance.now`/`setTimeout`, `document.visibilitychange`) in a real
  * browser against the real `apps/realtime` scaffold. The test stubs
- * `window.fetch`'s answer for `/api/realtime/ticket` (RT-2.4a is a parallel,
+ * `window.fetch`'s answer for `/api/realtime/ticket` (the route is a parallel,
  * unmerged leaf), not this module.
  */
 declare global {

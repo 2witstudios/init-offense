@@ -44,13 +44,13 @@ export const notBefore = (later: PgColumn, earlier: PgColumn): SQL =>
 
 /**
  * The shape of a jsonb column that has no protocol contract yet because
- * nothing writes it (ISSUE-24): any JSON object. Its first writer replaces
+ * nothing writes it: any JSON object. Its first writer replaces
  * it with the protocol schema it writes.
  */
 export const jsonObjectSchema = z.record(z.string(), z.json());
 
 /**
- * The only jsonb column (ISSUE-24). It cannot be declared without the
+ * The only jsonb column. It cannot be declared without the
  * schema of the value it stores: every write is parsed first, and a value
  * that does not match fails with a typed `VALIDATION` AppError before it
  * reaches the driver, never as an opaque Postgres type error or a silently

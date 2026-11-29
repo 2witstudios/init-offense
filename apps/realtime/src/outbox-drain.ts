@@ -2,12 +2,12 @@ import type { OutboxPosition, OutboxRow } from '@acme/db';
 import type { Logger } from '@acme/logger';
 
 /**
- * Hands drained rows to whatever consumes them; RT-2.3c wires the real
- * fan-out to subscribed sockets. This leaf stops at the seam.
+ * Hands drained rows to whatever consumes them: the
+ * fan-out to subscribed sockets. This module stops at the seam.
  *
  * Synchronous by contract (ADR 0032 §4): the drain loop calls `sink` and
  * advances its cursor in the same tick, with no `await` between them, so a
- * subscribe racing the drain (RT-2.3c's ring) never observes a cursor that
+ * subscribe racing the drain (the ring) never observes a cursor that
  * has moved past rows the sink has not yet published. A sink with its own
  * async work (a socket write, a ring append) queues that work after this
  * synchronous hand-off — fire-and-forget from the loop's point of view —
@@ -18,7 +18,7 @@ export type OutboxRowsSink = (rows: readonly OutboxRow[]) => void;
 const MAX_DRAIN_LIMIT = 500;
 
 export type OutboxDrainDeps = {
-  /** `createDatabase()`'s bound drain read (RT-2.3b, `@acme/db`'s `outboxOperations`). */
+  /** `createDatabase()`'s bound drain read (`@acme/db`'s `outboxOperations`). */
   readonly drainOutbox: (
     cursor: OutboxPosition,
     limit?: number,
@@ -200,7 +200,7 @@ export async function startOutboxDrain({
    * subscribe and every reconnect), before the wake it triggers. Lets a
    * test observe that a reconnect drove this instance's own subscription,
    * independent of database content or any other listener's traffic on
-   * the shared `outbox` channel (RT-2.3b-f1 criterion 2).
+   * the shared `outbox` channel.
    */
   readonly onListenWake?: () => void;
 }): Promise<OutboxDrainControl> {

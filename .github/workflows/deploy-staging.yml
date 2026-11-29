@@ -1,13 +1,13 @@
 name: Deploy staging
 # Continuous deployment of main to the always-on Fly.io staging app
-# (AUTH-7.0, DEC-40). A main push deploys once the CI gate job and the Browser E2E
-# run are both green (scripts/staging-gate.ts, ISSUE-51); the gate includes
+#. A main push deploys once the CI gate job and the Browser E2E
+# run are both green (scripts/staging-gate.ts); the gate includes
 # the dependency audit (ADR 0039). The release-only migrator app
 # (fly.migrate.toml) deploys first: its release command migrates as the
 # schema owner and it creates no machines. Only then does `fly deploy` build
-# and roll out the web app, which never holds the owner credential (ISSUE-102,
+# and roll out the web app, which never holds the owner credential (
 # ADR 0041). Both build remotely from apps/web/Dockerfile. Production rollout is
-# a separate, human-gated step (AUTH-7.2/7.3) and is never automated here.
+# a separate, human-gated step and is never automated here.
 on:
   workflow_run:
     workflows: [CI, Browser E2E]
