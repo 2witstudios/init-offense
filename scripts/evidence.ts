@@ -1,6 +1,7 @@
 import { readFile, readdir, stat } from 'node:fs/promises';
 import { join, resolve } from 'node:path';
 import ts from 'typescript';
+import { ciLaneProblems } from './evidence-lanes';
 import { claimsIntegrationSuite } from './test-integration';
 
 const root = resolve(import.meta.dir, '..');
@@ -67,8 +68,7 @@ export function classifyTestFile(relativePath: string): TestTier {
   // under src/, and any .integration.tsx or .e2e.tsx (Playwright's testMatch
   // is **/*.e2e.ts), is executed by no runner and falls through to orphan,
   // as does a src/, scripts/ or integration/ suite outside a workspace
-  // (apps/*, packages/*): no workspace runner reaches it (ISSUE-171,
-  // ISSUE-180).
+  // (apps/*, packages/*): no workspace runner reaches it.
   if (/^(apps|packages)\/[^/]+\/src\/.+\.test\.tsx?$/.test(relativePath))
     return 'unit';
   // A workspace's own operational scripts (e.g. apps/web/scripts/auth-load),
@@ -412,6 +412,12 @@ export async function collectEvidence(): Promise<EvidenceReport> {
     ...ciGateProblems(
       await readTextIfExists(join(root, '.github/workflows/ci.yml')),
     ),
+    ...ciLaneProblems({
+      'ci.yml': await readTextIfExists(join(root, '.github/workflows/ci.yml')),
+      'e2e.yml': await readTextIfExists(
+        join(root, '.github/workflows/e2e.yml'),
+      ),
+    }),
   ];
   return {
     ok: problems.length === 0,

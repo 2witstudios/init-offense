@@ -14,9 +14,16 @@ concurrency:
 # Actions are pinned to full commit SHAs with the version as a trailing
 # comment; Dependabot proposes the bumps (ADR 0040, `bun policy` enforces).
 # No shared task-output cache: correctness runs fresh; setup-bun caches its binary.
+#
+# Two lanes (ADR 0051, bun evidence enforces the conditions). A pull request
+# into the default branch, and every push to it, runs the full gate. A pull
+# request into any other branch runs only the affected lane, so leaves that
+# land on an integration branch are batched: the full gate runs once, on the
+# integration branch's own pull request into the default branch.
 jobs:
   checks:
     name: ${{ matrix.task }}
+    if: ${{ github.event_name != 'pull_request' || github.base_ref == github.event.repository.default_branch }}
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     strategy:
@@ -46,7 +53,7 @@ jobs:
       APP_VERSION: ci
       GIT_COMMIT: ${{ github.sha }}
       # Nonempty sentinels: the `build` task's check:build-isolation step
-      # (AUTH-6.3) greps the compiled client bundle for these exact values
+      # greps the compiled client bundle for these exact values
       # to prove no server secret leaks into browser-shipped code. An empty
       # value here would let that scan search for "" and never find a real
       # leak. BETTER_AUTH_SECRET and RECIPIENT_HASH_SECRET must each satisfy
@@ -66,6 +73,30 @@ jobs:
       - run: bun run ${{ matrix.task }}
         env:
           GH_TOKEN: ${{ matrix.task == 'policy' && github.token || '' }}
+
+  affected:
+    name: Affected checks
+    if: ${{ !(github.event_name != 'pull_request' || github.base_ref == github.event.repository.default_branch) }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      TURBO_TELEMETRY_DISABLED: '1'
+      NEXT_TELEMETRY_DISABLED: '1'
+      PUBLIC_APP_URL: https://ci.example.invalid
+      APP_VERSION: ci
+      GIT_COMMIT: ${{ github.sha }}
+      BASE_REF: ${{ github.base_ref }}
+    # Full history: the affected set is the diff against the merge base.
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
+        with:
+          bun-version: '1.4.2'
+      - run: bun install --frozen-lockfile
+      - run: bun check:affected "origin/$BASE_REF"
 
   audit:
     name: Dependency vulnerability audit
@@ -99,6 +130,7 @@ jobs:
 
   integration:
     name: Infrastructure contracts
+    if: ${{ github.event_name != 'pull_request' || github.base_ref == github.event.repository.default_branch }}
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     env:
@@ -150,22 +182,33 @@ jobs:
       # per-PR cost at one Chromium run; bun evidence enforces the split).
 
   # The one required check for the main ruleset (policy/github/repository.json)
-  # and the CI half of deploy-staging's condition: it passes only when every
-  # CI job above passed, the dependency audit included (ADR 0039).
+  # and the CI half of deploy-staging's condition. A lane that did not apply
+  # ends `skipped`; the lane that did apply must have passed, the dependency
+  # audit included (ADR 0039).
   gate:
     name: CI gate
     runs-on: ubuntu-24.04
     timeout-minutes: 5
-    needs: [checks, audit, migrations, integration]
+    needs: [checks, affected, audit, migrations, integration]
     if: always()
     steps:
-      - name: Require every CI job to pass
+      - name: Require every applicable CI job to pass
         env:
-          RESULTS: ${{ join(needs.*.result, ' ') }}
+          FULL: ${{ github.event_name != 'pull_request' || github.base_ref == github.event.repository.default_branch }}
+          CHECKS: ${{ needs.checks.result }}
+          AFFECTED: ${{ needs.affected.result }}
+          AUDIT: ${{ needs.audit.result }}
+          MIGRATIONS: ${{ needs.migrations.result }}
+          INTEGRATION: ${{ needs.integration.result }}
         run: |
-          for result in $RESULTS; do
-            if [ "$result" != success ]; then
-              echo "CI gate: a required job ended $result"
+          if [ "$FULL" = true ]; then
+            required="checks=$CHECKS integration=$INTEGRATION"
+          else
+            required="affected=$AFFECTED"
+          fi
+          for entry in $required "audit=$AUDIT" "migrations=$MIGRATIONS"; do
+            if [ "${entry#*=}" != success ]; then
+              echo "CI gate: required job ${entry%=*} ended ${entry#*=}"
               exit 1
             fi
           done
@@ -174,7 +217,7 @@ jobs:
     name: Report failure to drive Incidents
     runs-on: ubuntu-24.04
     timeout-minutes: 5
-    needs: [checks, audit, migrations, integration]
+    needs: [checks, affected, audit, migrations, integration]
     if: failure()
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
