@@ -14,6 +14,7 @@ import {
 } from './deliver-or-unavailable';
 import {
   emailedLinkIdentifier,
+  emailedLinkPrefix,
   generateEmailedLinkToken,
   type EmailedLinkPurpose,
 } from './emailed-link-token';
@@ -42,14 +43,14 @@ export const EMAIL_CHANGE_VERIFY_PATH = '/email-change/verify';
 /**
  * The final step's one transaction (`@acme/db`'s
  * `completeEmailChange`): move the account to the new address and delete
- * every outstanding sign-in link (stored under `signInPurpose`) whose
+ * every outstanding sign-in link (identifier starting `signInPrefix`) whose
  * subject is the old one. `stale` changed nothing.
  */
 export type CompleteEmailChange = (input: {
   readonly userId: string;
   readonly email: string;
   readonly newEmail: string;
-  readonly signInPurpose: EmailedLinkPurpose;
+  readonly signInPrefix: string;
 }) => Promise<'changed' | 'stale'>;
 
 /** Server-side subject of an email-change token; never inside the link. */
@@ -212,7 +213,7 @@ export const emailChangePlugin = (dependencies: {
           // still mailed to the old address commit together.
           const completion = await dependencies.completeEmailChange({
             ...verified,
-            signInPurpose: 'sign-in',
+            signInPrefix: emailedLinkPrefix('sign-in'),
           });
           if (completion === 'stale') throw invalidToken();
           const updated = await ctx.context.internalAdapter.findUserById(

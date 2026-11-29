@@ -8,7 +8,7 @@ import type { Logger } from '@acme/logger';
 import type { AuthConfig } from '@acme/config';
 import type { AuthEmailSender, AuthDeliveryLedger } from './mail-types';
 import {
-  emailedLinkIdentifier,
+  magicLinkStoredToken,
   generateEmailedLinkToken,
 } from './emailed-link-token';
 import { emailChangePlugin, type CompleteEmailChange } from './email-change';
@@ -175,7 +175,7 @@ const composeBetterAuth = (dependencies: {
         generateToken: () => generateEmailedLinkToken(),
         storeToken: {
           type: 'custom-hasher',
-          hash: async (token) => emailedLinkIdentifier('sign-in', token),
+          hash: async (token) => magicLinkStoredToken(token),
         },
         sendMagicLink: createSendMagicLink({
           origin,

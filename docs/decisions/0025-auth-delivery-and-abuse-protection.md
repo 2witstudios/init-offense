@@ -26,6 +26,8 @@ adds the delivery and abuse controls ADR 0020 requires before activation.
 token>` as the `verification.identifier`. The subject (the email for
   sign-in; the account, current address and new address for an email
   change) lives in `value`, with the expiry in `expires_at` (five minutes).
+  Sign-in rows also carry the `magic-link:` namespace Better Auth's
+  magic-link plugin adds to its own rows from 1.7.7.
   The purpose prefix scopes the lookup, so a token redeems only in the
   flow it was issued for. Redemption goes through Better Auth's atomic
   `consumeVerificationValue`: one transaction per token under a consume

@@ -22,11 +22,36 @@ export function generateEmailedLinkToken(): string {
   );
 }
 
+const digest = (token: string): string =>
+  createHash('sha3-256').update(token).digest('hex');
+
 /**
- * The only form of a token the server keeps. The purpose prefix scopes the
- * lookup, so a token issued for one flow can never be consumed by another.
+ * Better Auth's magic-link plugin prepends this to whatever its token
+ * hasher returns, so its rows can never be consumed as another plugin's.
+ */
+const MAGIC_LINK_NAMESPACE = 'magic-link:';
+
+/**
+ * What the magic-link plugin's hasher returns for a sign-in token: the
+ * stored identifier without the namespace the plugin adds itself.
+ */
+export const magicLinkStoredToken = (token: string): string =>
+  `sign-in:${digest(token)}`;
+
+/**
+ * Everything before the digest in a stored identifier. Sign-in rows are
+ * written by the magic-link plugin and carry its namespace; the email-change
+ * rows are written here and do not.
+ */
+export const emailedLinkPrefix = (purpose: EmailedLinkPurpose): string =>
+  `${purpose === 'sign-in' ? MAGIC_LINK_NAMESPACE : ''}${purpose}:`;
+
+/**
+ * The only form of a token the server keeps, exactly as its row's
+ * identifier. The purpose prefix scopes the lookup, so a token issued for
+ * one flow can never be consumed by another.
  */
 export const emailedLinkIdentifier = (
   purpose: EmailedLinkPurpose,
   token: string,
-): string => `${purpose}:${createHash('sha3-256').update(token).digest('hex')}`;
+): string => `${emailedLinkPrefix(purpose)}${digest(token)}`;

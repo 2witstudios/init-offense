@@ -38,7 +38,7 @@ export const memoryTables = () => ({
  */
 const memoryEmailChange =
   (tables: ReturnType<typeof memoryTables>): CompleteEmailChange =>
-  async ({ userId, email, newEmail, signInPurpose }) => {
+  async ({ userId, email, newEmail, signInPrefix }) => {
     const user = tables.user.find(
       (row) => row.id === userId && row.email === email,
     );
@@ -47,7 +47,7 @@ const memoryEmailChange =
     Object.assign(user, { email: newEmail, emailVerified: true });
     const revoked = tables.verification.filter(
       (row) =>
-        String(row.identifier).startsWith(`${signInPurpose}:`) &&
+        String(row.identifier).startsWith(signInPrefix) &&
         String(JSON.parse(String(row.value)).email).toLowerCase() ===
           email.toLowerCase(),
     );

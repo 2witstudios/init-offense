@@ -83,7 +83,7 @@ fly ssh console -a acme-staging -C \
 removes the temporary file on every path, success or failure. A passing run
 prints `Restore rehearsal seed version: restore-rehearsal-seed-v1`, and
 the resulting `verification` row's `identifier` is a proper
-`sign-in:<sha3-256 hex>` value, never the raw token.
+`magic-link:sign-in:<sha3-256 hex>` value, never the raw token.
 
 Verified row counts after seeding, `acme_staging`:
 

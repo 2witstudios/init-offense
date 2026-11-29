@@ -12,16 +12,6 @@
       "reviewBy": "2026-12-23"
     },
     {
-      "advisory": "GHSA-vfj7-8cjw-p6xm",
-      "packages": ["braces"],
-      "dependencyPath": "eslint-config-next (devDependency) > @next/eslint-plugin-next > fast-glob > micromatch > braces 3.0.3.",
-      "reason": "Stack-exhaustion DoS on deeply nested brace patterns (high). No patched braces release exists yet (3.0.3 is the latest published version).",
-      "unreachable": "Dev-only lint tooling: braces expands glob patterns written in this repository's own ESLint configuration, never untrusted input, and no production image installs dev dependencies.",
-      "owner": "platform",
-      "adr": "docs/decisions/0039-dated-dependency-audit-exceptions.md",
-      "reviewBy": "2026-11-30"
-    },
-    {
       "advisory": "GHSA-5gmw-xhrv-c9v3",
       "packages": ["tinypool"],
       "dependencyPath": "riteway 9.3.0 (devDependency of every testing workspace) > vitest 3.2.7 > tinypool 1.1.1; better-auth lists vitest only as an optional peer. vitest 3 pins tinypool ^1, so the fixed 2.1.2 cannot be installed under it.",
@@ -40,6 +30,36 @@
       "owner": "platform",
       "adr": "docs/decisions/0039-dated-dependency-audit-exceptions.md",
       "reviewBy": "2026-11-30"
+    },
+    {
+      "advisory": "GHSA-qxg6-89mg-rqv8",
+      "packages": ["@vitest/mocker"],
+      "dependencyPath": "riteway 9.3.0 (devDependency of every testing workspace) > vitest 3.2.7 > @vitest/mocker 3.2.7.",
+      "reason": "Code injection through unauthenticated manual mock registration in the Vitest dev server (moderate). Fixed in @vitest/mocker 4.1.12, but vitest 3.2.7 pins 3.2.7 and riteway 9.x hard-depends on vitest ^3.2.4.",
+      "unreachable": "Dev-only and never loaded: Acme's tests run on bun:test through riteway/bun, nothing imports riteway/vitest or vitest or starts its server, and no production image installs dev dependencies.",
+      "owner": "platform",
+      "adr": "docs/decisions/0039-dated-dependency-audit-exceptions.md",
+      "reviewBy": "2026-12-23"
+    },
+    {
+      "advisory": "GHSA-3g3m-2fjr-6pw4",
+      "packages": ["glob"],
+      "dependencyPath": "riteway 9.3.0 (devDependency of every testing workspace) > glob 11.1.0.",
+      "reason": "An aborted glob keeps traversing the filesystem after its AbortSignal fires (moderate). Fixed in glob 14.0.2, outside riteway 9.x's ^11.0.3 range.",
+      "unreachable": "Dev-only and never loaded: glob 11 serves riteway's own CLI, which Acme does not run (tests run on bun:test through riteway/bun); nothing passes it an AbortSignal or untrusted patterns, and no production image installs dev dependencies.",
+      "owner": "platform",
+      "adr": "docs/decisions/0039-dated-dependency-audit-exceptions.md",
+      "reviewBy": "2026-12-23"
+    },
+    {
+      "advisory": "GHSA-g3hv-75wg-m249",
+      "packages": ["minimatch"],
+      "dependencyPath": "typescript-eslint 8.70.0 (devDependency) > @typescript-eslint/typescript-estree > minimatch 10.2.6; riteway 9.3.0 > glob 11.1.0 > minimatch 10.2.6.",
+      "reason": "Denial of service through globparts amplification on crafted patterns (moderate). Fixed in minimatch 11.0.1, outside the ^10 ranges typescript-estree 8.70.0 and glob 11 declare.",
+      "unreachable": "Dev-only lint and test tooling: the patterns matched are this repository's own tsconfig and ESLint globs, never untrusted input, and no production image installs dev dependencies.",
+      "owner": "platform",
+      "adr": "docs/decisions/0039-dated-dependency-audit-exceptions.md",
+      "reviewBy": "2026-12-23"
     }
   ]
 }

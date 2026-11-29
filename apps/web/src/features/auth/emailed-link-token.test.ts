@@ -3,7 +3,9 @@ import { assert, describe, setupRitewayBun, test } from 'riteway/bun';
 import {
   EMAILED_LINK_PURPOSES,
   emailedLinkIdentifier,
+  emailedLinkPrefix,
   generateEmailedLinkToken,
+  magicLinkStoredToken,
 } from './emailed-link-token';
 
 setupRitewayBun();
@@ -55,6 +57,38 @@ describe('ISSUE-2 emailed-link tokens', () => {
         'give a distinct identifier per purpose, so no token redeems outside the purpose it was issued for',
       actual: new Set(identifiers).size,
       expected: EMAILED_LINK_PURPOSES.length,
+    });
+  });
+
+  test('a sign-in identifier is the plugin namespace plus what its hasher returns', () => {
+    const token = generateEmailedLinkToken();
+    assert({
+      given: 'a sign-in token',
+      should:
+        'address the row the magic-link plugin stores, under the prefix that revokes sign-in links',
+      actual: {
+        identifier: emailedLinkIdentifier('sign-in', token),
+        prefixed: emailedLinkIdentifier('sign-in', token).startsWith(
+          emailedLinkPrefix('sign-in'),
+        ),
+      },
+      expected: {
+        identifier: `magic-link:${magicLinkStoredToken(token)}`,
+        prefixed: true,
+      },
+    });
+  });
+
+  test('only sign-in rows carry the plugin namespace', () => {
+    assert({
+      given: 'each emailed-link purpose',
+      should: 'prefix sign-in with the magic-link namespace and nothing else',
+      actual: EMAILED_LINK_PURPOSES.map(emailedLinkPrefix),
+      expected: [
+        'magic-link:sign-in:',
+        'email-change-approve:',
+        'email-change-verify:',
+      ],
     });
   });
 });

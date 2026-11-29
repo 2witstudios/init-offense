@@ -54,8 +54,8 @@ export const authOperations = ({
      * outstanding emailed sign-in link whose subject is the old address, so a
      * link mailed there before the change can neither sign in to the account
      * nor, once the address is free, sign up a new account there. The links
-     * are the rows whose identifier starts with `<signInPurpose>:` (the
-     * caller's emailed-link purpose prefix, ADR 0025) and whose JSON value
+     * are the rows whose identifier starts with `signInPrefix` (the
+     * caller's stored sign-in identifier prefix, ADR 0025) and whose JSON value
      * names the old address, compared case-insensitively. `stale`, changing
      * nothing, when the account no longer holds `email` or `newEmail` is
      * taken in the meantime (the unique index decides a race).
@@ -64,7 +64,7 @@ export const authOperations = ({
       readonly userId: string;
       readonly email: string;
       readonly newEmail: string;
-      readonly signInPurpose: string;
+      readonly signInPrefix: string;
     }): Promise<EmailChangeCompletion> {
       return instrumented(eventSink, 'completeEmailChange', async () => {
         try {
@@ -87,7 +87,7 @@ export const authOperations = ({
             await tx
               .delete(verifications)
               .where(
-                sql`case when starts_with(${verifications.identifier}, ${`${input.signInPurpose}:`}) then lower(${verifications.value}::jsonb ->> 'email') = lower(${input.email}) else false end`,
+                sql`case when starts_with(${verifications.identifier}, ${input.signInPrefix}) then lower(${verifications.value}::jsonb ->> 'email') = lower(${input.email}) else false end`,
               );
             return 'changed';
           });
