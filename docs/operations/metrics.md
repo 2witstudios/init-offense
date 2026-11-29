@@ -33,6 +33,11 @@ no file changed in the 90-day window.
   lines and functions, not branches; unimported files are not in its coverage
   denominator.
 - **Churn:** distinct commits touching each file in the last 90 days.
+- **Delivery:** over the same window, first-parent merges, how many were
+  reverts, and how many were fixes (a `fix` pull request title or a `fix/`
+  branch). `revertRate` and `fixForwardRate` are the outcome numbers: they
+  say whether merged work held, which no process count does. Watch them when
+  a routine path is added to `policy/risk-tiers.json`.
 - **Hotspots:** `LoC × churn × max function complexity`, similar to `aidd
 churn`. The top ten files are included in each snapshot.
 
