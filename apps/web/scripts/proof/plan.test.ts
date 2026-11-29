@@ -4,6 +4,8 @@ import {
   pageProblems,
   parseProofArgs,
   proofName,
+  redactText,
+  redactUrl,
   type PageObservation,
 } from './plan';
 
@@ -56,14 +58,37 @@ describe('parseProofArgs', () => {
 describe('proofName', () => {
   test('names a page by its path and query', () => {
     assert({
-      given: 'the root, a nested path and a path with a query',
-      should: 'return file-safe names without the origin',
+      given: 'the root, a nested path and an emailed link with a token',
+      should: 'return file-safe names without the origin or any query value',
       actual: [
         proofName('http://127.0.0.1:3000/'),
         proofName('http://127.0.0.1:3000/settings/security'),
         proofName('http://127.0.0.1:3000/auth/confirm?token=abc'),
       ],
-      expected: ['root', 'settings-security', 'auth-confirm-token-abc'],
+      expected: ['root', 'settings-security', 'auth-confirm-token'],
+    });
+  });
+});
+
+describe('redactUrl', () => {
+  test('replaces every query value and drops credentials', () => {
+    assert({
+      given: 'an emailed link with a token, a URL with credentials and text',
+      should: 'keep the keys and paths and none of the secret values',
+      actual: [
+        redactUrl('http://127.0.0.1:3000/auth/confirm?token=abc&next=%2Fhome'),
+        redactUrl('http://user:pass@127.0.0.1:3000/'),
+        redactText(
+          'Failed to load http://127.0.0.1:3000/api/x?token=abc (500)',
+        ),
+        redactUrl('not a url'),
+      ],
+      expected: [
+        'http://127.0.0.1:3000/auth/confirm?token=REDACTED&next=REDACTED',
+        'http://127.0.0.1:3000/',
+        'Failed to load http://127.0.0.1:3000/api/x?token=REDACTED (500)',
+        'not a url',
+      ],
     });
   });
 });

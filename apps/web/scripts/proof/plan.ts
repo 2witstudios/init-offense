@@ -55,10 +55,30 @@ export function parseProofArgs(
   };
 }
 
-/** A file-safe name for a page: its path and query, never its origin. */
+/**
+ * A URL safe to print, store and name a file after: every query value is
+ * replaced, since an emailed link carries its bearer token there and the
+ * confirm pages render without redeeming it. Navigation uses the original.
+ */
+export function redactUrl(url: string): string {
+  if (!URL.canParse(url)) return url;
+  const redacted = new URL(url);
+  for (const key of [...redacted.searchParams.keys()])
+    redacted.searchParams.set(key, 'REDACTED');
+  redacted.username = '';
+  redacted.password = '';
+  return redacted.href;
+}
+
+/** `redactUrl` applied to every URL inside free text (a console message). */
+export const redactText = (text: string): string =>
+  text.replace(/https?:\/\/[^\s"'<>)]+/g, (url) => redactUrl(url));
+
+/** A file-safe name for a page: its path and query keys, never a value. */
 export function proofName(url: string): string {
-  const { pathname, search } = new URL(url);
-  const slug = `${pathname}${search}`
+  const { pathname, searchParams } = new URL(url);
+  const keys = [...new Set(searchParams.keys())].join('-');
+  const slug = `${pathname}-${keys}`
     .replace(/[^a-zA-Z0-9]+/g, '-')
     .replace(/^-+|-+$/g, '');
   return slug === '' ? 'root' : slug.slice(0, 80);

@@ -15,6 +15,8 @@ import {
   pageProblems,
   parseProofArgs,
   proofName,
+  redactText,
+  redactUrl,
   type PageObservation,
 } from './plan';
 
@@ -27,19 +29,20 @@ async function observe(
   const pageErrors: string[] = [];
   const failedResponses: string[] = [];
   page.on('console', (message) => {
-    if (message.type() === 'error') consoleErrors.push(message.text());
+    if (message.type() === 'error')
+      consoleErrors.push(redactText(message.text()));
   });
-  page.on('pageerror', (error) => pageErrors.push(error.message));
+  page.on('pageerror', (error) => pageErrors.push(redactText(error.message)));
   page.on('response', (response) => {
     if (response.status() >= 500)
-      failedResponses.push(`${response.status()} ${response.url()}`);
+      failedResponses.push(`${response.status()} ${redactUrl(response.url())}`);
   });
   const response = await page
     .goto(url, { waitUntil: 'networkidle', timeout: 30_000 })
     .catch(() => null);
   await page.screenshot({ path: screenshot, fullPage: true });
   return {
-    url,
+    url: redactUrl(url),
     status: response?.status() ?? null,
     title: await page.title(),
     consoleErrors,
@@ -81,11 +84,15 @@ try {
     const problems = pageProblems(observation);
     await writeFile(
       join(parsed.out, `${name}.json`),
-      `${JSON.stringify({ ...observation, problems }, null, 2)}\n`,
+      `${JSON.stringify(
+        { ...observation, links: observation.links.map(redactUrl), problems },
+        null,
+        2,
+      )}\n`,
     );
     failed ||= problems.length > 0;
     process.stdout.write(
-      `${problems.length === 0 ? 'PASS' : 'FAIL'} ${url} → ${join(parsed.out, `${name}.png`)}\n${problems.map((problem) => `  ${problem}\n`).join('')}`,
+      `${problems.length === 0 ? 'PASS' : 'FAIL'} ${redactUrl(url)} → ${join(parsed.out, `${name}.png`)}\n${problems.map((problem) => `  ${problem}\n`).join('')}`,
     );
     if (parsed.crawl)
       for (const link of nextLinks(
