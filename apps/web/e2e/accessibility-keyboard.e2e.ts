@@ -10,7 +10,7 @@ import { changeEmail, declineByKeyboard } from './support/forms';
 
 /**
  * Keyboard-only use, visible focus and live-region announcements on the
- * authentication and security screens (AUTH-6.6), split from
+ * authentication and security screens, split from
  * accessibility.e2e.ts's axe and zoom coverage. Every desktop and mobile
  * engine project runs this file (AUTH_JOURNEY_SPECS).
  */
@@ -34,7 +34,7 @@ test('username onboarding is fully usable by keyboard alone, with visible focus'
   await expect(
     page.getByRole('heading', { name: /next time, one tap/i }),
   ).toBeVisible();
-  // ISSUE-75: both decline choices are real buttons, so plain Tab reaches
+  // Both decline choices are real buttons, so plain Tab reaches
   // them in every engine (WebKit used to skip links on Tab, needing
   // Option+Tab).
   await declineByKeyboard(page, 'Not now');
@@ -102,7 +102,7 @@ test('account security settings is operable by keyboard alone', async ({
   await page.goto('/settings/security');
 
   const newEmail = freshEmail();
-  // ISSUE-45: the settings page streams in behind the root loading boundary
+  // The settings page streams in behind the root loading boundary
   // and React reveals it a moment later; a focus sent before that lands on
   // the still-hidden copy and is lost. Focus the field once it is visible.
   await expect(page.getByLabel('New email address')).toBeVisible();

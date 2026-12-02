@@ -90,7 +90,7 @@ test('magic-link request persists a token-bearing verification record', async ()
       assert({
         given: 'the durable verification record after requesting a link',
         should:
-          'carry the account in value, a token (not the email) in identifier, and a five-minute lifetime',
+          'carry the magic-link type and the account in value, a token (not the email) in identifier, and a five-minute lifetime',
         actual: rows.map(
           (row: {
             identifier: string;
@@ -104,7 +104,7 @@ test('magic-link request persists a token-bearing verification record', async ()
         ),
         expected: [
           {
-            value: { email },
+            value: { type: 'magic-link', email },
             identifierIsNotTheEmail: true,
             lifetimeSeconds: 300,
           },
@@ -175,7 +175,7 @@ const redeemAndAssertSession = async (
   setUserId: RunContext['setUserId'],
 ) => {
   // Redeem the way a person does: POST to the same-origin confirm page,
-  // which forwards into Better Auth internally (ISSUE-3: a direct GET to
+  // which forwards into Better Auth internally (a direct GET to
   // /api/auth/magic-link/verify is refused by the mounted route).
   const redemption = await redeemMagicLink(auth, token);
   const sessionCookie = redemption.headers.get('set-cookie')?.split(';')[0];

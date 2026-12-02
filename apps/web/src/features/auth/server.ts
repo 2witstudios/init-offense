@@ -8,7 +8,7 @@ import type { Logger } from '@acme/logger';
 import type { AuthConfig } from '@acme/config';
 import type { AuthEmailSender, AuthDeliveryLedger } from './mail-types';
 import {
-  emailedLinkIdentifier,
+  magicLinkStoredToken,
   generateEmailedLinkToken,
 } from './emailed-link-token';
 import { emailChangePlugin, type CompleteEmailChange } from './email-change';
@@ -155,7 +155,7 @@ const composeBetterAuth = (dependencies: {
       // lists through GET /api/account/sessions, and the server still calls
       // auth.api.listSessions (disabledPaths gates HTTP only).
       '/list-sessions',
-      // ISSUE-2: Better Auth's email verification mints signed JWT links;
+      // Better Auth's email verification mints signed JWT links;
       // the email change runs on opaque stored tokens (`email-change.ts`).
       '/verify-email',
       '/send-verification-email',
@@ -169,13 +169,13 @@ const composeBetterAuth = (dependencies: {
     plugins: [
       magicLink({
         expiresIn: MAGIC_LINK_EXPIRES_IN_SECONDS,
-        // ISSUE-2: the emailed-link model — an opaque 256-bit CSPRNG token,
+        // The emailed-link model — an opaque 256-bit CSPRNG token,
         // stored only as its purpose-scoped SHA3-256 digest (Better Auth's
         // `'hashed'` option is SHA-256).
         generateToken: () => generateEmailedLinkToken(),
         storeToken: {
           type: 'custom-hasher',
-          hash: async (token) => emailedLinkIdentifier('sign-in', token),
+          hash: async (token) => magicLinkStoredToken(token),
         },
         sendMagicLink: createSendMagicLink({
           origin,
@@ -266,9 +266,9 @@ export type AuthServer = {
   readonly limiter: AuthRateLimiter;
   readonly logger: Logger;
   readonly clock: Clock;
-  /** Resolves once work handed off past an answer has finished (ISSUE-185). */
+  /** Resolves once work handed off past an answer has finished. */
   readonly settled: () => Promise<void>;
-  /** Handed-off work not yet finished (bounded, ISSUE-185). */
+  /** Handed-off work not yet finished (bounded). */
   readonly pendingWork: () => number;
 };
 
@@ -292,17 +292,17 @@ export function createAuthServer<
   readonly ledger?: AuthDeliveryLedger | undefined;
   /** The handed-off work's bounds; the production sizes unless a test narrows them. */
   readonly afterResponseLimits?: AfterResponseLimits | undefined;
-  /** RT-2.2: appends `session.revoked` after a confirmed self-service revoke. */
+  /** Appends `session.revoked` after a confirmed self-service revoke. */
   readonly appendSessionRevoked: (userId: string) => Promise<void>;
   /**
-   * ISSUE-22: the one serialized revoke-all (`@acme/db`), behind the email
+   * The one serialized revoke-all (`@acme/db`), behind the email
    * change's revocation and both self-service revoke-all endpoints.
    */
   readonly revokeOtherSessions: RevokeSessions;
-  /** ISSUE-99: the email change's address switch and link revocation. */
+  /** The email change's address switch and link revocation. */
   readonly completeEmailChange: CompleteEmailChange;
   /**
-   * ISSUE-103: removes a just-created magic-link session whose account has
+   * Removes a just-created magic-link session whose account has
    * moved off the address the link proved.
    */
   readonly revokeSessionUnlessAddressHeld: RevokeSessionUnlessAddressHeld;

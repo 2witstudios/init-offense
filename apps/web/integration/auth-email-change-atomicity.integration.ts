@@ -8,7 +8,7 @@ import { emailedLinkIdentifier } from '../src/features/auth/emailed-link-token';
 import { requireTestServices } from '@acme/config';
 
 /**
- * Stage 5 review follow-ups for AUTH-5.6: expired verification tokens and
+ * Stage 5 review follow-ups for expired verification tokens and
  * the atomic other-session revocation, split from
  * `auth-email-change.integration.ts` to keep each file under the lint's
  * line limit.
@@ -103,7 +103,7 @@ describe('AUTH-5.6 change the recovery email: expiry and atomic revocation', () 
   });
 
   test("the atomic revocation's session.revoked append commits on the exact transaction that deleted the session", async () => {
-    // RT-2.2v minor 1 (NC4): a unit test cannot tell `appendOutboxEvent(tx,
+    // A unit test cannot tell `appendOutboxEvent(tx,
     // …)` apart from `appendOutboxEvent(database, …)` in
     // `revokeOtherSessions` — an awaited append that throws aborts the
     // caller's transaction either way. This proves the positive claim
@@ -201,11 +201,11 @@ describe('AUTH-5.6 change the recovery email: expiry and atomic revocation', () 
     const { verifyToken } = await flows.confirmedEmailChange(cookie);
 
     // A bare `Promise.all` race is nondeterministic about which pipeline
-    // reaches the database first. ISSUE-22's CI failure was that race: when
+    // reaches the database first. the CI failure was that race: when
     // the sign-in's account lookup landed after the completion had moved the
     // account off the old address, it found no account there and signed up a
     // brand-new one, whose session no revocation of this account could touch.
-    // ISSUE-99 revokes links still outstanding when the change commits; a
+    // The change revokes links still outstanding when it commits; a
     // link consumed in that same instant may still sign up an empty account
     // at the released address, a residual risk ADR 0025 records as accepted
     // by the owner. This test does not cover that case. It pins the interleaving
@@ -257,7 +257,7 @@ describe('AUTH-5.6 change the recovery email: expiry and atomic revocation', () 
   });
 });
 
-// ISSUE-23's forced-outbox-failure test (real DB fault, session cookie,
+// The forced-outbox-failure test (real DB fault, session cookie,
 // header surface and logging all proven together) lives in
 // auth-email-change-atomicity-fault-injection.integration.ts, split out to
 // stay under this file's line limit.

@@ -1,5 +1,5 @@
 /**
- * The verdict on a page creation that never finished (ISSUE-279): which
+ * The verdict on a page creation that never finished: which
  * layer stopped, from the evidence the shared fixture keeps for the window.
  *
  *   - browser: Playwright sent the page-creation command and the browser
@@ -84,10 +84,10 @@ export function protocolVerdict(
       detail: `the browser never answered ${create.method} #${create.id} (sent ${since(create.at, from)}) and sent ${heardAfter(create.at)} other message(s) after it`,
     };
   // The new page's own session is the one its attach event opens: the
-  // browser-level attach for the target the create returned (ISSUE-287), or,
+  // browser-level attach for the target the create returned, or,
   // when the response names no target, the first one after the create. Only
   // its commands are the new page's, so another page's call still in flight
-  // never counts against the browser (ISSUE-284).
+  // never counts against the browser.
   const created = window.find(
     ({ direction, id }) => direction === 'recv' && id === create.id,
   )?.target;

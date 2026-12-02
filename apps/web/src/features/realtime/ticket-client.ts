@@ -1,10 +1,10 @@
 import { ticketSchema } from '@acme/protocol';
 
 /**
- * The RT-2.4a route's contract: `POST /api/realtime/ticket` issues a
+ * The route's contract: `POST /api/realtime/ticket` issues a
  * single-use ticket in `@acme/protocol`'s `ticketSchema` shape (ADR 0031
  * §11). Same-origin, credentials included so the session cookie
- * authenticates the caller. `fetchImpl` is injected: RT-2.4a is being built
+ * authenticates the caller. `fetchImpl` is injected: the route is being built
  * in parallel, so tests stub the fetch against this contract rather than
  * hitting a real route.
  */

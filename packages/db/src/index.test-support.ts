@@ -97,7 +97,7 @@ export const createTestDatabase = (
       eventSink,
       client,
     }),
-    // Test-only surface (ISSUE-8 AC1): `transaction` and `createUser` have
+    // Test-only surface: `transaction` and `createUser` have
     // no production consumer, so `createDatabase()` never returns them; this
     // composes them in for this package's own unit tests only.
     ...createTestOnlyOperations({ client, eventSink }),

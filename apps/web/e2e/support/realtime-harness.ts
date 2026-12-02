@@ -4,7 +4,7 @@ import { fileURLToPath } from 'node:url';
 /**
  * Bundles the real `createBrowserConnectionStore` into a browser-runnable
  * script that assigns it to `window.__acmeRealtimeHarness`, for injection
- * into a live page via `page.addScriptTag`. RT-2.6a has no UI route of its
+ * into a live page via `page.addScriptTag`. The store has no UI route of its
  * own (out of scope: "no UI wiring"), so the browser proof runs the store
  * against a real page instead of a feature route.
  *

@@ -101,7 +101,7 @@ describe('integration files reach Redis only through the guarded helper (ISSUE-2
       "const cmd = 'FLUSHDB'; await client.send(cmd, []);",
       "await client.send('keys', ['*']);",
       "await client.keys('*');",
-      // ISSUE-274: ways to a raw client or the class behind a wrapper.
+      // Ways to a raw client or the class behind a wrapper.
       'const c = new client.constructor(url);',
       'const C = client.constructor; const c = new C(url);',
       "const c = new client['constructor'](url);",
@@ -112,7 +112,7 @@ describe('integration files reach Redis only through the guarded helper (ISSUE-2
       'const c = new Bun.RedisClient(url);',
       "const { redis } = Bun; await redis.send('GET', ['k']);",
       "const { redis } = globalThis.Bun; await redis.send('GET', ['k']);",
-      // ISSUE-271: aliasing the Bun global to get at redis later.
+      // Aliasing the Bun global to get at redis later.
       'const B = Bun; const c = B.redis;',
       'const B = globalThis.Bun; const c = B.redis;',
       'const { Bun: B } = globalThis; const c = B.redis;',

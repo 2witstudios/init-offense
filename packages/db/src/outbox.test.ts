@@ -112,7 +112,7 @@ describe('appendOutboxEvent input validation', () => {
   test('refuses a payload missing required shape before touching the database', async () => {
     const { tx, touched } = untouchableTx();
     // Every case below otherwise carries a real, storable topic/kind/payload
-    // pair (RT-2.2f-r2 review minor): a `payload: {}` shared across every
+    // pair: a `payload: {}` shared across every
     // case would already fail `outboxPayloadSchema` on its own, so the test
     // would keep passing even if the topic/kind/version/strictObject rules
     // on `outboxAppendInputSchema` were loosened away. Only the one field

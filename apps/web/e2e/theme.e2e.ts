@@ -78,7 +78,7 @@ const servedTheme = (html: string) =>
   /<html\b[^>]*\sdata-theme="([^"]*)"/.exec(html)?.[1];
 
 test.describe('theme preference', () => {
-  // The switcher lives in Settings, which needs an account (AUTH-4.5).
+  // The switcher lives in Settings, which needs an account.
   test.beforeEach(async ({ context }) => {
     await signUpMember(context.request);
   });

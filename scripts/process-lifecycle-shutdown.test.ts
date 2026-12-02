@@ -8,7 +8,7 @@ const MODULE_PATH = JSON.stringify(
 const READY_MARKER = 'process-lifecycle-fixture-ready';
 
 /**
- * A real child process wiring both ISSUE-150 seams
+ * A real child process wiring both seams
  * (`installForcedShutdown`, `watchParentLiveness`) exactly as
  * `apps/web/scripts/auth-load/instance-process.ts` does, then hanging
  * forever in place of its potentially slow `import('../../src/server/

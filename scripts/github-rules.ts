@@ -15,7 +15,7 @@
  * not list required checks itself; `renderRepositoryConfig` refuses one that
  * does. The review-record check is always required and pinned to the
  * review-record GitHub App, whose id the owner stores as the Actions
- * variable REVIEW_RECORD_APP_ID (GRD-6.2). Agents never apply: the guard
+ * variable REVIEW_RECORD_APP_ID. Agents never apply: the guard
  * refuses it and so does this script.
  */
 import { rmSync, writeFileSync } from 'node:fs';

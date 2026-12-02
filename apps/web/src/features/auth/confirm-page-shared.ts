@@ -44,7 +44,7 @@ export type PanelContent = {
   readonly body: string;
 };
 
-/** The stage panel, hidden under the rail breakpoint (AUTH-4.7). */
+/** The stage panel, hidden under the rail breakpoint. */
 const panel = (content: PanelContent | undefined) =>
   content
     ? `<aside class="af-panel" aria-hidden="true">${panelMarkSvg()}<p class="af-panel-kicker">${escapeHtml(content.kicker)}</p><p class="af-panel-title">${escapeHtml(content.title)}</p><p class="af-panel-body">${escapeHtml(content.body)}</p></aside>`

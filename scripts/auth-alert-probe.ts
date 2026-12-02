@@ -1,13 +1,13 @@
 #!/usr/bin/env bun
 /**
- * AUTH-7.7's alert evaluation point. Nothing running inside the app can
+ * The alert evaluation point. Nothing running inside the app can
  * alert on its own unavailability while it is down, restarting or
- * crash-looping, even though staging is always on (DEC-40, `fly.toml`'s
+ * crash-looping, even though staging is always on (`fly.toml`'s
  * `min_machines_running = 1`). This script runs outside the app instead
  * (the scheduled `auth-alerts.yml` GitHub Actions workflow — configured for
  * every 5 minutes, though GitHub's schedule trigger does not actually run
  * that often in production; the owner accepted this best-effort cadence
- * for staging rather than build a new scheduler, see ADR 0046/DEC-33) and:
+ * for staging rather than build a new scheduler, see ADR 0046) and:
  *
  *   1. probes the public origin's readiness endpoint — one non-mutating
  *      GET, proving routing (a 200 from the expected host), TLS (the fetch
@@ -22,8 +22,7 @@
  *   3. posts whatever fired to the drive's Incidents channel via the
  *      existing `scripts/notify-drive.ts incidents --message`.
  *
- * It never ends without posting when something is wrong (ISSUE-208,
- * ISSUE-209): every request has a budget (`PROBE_FETCH_TIMEOUT_MS`, and
+ * It never ends without posting when something is wrong: every request has a budget (`PROBE_FETCH_TIMEOUT_MS`, and
  * `NOTIFY_ATTEMPT_TIMEOUT_MS` in notify-drive.ts) that fits well inside the
  * workflow's 5-minute job limit, a body it cannot validate is an unreadable
  * alert state, and anything that throws still posts before exiting 1.
@@ -39,7 +38,7 @@ export const PROBE_JOB_LIMIT_MS = 5 * 60_000;
 /**
  * Each of the probe's two requests (readiness, then `/api/ops/alerts`) is
  * abandoned after this long, headers and body together, and counts as a
- * failed request, so a hung origin still ends in a post (ISSUE-208).
+ * failed request, so a hung origin still ends in a post.
  */
 export const PROBE_FETCH_TIMEOUT_MS = 20_000;
 
@@ -62,8 +61,8 @@ export type OriginProbeResult = {
  * itself is proven by the caller's `fetch` completing at all against an
  * `https://` URL — an invalid certificate never reaches this function.
  * Headers are checked only on a 200. Any other status is one issue, not one
- * per missing header (ISSUE-196): with the app's headers it is the app
- * reporting itself not ready (ISSUE-203); without them it most likely came
+ * per missing header: with the app's headers it is the app
+ * reporting itself not ready; without them it most likely came
  * from the edge proxy or start-up gate rather than Next.
  */
 export function evaluateOriginProbe(input: {
@@ -104,7 +103,7 @@ async function readHeaders(response: Response): Promise<Map<string, string>> {
  * constructing a placeholder `Response` — `Response` refuses a status
  * outside 101/200-599 (`new Response(null, { status: 0 })` throws
  * `RangeError`), which previously made an unreachable origin crash `main`
- * before it could post anything (ISSUE-156).
+ * before it could post anything.
  */
 export async function fetchOriginProbe(
   origin: string,
@@ -151,7 +150,7 @@ export type AlertConditionsResult =
       /**
        * Whether the endpoint read its Redis alert state. When it could not
        * (`snapshot.redisState` other than "read", or absent), it evaluated
-       * only `limiter_unavailable` (ISSUE-191, ISSUE-199).
+       * only `limiter_unavailable`.
        */
       readonly alertStateRead: boolean;
     }
@@ -200,10 +199,10 @@ export type AlertsBody =
 
 /**
  * Pure: the `/api/ops/alerts` body the probe accepts, validated by hand so
- * the probe imports no package and runs with nothing installed (ISSUE-225).
+ * the probe imports no package and runs with nothing installed.
  * Anything but an object whose `conditions` is an array of known conditions
- * is unreadable (ISSUE-209). Only an explicit `snapshot.redisState` of
- * "read" counts as a read alert state (ISSUE-199).
+ * is unreadable. Only an explicit `snapshot.redisState` of
+ * "read" counts as a read alert state.
  */
 export function parseAlertsBody(body: unknown): AlertsBody {
   if (!isRecord(body)) return { ok: false, problem: 'body is not an object' };
@@ -238,8 +237,8 @@ const UNEVALUATED_WITHOUT_ALERT_STATE = [
  * `{ ok: false, error }` so `main` can still post to Incidents instead of
  * dying before it posts anything. A Redis outage is not one of these: the
  * endpoint still answers, from what the app saw itself, and says it could
- * not read its alert state (ISSUE-191); `alertStateRead` carries that, and
- * anything but an explicit "read" counts as unread (ISSUE-199).
+ * not read its alert state; `alertStateRead` carries that, and
+ * anything but an explicit "read" counts as unread.
  */
 export async function fetchAlertConditions(
   origin: string,
@@ -284,9 +283,8 @@ export type ProbeOutcome =
  * Pure: decides whether the probe run is healthy and, if not, the message
  * to post. An unreachable `/api/ops/alerts` (a deploy fault or any other
  * failure) is itself treated as an alert-worthy condition, not a reason to
- * skip posting, so a failing endpoint still reaches Incidents
- * (AUTH-7.7-AC2/ISSUE-156). So is an alert state the endpoint could not
- * read, whatever readiness says (ISSUE-199).
+ * skip posting, so a failing endpoint still reaches Incidents. So is an alert state the endpoint could not
+ * read, whatever readiness says.
  */
 export function decideProbeOutcome(input: {
   readonly originProbe: OriginProbeResult;
@@ -333,7 +331,7 @@ const flag = (args: readonly string[], name: string): string | undefined => {
 /**
  * Pure: the bearer token comes only from the environment — this takes no
  * `args` parameter at all, so a `--token` on the command line (the shape
- * AUTH-7.11 removed everywhere else) has no way to reach it, even if one
+ * removed everywhere else) has no way to reach it, even if one
  * were still passed.
  */
 export const resolveProbeToken = (
@@ -390,7 +388,7 @@ const probeFailureMessage = (error: unknown, runUrl?: string) =>
 /**
  * One probe run: probe, decide, and post whatever is wrong. It never ends
  * without posting when something is wrong: anything that throws posts
- * `probeFailureMessage` and exits 1 (ISSUE-209). The exit code is 0 once
+ * `probeFailureMessage` and exits 1. The exit code is 0 once
  * the run is healthy or its alert was delivered, 1 otherwise.
  */
 export async function runProbe(
@@ -425,7 +423,7 @@ export async function runProbe(
 /**
  * Posts through `notify-drive.ts`, which bounds each delivery attempt. Like
  * the probe itself in `auth-alerts.yml`, it never auto-installs, and it
- * imports no package either (ISSUE-225).
+ * imports no package either.
  */
 const notifyIncidents = (message: string): boolean =>
   Bun.spawnSync(

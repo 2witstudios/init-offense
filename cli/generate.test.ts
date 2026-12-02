@@ -129,18 +129,22 @@ describe('generation from the real template', () => {
 
   test('preserves integration authority across generated instructions and drive seeds', () => {
     const files = [
-      ['.claude/skills/pr/SKILL.md', 'drive-seed/skills/pr.md'],
-      ['.claude/skills/handoff/SKILL.md', 'drive-seed/skills/handoff.md'],
-      ['.claude/skills/review/SKILL.md', 'drive-seed/skills/review.md'],
+      '.claude/skills/pr/SKILL.md',
+      '.claude/skills/handoff/SKILL.md',
+      '.claude/skills/review/SKILL.md',
     ];
+    const manifest = readFileSync(
+      join(target, 'drive-seed/manifest.json'),
+      'utf8',
+    );
     assert({
       given: 'a newly generated project with unprovisioned drive seeds',
       should:
-        'ship identical role policies, allocated integration authority and protected acceptance',
-      actual: files.map(([skill, seed]) => {
-        const policy = readFileSync(join(target, skill!), 'utf8');
+        'seed the drive from the one skill file, with allocated integration authority and protected acceptance',
+      actual: files.map((skill) => {
+        const policy = readFileSync(join(target, skill), 'utf8');
         return {
-          parity: policy === readFileSync(join(target, seed!), 'utf8'),
+          parity: manifest.includes(`"content": "../${skill}"`),
           allocated: policy.includes('own allocated unprotected'),
           protected: policy.includes('main/default/protected release targets'),
           liveBase: policy.includes('live repository/base/head'),

@@ -1,7 +1,7 @@
 /**
  * Reads the Redis-backed alert markers `alert-recorder.ts` writes into one
  * `AlertSnapshot` for `evaluateAlerts` (`alert-state.ts`), bounded per read
- * and degrading to an `unreachable` snapshot (ISSUE-191, ISSUE-208).
+ * and degrading to an `unreachable` snapshot.
  */
 import { withTimeout } from '@acme/observability';
 import { ALERT_THRESHOLDS, MINUTE_MS, type AlertSnapshot } from './alert-state';
@@ -10,7 +10,7 @@ import { ALERT_THRESHOLDS, MINUTE_MS, type AlertSnapshot } from './alert-state';
  * Each Redis read behind `/api/ops/alerts` is abandoned after this long,
  * the same budget readiness gives its PING, so a Redis that stops
  * answering yields a `redisState: 'unreachable'` snapshot instead of a
- * request that never ends (ISSUE-208). Bounded per command, not by the
+ * request that never ends. Bounded per command, not by the
  * client's own defaults, which leave a stalled connection pending.
  */
 export const ALERT_STATE_READ_TIMEOUT_MS = 2_000;
@@ -71,7 +71,7 @@ export async function readAlertSnapshot({
     };
   } catch {
     // The limiter shares this Redis: its outage must still be reportable
-    // from what this process saw (ISSUE-191).
+    // from what this process saw.
     return {
       nowIso,
       redisState: 'unreachable',

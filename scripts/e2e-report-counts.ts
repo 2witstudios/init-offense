@@ -1,5 +1,5 @@
 /**
- * AUTH-6.1: reads Playwright's own JSON reporter output and reports
+ * Reads Playwright's own JSON reporter output and reports
  * discovered/executed/pass/fail/skip counts by project, rejecting an empty
  * selection (a misconfigured testMatch that silently "passes" zero tests)
  * and proving no reported test needed a retry to pass (retries are disabled
@@ -102,7 +102,7 @@ export function countsProblems(
     // A skipped or fixme'd required test (test.skip/test.fixme, or a
     // conditional skip a project hit) reports Playwright status "skipped";
     // a required suite has none, so any is a quarantined test the gate
-    // must catch (ISSUE-164), named so it can be found.
+    // must catch, named so it can be found.
     for (const skipped of counts.skippedTests)
       problems.push({
         code: 'SKIPPED_TEST',

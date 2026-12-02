@@ -9,11 +9,11 @@ export type ReadinessResources = {
   };
   readonly redis: { readonly health: () => Promise<boolean> };
   /**
-   * The RT-2.3b drain loop's own cursor against a fresh high-water-mark
+   * The drain loop's own cursor against a fresh high-water-mark
    * read (ADR 0031/0032: "delivery lag exposed for readiness"). Optional so
    * every existing caller and test that never wires a drain loop is
    * unaffected. Feeds the future cross-instance availability sampler
-   * (RT-4.3+); it never gates this instance's own `ready` bit, since no
+   * it never gates this instance's own `ready` bit, since no
    * bound is decided at the single-instance level.
    */
   readonly outbox?: {
@@ -33,7 +33,7 @@ export type ReadinessReport = {
    * `seq` minus the drain cursor's `seq`, clamped at 0. `seq` commits out
    * of commit order and is not contiguous (ADR 0032 §1's `(txid, seq)`
    * ordering, not `seq` alone), so this is not "N rows behind" — it is a
-   * cheap proxy for how far the cursor trails, for the RT-4.3+
+   * cheap proxy for how far the cursor trails, for a
    * cross-instance sampler to consume. `undefined` when unavailable or not
    * wired.
    */

@@ -7,7 +7,7 @@ import { readStartOptions } from './start-options';
 
 /**
  * The web process edge, and the only module that reads `process.env` or
- * `globalThis` (eslint.config.mjs, ISSUE-7 block: no-restricted-properties
+ * `globalThis` (eslint.config.mjs: no-restricted-properties
  * and no-restricted-globals). Next loads route modules, the proxy and
  * instrumentation as separate bundles that share only `globalThis`, so the
  * one app this server process runs is kept there, built on first use from

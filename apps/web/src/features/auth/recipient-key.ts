@@ -13,8 +13,7 @@ export const deriveSubkey = (secret: string, label: string): string =>
   createHash('sha3-256').update(`${secret}\0${label}`).digest('hex');
 
 /**
- * Keyed by `RECIPIENT_HASH_SECRET`, never `BETTER_AUTH_SECRET` (ADR 0044,
- * ISSUE-141): the session-signing secret is expected to rotate, and a
+ * Keyed by `RECIPIENT_HASH_SECRET`, never `BETTER_AUTH_SECRET` (ADR 0044): the session-signing secret is expected to rotate, and a
  * rotation must never desynchronize the suppression ledger or the
  * per-recipient rate-limit buckets from the hashes already stored under
  * them.

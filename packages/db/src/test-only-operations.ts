@@ -4,7 +4,7 @@ import { users } from './schema/users';
 import { instrumented, type DatabaseEventSink } from './instrumented';
 
 /**
- * ISSUE-8 AC1: `transaction` and `createUser` have no
+ * `transaction` and `createUser` have no
  * production consumer (review T5) — nothing in `apps/web` or `apps/realtime`
  * calls them, so `createDatabase()` never returns them. This composes them
  * onto the same client for `packages/db`'s own unit and integration suites;

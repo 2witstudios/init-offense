@@ -29,7 +29,7 @@ return {1, ttl}
 `);
 
 /**
- * ARGV[1] value, ARGV[2] TTL ms. AUTH-7.7's "since" markers (an outage's
+ * ARGV[1] value, ARGV[2] TTL ms. the "since" markers (an outage's
  * start): the first occurrence wins the write and every later occurrence
  * reads back that same value, so a racing write can never overwrite an
  * earlier start time — but every occurrence (winner or not) re-arms the
@@ -48,7 +48,7 @@ return ARGV[1]
 `);
 
 /**
- * ARGV[1] TTL ms, armed only on the first hit. AUTH-7.7's bounded counters
+ * ARGV[1] TTL ms, armed only on the first hit. the bounded counters
  * (consecutive failures, per-minute request buckets): a quiet period longer
  * than the TTL resets the count to zero on the next increment.
  */
@@ -141,7 +141,7 @@ export function createRedis({
     /**
      * Writes `value` under `key` only on the first call, with a mandatory
      * TTL that every later call re-arms, and returns whichever value is now
-     * stored (the caller's, or an earlier winner's). AUTH-7.7 uses this to
+     * stored (the caller's, or an earlier winner's). Alerting uses this to
      * mark the start of an outage once, even under concurrent instances,
      * and keep that since-time alive across a continuous run of failures.
      */
@@ -164,7 +164,7 @@ export function createRedis({
     },
     /**
      * Atomically increments a counter, arming its expiry on the first hit,
-     * and returns the new count. AUTH-7.7's bounded consecutive-failure and
+     * and returns the new count. the bounded consecutive-failure and
      * per-minute request counters.
      */
     async incrementWithExpiry(key: string, ttlSeconds: number) {

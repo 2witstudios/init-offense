@@ -23,7 +23,7 @@ class DeliveryError extends Error {
  * Resend transport behind the injected `send` seam. One user-requested link
  * is one operation: a single idempotency key, a total delivery deadline, and
  * at most one retry of a transient failure under that same key. Open/click
- * tracking is a Resend domain setting (documented for AUTH-1.3); the message
+ * tracking is a Resend domain setting; the message
  * carries no tracked or third-party links.
  */
 export function createResendSender({

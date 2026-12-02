@@ -17,9 +17,8 @@ import { gotoWithTheme } from './support/theme';
 
 /**
  * Automated accessibility coverage for every authentication and security
- * screen (AUTH-6.6), the passkey offer in both themes (ISSUE-77), plus the
- * signed-in product shell's home and settings routes in both themes
- * (ISSUE-10): zero serious/critical axe findings and usability at 200%
+ * screen, the passkey offer in both themes, plus the
+ * signed-in product shell's home and settings routes in both themes: zero serious/critical axe findings and usability at 200%
  * zoom; keyboard-only use, visible focus and live-region announcements are
  * in accessibility-keyboard.e2e.ts. Chromium/Firefox/WebKit desktop and mobile projects all run
  * this file (only passkey-lifecycle.e2e.ts is Chromium-only), so narrow

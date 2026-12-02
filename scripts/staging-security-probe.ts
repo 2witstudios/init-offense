@@ -1,6 +1,6 @@
 #!/usr/bin/env bun
 /**
- * AUTH-7.8: non-mutating live proof of staging ingress and cookie security
+ * Non-mutating live proof of staging ingress and cookie security
  * against the deployed app (never a local fixture). Every probe here is a
  * GET, or a POST whose Origin/Sec-Fetch-Site is deliberately wrong so the
  * request is refused before any handler reads the body — `requireSameOrigin`
@@ -8,7 +8,7 @@
  * nothing here ever sends an email, creates a session, or touches an
  * account. It never creates a session, so it cannot prove Set-Cookie
  * attributes on the actual session cookie; that is covered statically (see
- * the AUTH-7.8 handoff) and needs a signed-in probe only if the owner asks
+ * the handoff) and needs a signed-in probe only if the owner asks
  * for one.
  *
  *   bun scripts/staging-security-probe.ts [--url https://acme-staging.fly.dev]

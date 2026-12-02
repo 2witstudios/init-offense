@@ -8,7 +8,7 @@ import { createTestApp } from './fixtures';
 import { requireTestServices } from '@acme/config';
 
 /**
- * ISSUE-185: with the global sign-up ceiling saturated, how long the answer
+ * With the global sign-up ceiling saturated, how long the answer
  * takes must not tell a caller whether an address has an account. The
  * dropped sign-up and the real sign-in send are both finished after the
  * answer, so each answer waits on the same work: the gate's buckets, the

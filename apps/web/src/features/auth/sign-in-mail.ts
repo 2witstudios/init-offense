@@ -9,14 +9,13 @@ import type { AfterResponse } from './after-response';
 /**
  * The magic-link plugin's `sendMagicLink`. Every link spends the global
  * ceilings (`createSignUpCeiling`), whether or not its address has an
- * account, so the ceilings' remaining capacity never depends on one
- * (ISSUE-188). With room, the link is sent for any address and a failed
+ * account, so the ceilings' remaining capacity never depends on one. With room, the link is sent for any address and a failed
  * send is the retryable 503. Past a ceiling the request is answered at
  * once, before anything that depends on the account: the account lookup,
- * the sign-in send (ISSUE-54: an existing account is still mailed) and the
+ * the sign-in send (an existing account is still mailed) and the
  * sign-up's dropped mail and deleted token all run after the answer
  * (`afterResponse`), so neither the answer nor its timing reveals which
- * addresses have accounts (ISSUE-182, ISSUE-185, ISSUE-189).
+ * addresses have accounts.
  */
 export const createSendMagicLink =
   (dependencies: {

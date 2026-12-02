@@ -29,13 +29,12 @@ const RECIPIENT_RULES: readonly RateRule[] = [
  * recipient or client: protects Resend quota, cost and sending-domain
  * reputation from many new addresses each staying under their own ceiling.
  * Every magic-link send counts against it, with or without an account, so
- * its remaining capacity never tells a caller which address has one
- * (ISSUE-188). Only sign-ups (links to addresses with no account) are held
+ * its remaining capacity never tells a caller which address has one. Only sign-ups (links to addresses with no account) are held
  * back by it: past it a sign-in link is still sent, so one attacker draining
  * it (rotating client addresses, plus-addressed recipients) delays new
- * sign-ups but does not by itself deny sign-in (ISSUE-54); a flood past the
- * handed-off work's bound sheds sign-in mail too (DEC-73). Past it, a
- * sign-up's mail is dropped behind the ordinary success (ISSUE-182).
+ * sign-ups but does not by itself deny sign-in; a flood past the
+ * handed-off work's bound sheds sign-in mail too. Past it, a
+ * sign-up's mail is dropped behind the ordinary success.
  */
 const MAGIC_LINK_GLOBAL_RULES: readonly RateRule[] = [
   { windowSeconds: 60, max: 120 },
@@ -43,7 +42,7 @@ const MAGIC_LINK_GLOBAL_RULES: readonly RateRule[] = [
 ];
 
 /**
- * AUTH-3.10: magic-link requests per network, on top of the per-client
+ * Magic-link requests per network, on top of the per-client
  * bucket. Better Auth keys an IPv6 client by its /64, so one /48 is 65,536
  * clients and could send about 3,277 magic-link requests a second at 3 a
  * minute each, enough to hold the handed-off work's 512-slot pool full
@@ -93,7 +92,7 @@ const magicLinkPath = '/sign-in/magic-link';
  * The routes that mail an address named in their body, and that field: a
  * sign-in link to `email`, and an email change, whose approved request
  * mails `newEmail` a verification link or, when the address already has an
- * account, a notice (ISSUE-119, ISSUE-121).
+ * account, a notice.
  */
 const MAILED_RECIPIENTS = {
   [magicLinkPath]: { flow: 'magic-link', field: 'email' },
@@ -140,7 +139,7 @@ const networkBuckets = (client: string | null): Bucket[] =>
 // The per-recipient bucket is keyed by `recipientKey` (recipient-key.ts): a
 // subkey-derived digest, so the address never reaches Redis keys or logs.
 // It is keyed on the address alone, never on whether it has an account, so
-// a refusal reveals nothing about that (ISSUE-119).
+// a refusal reveals nothing about that.
 const recipientBuckets = (
   recipientSubkey: string,
   recipient: Recipient | undefined,
@@ -326,9 +325,9 @@ export const createRateLimitGate = (dependencies: {
  * The global sign-up ceilings, spent by every magic-link send
  * (`sign-in-mail.ts`) after the gate, destination and suppression checks,
  * whether or not the address has an account, so their remaining capacity
- * never depends on one (ISSUE-188). `false` when a ceiling is saturated:
+ * never depends on one. `false` when a ceiling is saturated:
  * the caller drops a sign-up's mail behind the ordinary success and still
- * sends a sign-in link (ISSUE-54, ISSUE-182). Operators see the saturation
+ * sends a sign-in link. Operators see the saturation
  * as `auth.rate_limit.denied`, never the caller. A limiter outage fails
  * closed with the public 503.
  */

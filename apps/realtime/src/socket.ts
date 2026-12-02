@@ -43,9 +43,9 @@ const logRejection = (
 
 /**
  * Wires ADR 0031's socket lifecycle: arm the hello deadline on open, decide
- * every first frame (RT-2.4b onward will hand this a real success path),
+ * every first frame (ticket consumption will hand this a real success path),
  * and always clear the timer on close. No subscribe registry, drain loop or
- * ring exists yet (RT-2.3b, RT-2.3c, RT-2.5a); nothing here assumes one.
+ * ring exists yet; nothing here assumes one.
  */
 export function createWebSocketHandlers({
   logger,

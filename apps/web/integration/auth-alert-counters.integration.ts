@@ -16,9 +16,9 @@ setupRitewayBun();
 const opsToken = `ops-${createId()}${createId()}`;
 
 /**
- * ISSUE-173: real auth requests through the server start.ts runs
+ * Real auth requests through the server start.ts runs
  * (`createProductionServer` over `createApp`'s composed logger) must reach
- * both AUTH-7.7 counters, `/api/ops/metrics`'s `auth_http_requests_total`
+ * both counters, `/api/ops/metrics`'s `auth_http_requests_total`
  * and `/api/ops/alerts`'s `authRequests.total`, exactly once each. On
  * staging 107 real 429s moved neither.
  */
@@ -82,9 +82,9 @@ const histogramFor = (durations: readonly number[]) => ({
 });
 
 /**
- * ISSUE-190: `auth_http_request_duration_ms` reads `operation` from the
+ * `auth_http_request_duration_ms` reads `operation` from the
  * fields `handleOperation` binds on its request child, the same cause that
- * kept ISSUE-173's counters at zero. Each real auth request must land in the
+ * kept the counters at zero. Each real auth request must land in the
  * histogram once, in the bucket its own logged duration falls in.
  */
 describe('ISSUE-190 auth request duration histogram', () => {

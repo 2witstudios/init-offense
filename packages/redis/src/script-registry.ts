@@ -1,5 +1,5 @@
 /**
- * The Lua scripts the adapter runs (ISSUE-274). Test clients let code under
+ * The Lua scripts the adapter runs. Test clients let code under
  * test run exactly these and no other script, so a test cannot smuggle a
  * `redis.call('FLUSHDB')` through EVAL: every script is defined once, here or
  * beside its caller, through `defineScript`.

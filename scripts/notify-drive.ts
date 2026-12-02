@@ -9,8 +9,8 @@ import {
 import { assessEventText } from './untrusted-text';
 
 /**
- * A task code: prefix, number, sub-leaf levels (AUTH-2.2.1), a follow-up
- * letter (RT-2.2f) and a revision (RT-2.2f-r1).
+ * A task code: prefix, number, sub-leaf levels, a follow-up
+ * letter and a revision.
  */
 export const TASK_CODE = String.raw`[A-Z]{2,6}-\d+(?:\.\d+)*[a-z]?(?:-r\d+)?`;
 // Whole codes only: never a shorter prefix of a longer code.
@@ -20,7 +20,7 @@ const TASK_ID_PATTERN = new RegExp(
 );
 
 // Prefixes that match the task-code shape but are never tasks: protocol and
-// format names, ADR citations (ADR-0023), and model names (GLM-5.3), which PR
+// format names, ADR citations (ADR-0023), and model names, which PR
 // bodies cite and which would otherwise reach documentation events.
 export const TASK_ID_STOPWORDS: readonly string[] = [
   'ADR',
@@ -192,8 +192,7 @@ export const DEFAULT_RETRY_DELAYS_MS: readonly number[] = [500, 2000];
 
 /**
  * Each delivery attempt is abandoned after this long and counts as a
- * failed attempt, so a hung webhook cannot hold a caller (the AUTH-7.7
- * probe's job has a 5-minute limit) past its retries (ISSUE-208).
+ * failed attempt, so a hung webhook cannot hold a caller (the probe's job has a 5-minute limit) past its retries.
  */
 export const NOTIFY_ATTEMPT_TIMEOUT_MS = 20_000;
 

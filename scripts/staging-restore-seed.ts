@@ -1,5 +1,5 @@
 /**
- * `bun scripts/staging-restore-seed.ts`: AUTH-7.6's synthetic staging
+ * `bun scripts/staging-restore-seed.ts`: the synthetic staging
  * content. Staging held no rows at all when the restore rehearsal needed
  * one, so this script creates a representative slice through the same `applyDevSeed`
  * adapter operation `bun db:seed` uses, plus the auth rows `applyDevSeed`

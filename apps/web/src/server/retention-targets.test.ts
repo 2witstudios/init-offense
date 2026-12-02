@@ -5,7 +5,7 @@ import { createRecordingLogger } from './test-loggers.test-support';
 
 setupRitewayBun();
 
-// ISSUE-8 AC5 / AUTH-7.5: the production target list's shape and windows,
+// The production target list's shape and windows,
 // split from retention-sweep.test.ts (the sweep's own run behaviour) to
 // stay under the file's line budget.
 const now = '2026-09-20T12:00:00.000Z';

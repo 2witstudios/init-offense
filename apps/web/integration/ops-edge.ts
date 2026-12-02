@@ -9,8 +9,7 @@ import { requestFrom } from './socket-request';
 /**
  * The composed app behind the server start.ts runs (`createProductionServer`
  * over `createApp`'s logger), for suites proving that real requests reach
- * AUTH-7.7's `/api/ops/metrics` and `/api/ops/alerts` through the logger tap
- * (ISSUE-173, ISSUE-190). Next's handler is stood in for by the same route
+ * The `/api/ops/metrics` and `/api/ops/alerts` through the logger tap. Next's handler is stood in for by the same route
  * handlers the app binds.
  */
 const routeFor = (routes: Routes, method: string, path: string) => {

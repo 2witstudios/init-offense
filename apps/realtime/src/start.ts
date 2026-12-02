@@ -20,7 +20,7 @@ const port = parsePort(process.env.REALTIME_PORT, DEFAULT_REALTIME_PORT);
 
 // `serveRealtime` awaits startup order (ADR 0032 §2: LISTEN, then the
 // high-water mark) before `Bun.serve` accepts sockets. The sink is a no-op
-// seam here: fan-out to subscribed sockets is RT-2.3c.
+// seam here: fan-out to subscribed sockets is not wired yet.
 const { server, drain } = await serveRealtime({
   resources,
   port,
@@ -36,7 +36,7 @@ resources.logger.log(
  * Stops accepting new HTTP and WebSocket connections, then the drain loop's
  * LISTEN subscription and the database and Redis pools. It does not close
  * already-open sockets with `4006 server_restarting`: that is owned by
- * RT-2.3d, once the connection registry (RT-2.3c) exists for it to iterate.
+ * the shutdown broadcast, once the connection registry exists for it to iterate.
  */
 async function shutdown() {
   if (resources.isDraining()) return;

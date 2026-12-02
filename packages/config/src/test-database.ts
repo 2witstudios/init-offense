@@ -1,6 +1,5 @@
 /**
- * Which Postgres database an integration run may touch (ADR 0034, ISSUE-238,
- * ISSUE-249). The runner creates and drops databases, and a suite purges and
+ * Which Postgres database an integration run may touch (ADR 0034). The runner creates and drops databases, and a suite purges and
  * deletes rows, so both first check that the database is this slot's, on this
  * slot's server, and (for a suite) exactly the run the runner handed it.
  * The slot is told from DATABASE_URL, which `slot:up` writes and no run

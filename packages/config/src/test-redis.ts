@@ -1,5 +1,5 @@
 /**
- * Which Redis an integration run may touch (ADR 0034, ISSUE-244, ISSUE-245).
+ * Which Redis an integration run may touch (ADR 0034).
  * Every path that writes or deletes test keys (the suites, the runner's sweep
  * and post-run scan, slot:down) first checks that TEST_REDIS_URL is exactly
  * this slot's own database on this slot's own Redis server, so a hand-edited

@@ -103,7 +103,7 @@ async function withHotTable(
 }
 
 /**
- * ISSUE-112: the release migrator's own session, running a real migration
+ * The release migrator's own session, running a real migration
  * folder through `runMigrations`, gives up on a lock the live app holds
  * within its bound, and the live insert queued behind it still succeeds
  * under the app's unchanged 2 s lock_timeout.
@@ -131,7 +131,7 @@ test('the release migrator fails fast on a held lock and live writes keep flowin
         const migratorPid = await backendBlockedBehind(observer, holderPid);
         const live = settle(appInsert());
         // The live insert is queued behind the migrator's lock request, the
-        // convoy ISSUE-112 names, before the migrator's bound expires.
+        // lock convoy, before the migrator's bound expires.
         const queuedBehindMigrator =
           (await backendBlockedBehind(observer, migratorPid)) === appPid;
         const [migrated, inserted] = await Promise.all([migration, live]);

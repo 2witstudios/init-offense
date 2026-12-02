@@ -96,6 +96,16 @@ behavior and meaningful negative controls. Run broader gates at integration
 milestones and on the completed candidate. CI may run on intermediate PRs and
 show failures; its output is evidence, not a prohibition on further branch work.
 
+CI has two lanes. A pull request into a branch other than the default runs
+`bun check:affected`, the dependency audit and the migration guard. A pull
+request into the default branch, and every push to it, runs the full
+matrix, integration and the browser suite. Land leaves on an integration
+branch to batch them: the full gate then runs once, on that branch's pull
+request, and a failure there is traced to the leaf that caused it.
+
+For a UI or route change, run `bun proof <path>` against the running app and
+attach the screenshot it writes; a page that errors fails the command.
+
 Record each failed or deferred check as a proof obligation:
 
 | Candidate | Check           | State           | Reason / remaining work                                        | Responsible agent | Discharge point                                 |

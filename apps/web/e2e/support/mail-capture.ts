@@ -7,7 +7,7 @@ import { resendRequest } from '../../src/features/auth/resend-capture.test-suppo
  * (`captureFetch`, wired as `createApp`'s `fetch`) instead of reaching the
  * network. Captured mail is readable at `GET /mails?to=<address>` on the
  * returned loopback port; `POST /reset` clears the Redis namespace's
- * rate-limit keys, for a suite (or the AUTH-6.7 load harness) that needs a
+ * rate-limit keys, for a suite (or the load harness) that needs a
  * clean limiter state between runs without touching the shared stack.
  */
 export function createMailCapture({

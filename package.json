@@ -59,6 +59,7 @@
     "test": "bun test ./scripts && bun test ./cli && bun test ./create && turbo run test",
     "test:lint": "bun test --timeout 180000 eslint.config.test.ts",
     "test:integration": "bun --env-file=.env run turbo run test:integration --concurrency=1",
+    "proof": "bun --env-file=.env apps/web/scripts/proof/run.ts",
     "visual:server": "bun scripts/visual-server.ts",
     "test:e2e": "bun --env-file=.env run turbo run test:e2e",
     "test:e2e:qualify": "bun --env-file=.env scripts/e2e-release-qualification.ts",

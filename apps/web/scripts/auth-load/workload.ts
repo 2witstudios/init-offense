@@ -6,7 +6,7 @@ import { createHttpClient } from './http-client';
 export type WorkloadKind = 'session-read' | 'magic-link' | 'passkey-assertion';
 
 /**
- * The AUTH-6.7 AC4 80/10/10 mix, as an exact repeating ten-slot cycle
+ * The 80/10/10 mix, as an exact repeating ten-slot cycle
  * (index 0 magic-link, index 5 passkey assertion, the rest session reads)
  * rather than weighted randomness: over any run long enough to matter the
  * mix must be exactly 80/10/10, not merely converge to it.

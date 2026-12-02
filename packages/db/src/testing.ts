@@ -27,8 +27,7 @@ const describeXidHolders = async (client: SQL): Promise<string> => {
 };
 
 /**
- * Test support for suites that assert on `drainOutbox` or the drain loop
- * (ISSUE-82): resolves once the outbox position written by transaction
+ * Test support for suites that assert on `drainOutbox` or the drain loop: resolves once the outbox position written by transaction
  * `txid` is final, i.e. below `pg_snapshot_xmin(pg_current_snapshot())`,
  * the exact condition the drain reads by (ADR 0032 §1). That xmin is
  * cluster-wide, so on a shared PostgreSQL any older xid-holding transaction
@@ -65,8 +64,7 @@ export async function waitForOutboxFinality(
 }
 
 /**
- * Test support for suites that pin a lock interleaving (ISSUE-22,
- * ISSUE-103): which comes first for `work`, finishing, or the database
+ * Test support for suites that pin a lock interleaving: which comes first for `work`, finishing, or the database
  * reporting a backend blocked on a lock `holderPid` holds
  * (`pg_blocking_pids`, not a timer). Past `deadlineMs` it rejects, so work
  * that neither finishes nor blocks fails loudly instead of hanging the

@@ -41,7 +41,7 @@ export const expectedOf = (cases: readonly Case[]) =>
 
 export const web = (path: string) => `apps/web/src/${path}`;
 
-/** Fixtures for the process-edge tests (ISSUE-7). */
+/** Fixtures for the process-edge tests. */
 export const [props, globals, imports] = [
   'properties',
   'globals',
@@ -85,8 +85,7 @@ export const escapeRule = (code: string) =>
 
 /**
  * Every route to a server bound to the wildcard address that the lint gate
- * must reject, and the bound or unrelated calls it must leave alone
- * (ISSUE-252, ISSUE-254). Each flagged case reports exactly one problem.
+ * must reject, and the bound or unrelated calls it must leave alone. Each flagged case reports exactly one problem.
  */
 export const serverBindCases: ReadonlyArray<readonly [string, boolean]> = [
   ["Bun.serve({ port: 0, fetch: () => ({ hostname: 'x' }) });", true],
@@ -131,7 +130,7 @@ export const serverBindCases: ReadonlyArray<readonly [string, boolean]> = [
     "declare const client: { listen: (...a: unknown[]) => void };\nclient.listen('outbox', () => {});",
     false,
   ],
-  // ISSUE-278: the routes the ISSUE-254 selectors still missed.
+  // The routes the selectors still missed.
   ["import { serve } from 'bun';\nserve({ port: 0 });", true],
   ["import { listen as l } from 'bun';\nl({ port: 0, socket: {} });", true],
   ['const b = Bun;\nb.serve({ port: 0 });', true],
@@ -146,7 +145,7 @@ export const serverBindCases: ReadonlyArray<readonly [string, boolean]> = [
     "declare const server: { listen: (...a: unknown[]) => void };\nserver.listen({ port: 0, host: '[::]' });",
     true,
   ],
-  // ISSUE-283: Bun reached through a namespace or default import of 'bun',
+  // Bun reached through a namespace or default import of 'bun',
   // and the remaining spellings of the wildcard address; loopback stays clean.
   ["import * as b from 'bun';\nb.serve({ port: 0 });", true],
   ["import b from 'bun';\nb.serve({ port: 0 });", true],
@@ -155,7 +154,7 @@ export const serverBindCases: ReadonlyArray<readonly [string, boolean]> = [
   ["Bun.serve({ hostname: '0:0:0:0:0:0:0:0', port: 0 });", true],
   ["Bun.serve({ hostname: '::1', port: 0 });", false],
   ["Bun.serve({ hostname: '10.0.0.1', port: 0 });", false],
-  // ISSUE-286: the default export by name, a dynamic import, and the
+  // The default export by name, a dynamic import, and the
   // IPv4-mapped wildcard; a mapped loopback stays clean.
   ["import { default as b } from 'bun';\nb.serve({ port: 0 });", true],
   ["const b = await import('bun');\nb.serve({ port: 0 });", true],
@@ -174,7 +173,7 @@ const boundServe = `const hostname = '127.0.0.1';\nBun.serve({ hostname, port: 0
  * An unbound Bun.serve beside a raw RedisClient in each integration
  * workspace (two problems: both lists must survive every override), the
  * serve alone under every other glob the rule covers (one), and a bound
- * serve (none) (ISSUE-252, ISSUE-259).
+ * serve (none).
  */
 export const serverGlobCases: readonly Problems[] = [
   ...['packages/db', 'packages/redis', 'apps/realtime', 'apps/web'].map(
@@ -200,7 +199,7 @@ export const serverGlobCases: readonly Problems[] = [
 ];
 
 /**
- * Every spec runs on the shared fixture (ISSUE-253): Playwright's own `test`
+ * Every spec runs on the shared fixture: Playwright's own `test`
  * has an unbounded page fixture, so a spec importing it is an error, while
  * the shared fixture and type-only imports are fine.
  */
@@ -225,7 +224,7 @@ const importCases: readonly Problems[] = [
     'apps/web/e2e/x.e2e.ts',
     0,
   ],
-  // ISSUE-276: every other way to reach Playwright's own test.
+  // Every other way to reach Playwright's own test.
   [
     "import * as pw from '@playwright/test';\npw.test('x', () => {});",
     'apps/web/e2e/x.e2e.ts',
@@ -268,15 +267,14 @@ const importCases: readonly Problems[] = [
 const secondaryPage = (call: string) =>
   `import type { Browser, BrowserContext } from '@playwright/test';\ndeclare const browser: Browser;\ndeclare const context: BrowserContext;\nexport const handles = [browser, context];\nexport const p = ${call};`;
 /**
- * Every page a spec opens goes through the shared, bounded openPage
- * (ISSUE-277): a direct newPage on a context or a browser is an error
+ * Every page a spec opens goes through the shared, bounded openPage: a direct newPage on a context or a browser is an error
  * everywhere but the shared fixture.
  */
 const secondaryPageCases: readonly Problems[] = [
   [secondaryPage('context.newPage()'), 'apps/web/e2e/x.e2e.ts', 1],
   [secondaryPage('browser.newPage()'), 'apps/web/e2e/x.e2e.ts', 1],
   [secondaryPage('context.newPage'), 'apps/web/e2e/support/x.ts', 1],
-  // ISSUE-283: a computed member reaches the same method.
+  // A computed member reaches the same method.
   [secondaryPage("context['newPage']()"), 'apps/web/e2e/x.e2e.ts', 1],
   [secondaryPage('context[`newPage`]()'), 'apps/web/e2e/x.e2e.ts', 1],
   [

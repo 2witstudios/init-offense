@@ -176,7 +176,7 @@ async function up(location: Location, envPath: string, { claimMain }: Options) {
           if (await createSlotDatabase(services.admin, database))
             created.push(database);
         const portBlock = await recordClaim(services.admin, checkout);
-        // ISSUE-237: the test database is 2 + the port block, so the
+        // The test database is 2 + the port block, so the
         // server must offer that many databases; fail before writing .env.
         await requireRedisDatabases(
           services.redis[0] as RedisClient,
@@ -224,7 +224,7 @@ async function down(location: Location, envPath: string) {
         throw new Error(
           'slot:down refuses the main checkout: its databases are the shared defaults',
         );
-      // Run databases first (ISSUE-238): a run's own copy of the slot's test database.
+      // Run databases first: a run's own copy of the slot's test database.
       await dropAllTestRunDatabases(services.admin, slot.testDatabase);
       for (const database of slotDatabases(slot))
         await dropSlotDatabase(services.admin, database);
@@ -246,7 +246,7 @@ async function down(location: Location, envPath: string) {
 
 /**
  * Empties the browser suite's database and Redis namespace back to the
- * baseline (ISSUE-17): rows a browser run leaves never reach the test
+ * baseline: rows a browser run leaves never reach the test
  * database whose row counts integration evidence reads, and this clears them
  * between runs.
  */

@@ -5,7 +5,7 @@ export type DatabaseEventSink = (
 ) => void;
 
 /**
- * The one failure wrapper every area operation runs through (ISSUE-8 AC2):
+ * The one failure wrapper every area operation runs through:
  * runs `fn`, and on rejection reports `operation` to `eventSink` as
  * `db.query.failed` before rethrowing unchanged. Replaces the
  * `try { … } catch { reportFailure(op); throw }` block that used to be

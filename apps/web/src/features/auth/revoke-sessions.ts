@@ -11,7 +11,7 @@ export type RevokeSessions = (
 ) => Promise<number>;
 
 /**
- * ISSUE-22 (owner decision, 2026-09-23): every revoke-all is serialized in
+ * Every revoke-all is serialized in
  * the database against session creation for the user, and the one
  * operation that does it is `@acme/db`'s `revokeOtherSessions` (a user-row
  * lock, then one DELETE, with the `session.revoked` append in the same

@@ -15,7 +15,7 @@
     "load:abuse": "bun --env-file=../../.env run scripts/auth-load/abuse-run.ts"
   },
   "dependencies": {
-    "@better-auth/passkey": "1.7.5",
+    "@better-auth/passkey": "1.7.7",
     "@acme/auth": "workspace:*",
     "@acme/clock": "workspace:*",
     "@acme/config": "workspace:*",
@@ -26,16 +26,16 @@
     "@acme/protocol": "workspace:*",
     "@acme/redis": "workspace:*",
     "@paralleldrive/cuid2": "3.3.0",
-    "better-auth": "1.7.5",
-    "next": "16.3.8",
+    "better-auth": "1.7.7",
+    "next": "16.4.5",
     "react": "19.3.0",
     "react-dom": "19.3.0",
     "resend": "6.28.1",
-    "zod": "4.6.5"
+    "zod": "4.6.6"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.13.0",
-    "@better-auth/memory-adapter": "1.7.5",
+    "@better-auth/memory-adapter": "1.7.7",
     "@playwright/test": "1.63.0",
     "@simplewebauthn/server": "13.3.2",
     "@tailwindcss/postcss": "4.3.3",

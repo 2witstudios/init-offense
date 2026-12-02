@@ -77,7 +77,7 @@ export function createMailbox() {
 /**
  * Removes the delivery rows the app recorded for this mailbox's messages:
  * delivery state, webhook events and suppressions, all keyed by the
- * provider message id the mailbox issued. ISSUE-192: without this each run
+ * provider message id the mailbox issued. without this each run
  * left its email_delivery rows behind (about 4,000 per full run), and the
  * growing table slowed every later run.
  */

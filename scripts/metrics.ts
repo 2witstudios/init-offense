@@ -1,6 +1,11 @@
 import { appendFile, mkdtemp, readFile, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join, relative, resolve } from 'node:path';
+import {
+  collectMerges,
+  deliveryRates,
+  type DeliveryRates,
+} from './delivery-metrics';
 import ts from 'typescript';
 
 type Coverage = {
@@ -34,6 +39,8 @@ type MetricsSnapshot = {
   readonly capturedAt: string;
   readonly gitCommit: string | null;
   readonly churnWindowDays: number;
+  /** Reverts and fix-forward merges over the churn window. */
+  readonly delivery: DeliveryRates;
   readonly totals: {
     readonly sourceFiles: number;
     readonly sourceLoc: number;
@@ -301,6 +308,7 @@ async function createSnapshot(): Promise<MetricsSnapshot> {
     capturedAt: new Date().toISOString(),
     gitCommit: await gitCommit(),
     churnWindowDays,
+    delivery: deliveryRates(collectMerges(root, churnWindowDays)),
     totals: {
       sourceFiles: packageMetrics.reduce(
         (total, item) => total + item.sourceFiles,

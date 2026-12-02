@@ -23,7 +23,7 @@ type BetterAuthSessionRow = {
 
 /**
  * The browser-safe shape: never the bearer-capable token or the client IP
- * address, which stays on the server (ISSUE-5 AC7).
+ * address, which stays on the server.
  */
 export type SessionDto = {
   readonly id: string;

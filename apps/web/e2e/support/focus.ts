@@ -14,7 +14,7 @@ export const expectFocusOn = (page: Page, tag: 'input' | 'h1', id: string) =>
 /**
  * Focuses `control` and presses Enter on it, touching nothing else. The
  * page streams in behind the root loading boundary; a focus sent before the
- * reveal lands on the hidden copy (ISSUE-45).
+ * reveal lands on the hidden copy.
  */
 export const pressByKeyboard = async (control: Locator) => {
   await expect(control).toBeVisible();

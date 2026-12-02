@@ -10,14 +10,12 @@ import { defaultGateway, resolveTrustedProxies } from './trusted-proxies';
  * built, isolated from start.ts's top-level side effects so a test can prove
  * the wiring on a real socket: ingress stamping through the validated
  * `AUTH_TRUSTED_PROXIES`, a client id keyed by `BETTER_AUTH_SECRET`, and the
- * app's own drain flag (AUTH-3.8, ISSUE-158). Reading the auth configuration
+ * app's own drain flag. Reading the auth configuration
  * here, eagerly, is what refuses a production start without auth secrets
- * before Next prepares or the port opens; its errors name fields only
- * (AUTH-7.0-AC3).
+ * before Next prepares or the port opens; its errors name fields only.
  *
  * The `gateway` keyword in `AUTH_TRUSTED_PROXIES` becomes this machine's one
- * default gateway from `readRouteTable` (fly-proxy's address on Fly,
- * ISSUE-162). Unreadable or ambiguous, it trusts nothing for that entry —
+ * default gateway from `readRouteTable` (fly-proxy's address on Fly). Unreadable or ambiguous, it trusts nothing for that entry —
  * every caller then shares the gateway's identity — and logs
  * `ingress.trusted_proxy.unresolved`.
  */

@@ -1,10 +1,10 @@
 /**
- * The runner's whole-database Redis sweep (ISSUE-237, ISSUE-275). It lives in
+ * The runner's whole-database Redis sweep. It lives in
  * `scripts/`, which no workspace file may import (`runnerOnlyIssue`), and is
  * in no package's `exports`, so no test file can reach it by any import shape:
  * only `scripts/test-integration.ts` and the proofs call it, on a raw client,
  * after `requireTestServices` proved TEST_REDIS_URL is this slot's own
- * database (ISSUE-245). A whole-database SCAN is refused to everything a
+ * database. A whole-database SCAN is refused to everything a
  * suite can hold (`@acme/redis/testing`).
  */
 type Commands = {

@@ -26,7 +26,7 @@ type ConfirmEmailDependencies = {
 };
 
 /**
- * ISSUE-104: the approval hop refuses a new address suppressed since the
+ * The approval hop refuses a new address suppressed since the
  * request (its confirmation is never sent); the person is told why rather
  * than shown the expired-link page. Anything else is a spent link.
  */
@@ -79,8 +79,8 @@ export function createConfirmEmailHandlers({
     // without one. This redemption bypasses the mounted-route wrapper (it
     // forwards straight into Better Auth), so this is the one place the
     // milestone is observable: no token, cookie or address. The atomic
-    // revoke of every other session (AUTH-5.6) now runs on the endpoint
-    // itself (`revokeOthersOnEmailChangePlugin`, ISSUE-3 AC3), so it can no
+    // revoke of every other session now runs on the endpoint
+    // itself (`revokeOthersOnEmailChangePlugin`), so it can no
     // longer be skipped by any caller of the endpoint; a failure there is
     // best-effort and flagged on the response rather than kept as a second,
     // skippable path here.

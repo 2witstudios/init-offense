@@ -45,7 +45,7 @@ const isAuthenticated = async (response: Response): Promise<boolean> =>
 
 /**
  * A session's token, read on the server through auth.api as Acme's own
- * routes do: browser responses never carry it (ISSUE-63).
+ * routes do: browser responses never carry it.
  */
 const sessionTokenOf = async (cookie: string): Promise<string> =>
   (await flows.serverSession(cookie))?.session.token ?? '';

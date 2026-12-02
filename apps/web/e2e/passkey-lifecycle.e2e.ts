@@ -27,14 +27,14 @@ import {
 /**
  * Real Chromium virtual WebAuthn authenticators (CDP
  * `WebAuthn.addVirtualAuthenticator`) driving the actual passkey plugin
- * ceremonies over the production build (AUTH-5.1..5.6). Account setup uses
+ * ceremonies over the production build. Account setup uses
  * the real `/api/auth` and `/auth/confirm` handlers through `signUpMember`
  * (an isolated, labeled non-login helper: the subject under test here is
  * passkeys, not the sign-up journey itself, which `journey.e2e.ts` already
  * proves). CDP WebAuthn is Chromium-only, so this whole file is
  * Chromium-only too (`playwright.config.ts` testIgnore); sessions and
  * email change use no WebAuthn and run cross-browser from
- * `email-change-and-sessions.e2e.ts` instead (ISSUE-167).
+ * `email-change-and-sessions.e2e.ts` instead.
  */
 test.beforeEach(async ({ request }) => {
   await resetRateLimits(request);
@@ -42,7 +42,7 @@ test.beforeEach(async ({ request }) => {
 
 // A navigation that never loads fails as a named page.goto (or waitForURL)
 // step, not the test's bare 30 s timeout; closing the context is bounded the
-// same way, so a teardown hang names itself too (ISSUE-212).
+// same way, so a teardown hang names itself too.
 test.use({ navigationTimeout: STEP_LIMIT_MS });
 test.afterEach(async ({ context }) => {
   await boundedStep('closing the browser context', () => context.close());
@@ -110,8 +110,8 @@ test('a passkey enrolled from settings can sign back in after signing out, and l
   await enrollFromSettings(page);
   await expect(page.getByRole('button', { name: 'Rename' })).toBeVisible();
 
-  // Hardening (ISSUE-212): sign-out is a script button, and a click before
-  // hydration is a silent no-op (ISSUE-84).
+  // Hardening: sign-out is a script button, and a click before
+  // hydration is a silent no-op.
   const signOut = page.getByRole('button', { name: 'Sign out', exact: true });
   await hydrated(signOut);
   await signOut.click();
@@ -275,7 +275,7 @@ test('a passkey ceremony that never completes leaves a visible busy state the pe
   await expect(page.getByRole('heading', { name: 'Passkeys' })).toBeVisible();
 
   // With user presence held, the authenticator never answers create(): the
-  // stall ISSUE-195 saw. Nothing of ours bounds that wait, so the page must
+  // stall a held ceremony produces. Nothing of ours bounds that wait, so the page must
   // say it is waiting and let the person go elsewhere.
   await setPresence(false);
   const add = page.getByRole('button', { name: 'Add a passkey' });
@@ -294,7 +294,7 @@ test('a passkey ceremony that never completes leaves a visible busy state the pe
 test('a cancelled passkey ceremony returns keyboard focus to the email field', async ({
   page,
 }) => {
-  // ISSUE-118: the button is disabled while the ceremony runs, which drops
+  // The button is disabled while the ceremony runs, which drops
   // focus; the settled notice hands it back (answer-focus.e2e.ts proves
   // the unsupported and failed endings on every engine).
   await withoutPasskeyAutofill(page);
@@ -314,7 +314,7 @@ test('a cancelled passkey ceremony shows no success and email sign-in still work
 }) => {
   // A virtual authenticator with no credential: the browser has nothing to
   // offer, which is how a dismissed prompt or an unenrolled account looks.
-  // Moved here from journey.e2e.ts (AUTH-6.6): CDP WebAuthn is
+  // Moved here from journey.e2e.ts: CDP WebAuthn is
   // Chromium-only, and this file is the Chromium-only passkey project.
   await addVirtualAuthenticator(page);
   await page.goto('/sign-in');

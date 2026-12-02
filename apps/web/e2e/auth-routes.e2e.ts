@@ -67,7 +67,7 @@ test('a wrong-origin confirmation POST is refused and leaves no cookie', async (
   expect(response.headers()['set-cookie']).toBeUndefined();
 });
 
-// AUTH-7.8: staging's own non-mutating probes cannot capture a session
+// Staging's own non-mutating probes cannot capture a session
 // cookie (no probe may sign in for real), so this is the one place that
 // asserts the actual Set-Cookie attributes on a real sign-in, over the
 // production server's HTTPS front.

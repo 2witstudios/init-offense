@@ -13,7 +13,7 @@ import {
 } from './support/confirm-page';
 
 /**
- * ISSUE-216: axe reports a missing h1 only as a moderate finding, which
+ * Axe reports a missing h1 only as a moderate finding, which
  * `assertNoSeriousFindings` does not gate, so each auth and security screen
  * asserts its single h1 directly: exactly one, and it names the page.
  */

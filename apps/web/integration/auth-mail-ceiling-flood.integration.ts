@@ -12,7 +12,7 @@ import { createTestApp } from './fixtures';
 import { requireTestServices } from '@acme/config';
 
 /**
- * ISSUE-185 (DEC-73): a saturated request hands its account lookup and its
+ * A saturated request hands its account lookup and its
  * send or drop to work that runs after the answer. That work is bounded:
  * at most AFTER_RESPONSE_MAX_RUNNING hold a slot and
  * AFTER_RESPONSE_MAX_QUEUED wait, and anything past that is shed before the

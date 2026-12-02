@@ -3,7 +3,7 @@
  * `bun visual:server`: the Linux Playwright browser server that renders the
  * visual baselines on any host (docs/development/testing.md). It lives here,
  * not inline in package.json, because Bun rewrites `npx` in a package.json
- * script to `bun x`, which the Playwright image does not have (ISSUE-92).
+ * script to `bun x`, which the Playwright image does not have.
  * The image tag and run-server version come from the web app's exact
  * @playwright/test pin (the frozen lockfile installs exactly that), so they
  * cannot drift from it.

@@ -24,7 +24,7 @@ export async function bootServer(
     readonly sink?: OutboxRowsSink;
     readonly pollIntervalMs?: number;
     readonly onQuery?: () => void;
-    /** Observes a reconnect independent of database content or other listeners' traffic (RT-2.3b-f1 criterion 2). */
+    /** Observes a reconnect independent of database content or other listeners' traffic. */
     readonly onListenWake?: () => void;
     /** Tags the drain connection so a test can find and kill it by name. */
     readonly applicationNameTag?: string;
@@ -83,7 +83,7 @@ export const waitFor = async (
 /**
  * Bypasses application validation to exercise the drain loop directly, as
  * packages/db's own outbox.integration.ts does, and returns once the row is
- * final (ISSUE-82): the drain reads a row only after every older
+ * final: the drain reads a row only after every older
  * transaction in the cluster has ended, so a test that isolates one wake
  * path (a NOTIFY, a reconnect) with the poll switched off must not trigger
  * that wake while another database's transaction still holds the row back.
@@ -122,7 +122,7 @@ export async function notifyOutbox(
  * transaction into one delivery, so distinct payloads (a different
  * `entityVersion` per row) are what proves a real burst, not an artifact of
  * NOTIFY de-duplication. The notifications go out only once the rows are
- * final (ISSUE-82), so every wake they cause can read them.
+ * final, so every wake they cause can read them.
  */
 export async function insertAndNotifyBurst(
   client: SQL,

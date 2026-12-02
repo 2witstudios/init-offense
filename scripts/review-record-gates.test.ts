@@ -1,4 +1,4 @@
-// Gate-line Markdown tolerance (ISSUE-122): a Gates run line decorated with
+// Gate-line Markdown tolerance: a Gates run line decorated with
 // a leading list bullet, backticks or bold reads the same as the plain
 // line, while "not run" or "?" must still never count, however decorated.
 import { assert, describe, setupRitewayBun, test } from 'riteway/bun';

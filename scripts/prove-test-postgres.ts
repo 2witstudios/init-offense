@@ -1,6 +1,6 @@
 #!/usr/bin/env bun
 /**
- * ISSUE-238 proof, run by hand against this checkout's own slot
+ * Isolation proof, run by hand against this checkout's own slot
  * (`bun proof:test-postgres`; needs `bun slot:up`). It drives the REAL runner
  * over real suites:
  *
@@ -13,10 +13,10 @@
  *      run (and finishes cleanly); a suite started by hand against the slot
  *      database is refused; before the sweep the killed run's database is
  *      still there (the mechanism, not luck, removes it).
- *   4. ISSUE-250: the runner's lock session is killed mid-run
+ *   4. the runner's lock session is killed mid-run
  *      (`pg_terminate_backend`). The run stops loudly, and no sweep drops the
  *      database while its suites are still executing.
- *   5. ISSUE-249: rows planted in another run's database and in another
+ *   5. rows planted in another run's database and in another
  *      slot's run database survive a suite started by hand against them,
  *      which is refused.
  */
@@ -171,7 +171,7 @@ async function main() {
   for (const pid of [...descendants(doomed.pid), doomed.pid])
     process.kill(pid, 'SIGKILL');
   await doomed.exited;
-  // ISSUE-261: the next run starts only once Postgres has ended the dead run's sessions.
+  // The next run starts only once Postgres has ended the dead run's sessions.
   await awaitRunEnded(doomedDatabase);
   const baseAfterKill = await tableCounts(slotDatabase);
   check(
@@ -185,7 +185,7 @@ async function main() {
 
   // 3a. A run that is alive is never swept by a concurrent run. The live run
   // is the hold suite, so it is still running however long the concurrent
-  // run takes (ISSUE-270).
+  // run takes.
   const alive = await startHeldRun();
   const concurrent = runner(FAST);
   const concurrentLog = await textOf(concurrent.stderr);

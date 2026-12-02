@@ -4,7 +4,7 @@ import { escapeHtml } from './escape';
 
 /**
  * Content model every template fills in. One `url` per message: the single
- * authenticating or destination link (AUTH-3.9). No other recipient data
+ * authenticating or destination link. No other recipient data
  * belongs here.
  */
 export type AuthEmailContent = {
@@ -64,7 +64,7 @@ function htmlParagraphs(paragraphs: readonly string[]): string {
  * inlined-CSS markup with a `prefers-color-scheme` dark override (Apple
  * Mail, iOS Mail, Outlook desktop 2021+); other clients render the light
  * (default) styles, which are explicit on every surface so no client
- * auto-inverts them (AUTH-3.9 AC2).
+ * auto-inverts them.
  */
 export function renderAuthEmailLayout(content: AuthEmailContent): {
   readonly subject: string;

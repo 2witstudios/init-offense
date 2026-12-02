@@ -27,7 +27,7 @@ export const appendSessionRevokedBestEffort = (
   });
 
 /**
- * RT-2.2 (plan revision 4.1, ADR 0032 §5): there is no Acme-owned
+ * There is no Acme-owned
  * transaction around Better Auth's single-session delete (`/revoke-session`),
  * so this appends `session.revoked` in its own short transaction right after
  * a confirmed delete, not inside one. `/revoke-session` reports success even

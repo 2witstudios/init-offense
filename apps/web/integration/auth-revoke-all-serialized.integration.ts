@@ -4,7 +4,7 @@ import { userIdOf } from './fixtures';
 import { requireTestServices } from '@acme/config';
 
 /**
- * ISSUE-22 (owner decision, 2026-09-23): every revoke-all is serialized in
+ * Every revoke-all is serialized in
  * the database against session creation for the user, which `@acme/db`'s
  * `revokeOtherSessions` does with a user-row lock (its race is proven in
  * `packages/db/integration/session-revoke-all-race.integration.ts`). Better

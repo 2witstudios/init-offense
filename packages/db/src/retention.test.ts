@@ -6,7 +6,7 @@ setupRitewayBun();
 const before = '2026-09-19T00:00:00.000Z';
 
 /**
- * ISSUE-8 AC5: every retention operation is one call of the same bounded
+ * Every retention operation is one call of the same bounded
  * delete (`deleteExpiredBatch`), so its shape and bounds are tested once
  * here, and each operation only proves which table and column it prunes.
  */

@@ -17,8 +17,7 @@ export type SuppressionRefusals = {
 /**
  * Refuses an address the suppression ledger holds (ADR 0025) before any
  * token is created or mail sent: the one request-time check behind the
- * sign-in gate and both addresses of an email change (ISSUE-104,
- * ISSUE-113).
+ * sign-in gate and both addresses of an email change.
  */
 export const createSuppressionCheck =
   (dependencies: {

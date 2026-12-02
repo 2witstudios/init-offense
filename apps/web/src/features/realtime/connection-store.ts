@@ -251,7 +251,7 @@ export function createConnectionStore(
     close,
     notifyTokenRefreshed: () => {
       // Intentionally a no-op: a token refresh never reconnects a healthy
-      // socket (RT-2.6a AC4). The seam exists so a caller has somewhere to
+      // socket. The seam exists so a caller has somewhere to
       // report the refresh rather than reaching into this store's internals.
     },
     getState: snapshot,

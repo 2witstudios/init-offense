@@ -2,7 +2,7 @@ import { defineConfig, devices } from '@playwright/test';
 
 type Env = Readonly<Record<string, string | undefined>>;
 
-// The signup/login/passkey/recovery journey specs (AUTH-6.6's "supported
+// The signup/login/passkey/recovery journey specs (the "supported
 // magic-link/account journeys"), run across every engine and mobile layout.
 // Non-auth suites (shell, theme, CSP) stay
 // Chromium-only: cross-browser parity for them is outside this epic's scope.
@@ -75,9 +75,8 @@ export const runsVisualProject = (env: Env, platform: string): boolean =>
 // One production server per run: the app on the pinned port, a loopback TLS
 // edge on the next (production requires an HTTPS origin, and Secure session
 // cookies need one in a real browser), the mail capture after that, and
-// apps/realtime (ADR 0031) on the fourth — no handler logic exists yet
-// (RT-2.3a), so nothing subscribes to it; it boots so a later two-browser
-// journey (RT-2.7) has it available without another harness change.
+// apps/realtime (ADR 0031) on the fourth — no handler logic exists yet, so nothing subscribes to it; it boots so a later two-browser
+// journey has it available without another harness change.
 export const resolveE2EPorts = (env: Env) => {
   const app = resolveE2EPort(env);
   return { app, edge: app + 1, mail: app + 2, realtime: app + 3 };
@@ -91,7 +90,7 @@ export const resolveE2EOrigin = (env: Env): string =>
 // request; in a burst of parallel connections (a page's Link prefetches) a
 // restarted request is handed other requests' failing connections until it
 // runs out of restarts, and the page loses its stylesheet to
-// ERR_TOO_MANY_RETRIES (ISSUE-21). Accepting the certificate at the TLS
+// ERR_TOO_MANY_RETRIES. Accepting the certificate at the TLS
 // layer leaves nothing to restart. The restart path is Chromium's own.
 const chromiumLaunch = { args: ['--ignore-certificate-errors'] };
 
@@ -100,8 +99,7 @@ const chromiumLaunch = { args: ['--ignore-certificate-errors'] };
 // suggestion dropdown in the browser chrome, under the field. Playwright
 // closes that dropdown before it synthesizes a click, but a lookup that
 // answers after the close (under load) reopens it over the button below, and
-// the click lands in the dropdown: the button is never pressed (ISSUE-186,
-// an expired-link resend reusing the address /sign-in had just submitted).
+// the click lands in the dropdown: the button is never pressed (an expired-link resend reusing the address /sign-in had just submitted).
 // The dropdown is browser UI, not the app, so the suite runs without it.
 const firefoxLaunch = {
   firefoxUserPrefs: { 'browser.formfill.enable': false },
@@ -120,7 +118,7 @@ export default defineConfig({
   fullyParallel: false,
   workers: 1,
   // A committed test.only would otherwise run alone and pass the gate
-  // silently; refuse the whole run at collection time instead (ISSUE-164).
+  // silently; refuse the whole run at collection time instead.
   // Off outside CI so a developer can still focus a test while iterating.
   forbidOnly: Boolean(process.env.CI),
   // Release qualification requires retries disabled: a retry-pass is a
@@ -146,8 +144,8 @@ export default defineConfig({
   },
   projects: [
     // Chromium carries the whole functional suite (app/dashboard chrome,
-    // theme, CSP, auth) as the primary CI project, unchanged from before
-    // AUTH-6.6. The spec's cross-browser/mobile requirement is scoped to
+    // theme, CSP, auth) as the primary CI project.
+    // The spec's cross-browser/mobile requirement is scoped to
     // "the supported magic-link/account journeys", not the whole app, so
     // the added engines/layouts below testMatch only the auth-journey
     // specs, plus the passkey autofill proof for chromium-mobile. CDP
@@ -208,7 +206,7 @@ export default defineConfig({
       // capture live in the same wrapper process, so a reused server is only
       // accepted when all three listeners are up. Readiness, not liveness:
       // liveness answers 200 as soon as the port opens, while start.ts is
-      // still preparing Next and every page answers 503 (ISSUE-172, ISSUE-197).
+      // still preparing Next and every page answers 503.
       url: `${origin}/api/health/ready`,
       ignoreHTTPSErrors: true,
       name: 'production web',
@@ -237,7 +235,7 @@ export default defineConfig({
         RESEND_API_KEY: 're_e2e_placeholder_not_a_credential',
         AUTH_EMAIL_FROM: 'Acme <no-reply@e2e.acme.invalid>',
         RESEND_WEBHOOK_SECRET: 'whsec_ZTJlLXBsYWNlaG9sZGVyLW5vdC1hLXNlY3JldA==',
-        // AUTH-7.7: gates /api/ops/alerts and /api/ops/metrics; no probe
+        // Gates /api/ops/alerts and /api/ops/metrics; no probe
         // workflow runs against this local e2e server.
         OPS_PROBE_TOKEN: 'e2e-ops-probe-token-placeholder-not-a-credential',
       },

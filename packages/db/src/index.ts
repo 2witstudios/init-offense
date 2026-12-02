@@ -39,8 +39,7 @@ export { refuseSchemaAlteringRole } from './runtime-role';
 export const DEFAULT_MAX_CONNECTIONS = 10;
 
 /**
- * Composes the auth, email and outbox areas over one connection pool
- * (ISSUE-8 AC1): every area receives only the opaque Drizzle handle and the
+ * Composes the auth, email and outbox areas over one connection pool: every area receives only the opaque Drizzle handle and the
  * event sink, never the raw client, and returns records, not rows.
  * `transaction`, `createUser` and the raw `outbox` table have no production
  * consumer (review T5) and are deliberately absent from this surface — `packages/db`'s own tests reach them through
@@ -99,7 +98,7 @@ export function createDatabase({
     },
     /**
      * How the connected role could create or alter schema objects in
-     * `public` (ISSUE-39); empty for the DML-only runtime role. Production
+     * `public`; empty for the DML-only runtime role. Production
      * startup refuses to serve unless it is empty.
      */
     async runtimeRoleProblems() {
@@ -113,7 +112,7 @@ export function createDatabase({
       });
     },
     /**
-     * The RT-2.3b drain loop's LISTEN subscription (ADR 0032 §2, §3): the
+     * The drain loop's LISTEN subscription (ADR 0032 §2, §3): the
      * raw client only `createDatabase` holds, never handed out as the
      * opaque Drizzle handle other operations receive.
      */

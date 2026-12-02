@@ -23,6 +23,16 @@ passes only when all of these hold:
 - the reviewer is someone else
 - the verdict approves
 
+A pull request that changes only routine paths needs no record: the check
+passes with "Routine paths only" and the required checks decide.
+`policy/risk-tiers.json` lists the routine paths (`routine`) and the paths
+inside them that are never routine (`protectedWithin`). The change must
+touch regular files only and may not remove or rename a test; anything
+else, an incomplete diff or a malformed tiers file needs a record. The
+verifier reads the tiers from the default branch, so a pull request cannot
+widen them for itself, and a record that refuses a routine change still
+fails it ([ADR 0051](../decisions/0051-mechanical-first-agent-harness.md)).
+
 Nobody sets that status by hand. The owner may merge before the record
 exists. The merged tasks then wait in **Merged** until the record grants
 Done.

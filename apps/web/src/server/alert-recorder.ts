@@ -85,7 +85,7 @@ const nextOutageMark = (mark: OutageMark | null, nowIso: string): OutageMark =>
     : { sinceIso: nowIso, lastIso: nowIso };
 
 /**
- * Derives AUTH-7.7's durable, bounded-cardinality Redis alert state from the
+ * Derives the durable, bounded-cardinality Redis alert state from the
  * structured event stream that already exists — no new call sites, no new
  * event names. `withAlertRecording` below feeds it every event the composed
  * `Logger` emits.
@@ -97,7 +97,7 @@ export function createAlertRecorder({
   readonly redis: AlertRecorderRedis;
   readonly clock: Clock;
 }) {
-  // ISSUE-191: the limiter's Redis is the one the marker below is written
+  // The limiter's Redis is the one the marker below is written
   // to, so its outage loses that marker; this process's own copy survives it.
   let limiterOutage: OutageMark | null = null;
   return {
@@ -140,7 +140,7 @@ export function createAlertRecorder({
           );
           return;
         case 'auth.mail.shed':
-          // ISSUE-220: a count per minute, no address or task identity.
+          // A count per minute, no address or task identity.
           swallow(
             redis.incrementWithExpiry(
               `alert-mail-shed-${minuteBucket(clock)}`,
@@ -149,7 +149,7 @@ export function createAlertRecorder({
           );
           return;
         case 'auth.rate_limit.network_denied':
-          // AUTH-3.10: a count per minute, no scope, network or client.
+          // A count per minute, no scope, network or client.
           swallow(
             redis.incrementWithExpiry(
               `alert-network-denied-${minuteBucket(clock)}`,
@@ -185,12 +185,11 @@ export type AlertRecorder = ReturnType<typeof createAlertRecorder>;
 /**
  * Wraps a `Logger` so every event it logs — and every event any of its
  * children log — reaches each recorder's `observe` once, first. Recorders
- * see the fields every ancestor `child` bound merged under the call's own
- * (ISSUE-173): `handleOperation` binds `operation` on its request child and
+ * see the fields every ancestor `child` bound merged under the call's own: `handleOperation` binds `operation` on its request child and
  * logs only `status` and `durationMs`, so observing the call fields alone
  * dropped every HTTP outcome. The composition root (`app.ts`) applies this
  * once with all its recorders; every existing `logger.log` call site across
- * the app (auth, retention, HTTP) feeds AUTH-7.7's alert state and metrics
+ * the app (auth, retention, HTTP) feeds the alert state and metrics
  * with no per-site change.
  */
 export function withAlertRecording(

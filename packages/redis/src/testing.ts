@@ -1,5 +1,5 @@
 /**
- * Test-suite Redis support (ISSUE-237). Integration suites write to a
+ * Test-suite Redis support. Integration suites write to a
  * dedicated per-slot Redis database (ADR 0034) whose keys must never outlive
  * a run: every key carries an expiry, every namespace is a `t3-` one the
  * runner can sweep, and a killed run's leftovers are removed by the next run.
@@ -108,7 +108,7 @@ const namespaceAnchored = /^t3-[a-z0-9-]{6,}/;
  * are not ones Redis would parse as written. SCAN options are read in order
  * the way Redis reads them (`MATCH <pattern>`, `COUNT <n>`, `TYPE <t>`), so a
  * pattern cannot hide in another option's value, and every MATCH counts:
- * Redis applies the last one, so all of them must be anchored (ISSUE-269).
+ * Redis applies the last one, so all of them must be anchored.
  */
 function matchPatterns(
   command: string,
@@ -131,7 +131,7 @@ function matchPatterns(
  * Why a test client refuses `command`, or undefined to send it. `scripts` is
  * true only for the wrapper handed to code under test, which may run the
  * adapter's registered scripts (`defineScript`) and nothing else: a test can
- * run no Lua, so no `redis.call('FLUSHDB')` reaches the server (ISSUE-274).
+ * run no Lua, so no `redis.call('FLUSHDB')` reaches the server.
  */
 export function commandRefusal(
   rawCommand: string,
@@ -211,7 +211,7 @@ function writtenKeys(command: string, args: readonly string[]): string[] {
 }
 
 /**
- * What a suite is handed instead of a Redis client (ISSUE-274): a frozen
+ * What a suite is handed instead of a Redis client: a frozen
  * object with no prototype, so it has no `constructor` to build a raw client
  * from, no `Symbol` or handle to reach the real one through, and only these
  * members, each of which is one guarded command.

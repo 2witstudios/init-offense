@@ -40,9 +40,9 @@ export const createTestAuthServer = (
     readonly sent: SentMessages;
     readonly deliveryFailure?: Error;
     readonly recordedLogs?: RecordedLogs;
-    /** Defaults to a no-op; a suite proving RT-2.2's outbox append wires the real one. */
+    /** Defaults to a no-op; a suite proving the outbox append wires the real one. */
     readonly appendSessionRevoked?: (userId: string) => Promise<void>;
-    /** Defaults to a no-op; a suite proving ISSUE-3 AC3 wires the real one. */
+    /** Defaults to a no-op; a suite proving revocation wires the real one. */
     readonly revokeOtherSessions?: RevokeSessions;
     /** Defaults to refusing; a suite completing an email change wires the real one. */
     readonly completeEmailChange?: CompleteEmailChange;
@@ -80,7 +80,7 @@ export const createTestAuthServer = (
  * confirm page, which forwards into Better Auth internally
  * (`confirm-http-shared.ts`'s `createForward` calls `server.handler`
  * directly, never through the mounted `/api/auth` route). A direct GET to
- * `/api/auth/magic-link/verify` is refused by the mounted route (ISSUE-3),
+ * `/api/auth/magic-link/verify` is refused by the mounted route,
  * so tests must never build that URL and hit it themselves.
  */
 export const redeemMagicLink = (

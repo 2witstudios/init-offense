@@ -15,7 +15,7 @@ export type RetentionBatch = {
 };
 
 /**
- * The one bounded delete behind every retention operation (ISSUE-8 AC5):
+ * The one bounded delete behind every retention operation:
  * at most `limit` rows of `table` whose `at` is before the cutoff, oldest
  * first, chosen with `FOR UPDATE SKIP LOCKED` so concurrent sweeps (every
  * server instance runs one) split a backlog without waiting on or

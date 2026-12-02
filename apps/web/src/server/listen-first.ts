@@ -33,7 +33,7 @@ const answer = (response: ServerResponse, status: number, body: object) => {
 };
 
 /**
- * Holds every request off Next until start-up work finishes (ISSUE-172).
+ * Holds every request off Next until start-up work finishes.
  * Until `open()`, liveness answers 200 alive (the same body as the Next
  * route: the process is up) and everything else, readiness included,
  * answers 503 `unavailable` without reaching Next, so fly-proxy routes
@@ -57,7 +57,7 @@ function createStartupGate(handle: Handle) {
 
 /**
  * Opens the port first, then runs the slow start-up work and only then
- * opens the gate (ISSUE-172): a cold machine answers its health checks
+ * opens the gate: a cold machine answers its health checks
  * from the moment the process is up instead of refusing connections for
  * the whole of Next's prepare. Logs `server.start` when listening and
  * `server.ready` with the start-up work's duration. A rejected `prepare`
@@ -101,8 +101,8 @@ async function listenThenPrepare({
 
 /**
  * The production start-up start.ts runs, whole, so its ordering is tested
- * rather than trusted (ISSUE-193): Next's handler sits behind the start-up
- * gate, the port opens, the ISSUE-39 runtime-role refusal runs, then Next
+ * rather than trusted: Next's handler sits behind the start-up
+ * gate, the port opens, the runtime-role refusal runs, then Next
  * prepares, and only then does the gate open. A refusal rejects `started`
  * before Next is prepared, with every route still answering 503.
  */

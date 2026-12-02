@@ -1,7 +1,7 @@
 /**
  * The limit for one step that has no timeout of its own: well under the
  * 30 s test budget, so a stuck step fails by name instead of as a bare
- * "Test timeout of 30000ms exceeded" (ISSUE-212). It changes diagnosis, not
+ * "Test timeout of 30000ms exceeded". It changes diagnosis, not
  * the pass budget: a step this slow would have used the whole test anyway.
  */
 export const STEP_LIMIT_MS = 15_000;
@@ -24,7 +24,7 @@ export const PAGE_FIXTURE_TIMEOUT_MS = PAGE_START_LIMIT_MS + 10_000;
 
 /**
  * A bounded step that outlived its limit, typed so a caller recognises its
- * own timeout without matching message text (ISSUE-284's nit).
+ * own timeout without matching message text (the nit).
  */
 export class StepTimeoutError extends Error {
   constructor(

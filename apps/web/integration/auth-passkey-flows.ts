@@ -128,7 +128,7 @@ export async function createPasskeyFlows() {
     post('/api/auth/passkey/update-passkey', { id, name }, cookie);
 
   // The mounted /list-sessions is disabled and browser responses carry no
-  // token (ISSUE-63), so suites that need a session token read it the way
+  // token, so suites that need a session token read it the way
   // Acme's own server code does: through auth.api, with no Request.
   const serverApi = () => account.flows.app.auth().instance.api;
   const listSessions = async (cookie: string) =>
@@ -182,7 +182,7 @@ export async function createPasskeyFlows() {
     await confirmEmailPost(tokenOf(linkFrom(mails[before]!)));
     return { newEmail, verifyToken: tokenOf(linkFrom(mails[before + 1]!)) };
   };
-  /** The event names this suite's app logged while `work` ran (AUTH-6.4). */
+  /** The event names this suite's app logged while `work` ran. */
   const recordedEvents = async (work: () => Promise<void>) => [
     ...(await account.flows.testApp.withLoggedEvents(work)).events,
   ];

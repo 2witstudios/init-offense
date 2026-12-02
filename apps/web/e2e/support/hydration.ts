@@ -33,7 +33,7 @@ export async function effectsRan(page: Page) {
  * reaches its handler instead of an inert server-rendered node. React tags
  * hydrated DOM nodes with a `__reactProps$…` key. It waits as long as the
  * test allows, with no timer of its own: under load, hydration can lag the
- * first paint by seconds (ISSUE-84).
+ * first paint by seconds.
  */
 export async function hydrated(locator: Locator) {
   await locator

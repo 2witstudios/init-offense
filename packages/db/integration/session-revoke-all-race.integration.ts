@@ -31,7 +31,7 @@ test('ISSUE-22: a session inserted while a revoke-all is in flight never survive
     ]);
     await insertSession(setup, userId, keepToken);
 
-    // The interleaving that lost the race in CI (ISSUE-22): a sign-in's
+    // The interleaving that lost the race in CI: a sign-in's
     // session row is written but not yet committed when the revoke-all
     // starts, so a DELETE snapshot taken now cannot see it, and it commits
     // while the revoke-all is still in flight.

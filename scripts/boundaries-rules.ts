@@ -110,7 +110,7 @@ const TEST_SUPPORT_SPECIFIER =
 /**
  * Test support (a workspace's `./testing` subpath or a `*.test-support`
  * module) builds fixtures and may import devDependencies such as riteway:
- * only test code may import it (ISSUE-167).
+ * only test code may import it.
  */
 export const testSupportIssue = (
   specifier: string,
@@ -138,7 +138,7 @@ export const adminSurfaceIssue = (relativePath: string): string | null => {
 };
 
 /**
- * ISSUE-275: the repository's own `scripts/` holds the runner and tooling
+ * The repository's own `scripts/` holds the runner and tooling
  * (the whole-database Redis sweep among them); no workspace file, test or
  * product, may import from it, however the relative path is spelled (a
  * workspace's own `scripts/` folder is its own code). Package imports are

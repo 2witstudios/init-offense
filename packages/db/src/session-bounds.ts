@@ -10,7 +10,7 @@ export const RUNTIME_SESSION = {
 } as const;
 
 /**
- * The release migrator's session (ISSUE-112). Its DDL runs while the
+ * The release migrator's session. Its DDL runs while the
  * previous release still serves: a lock request it cannot grant at once
  * queues every later app statement on that table behind it. Giving up after
  * 1 s, below the runtime pool's 2 s, fails the release with 55P03 while the

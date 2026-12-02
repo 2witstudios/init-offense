@@ -13,9 +13,9 @@ setupRitewayBun();
 
 // Module internals are refused only when they resolve to the real `module`
 // or `node:module` value binding, never by name alone: a local, field or
-// key named `_cache`, or a type-only Module import, passes (ISSUE-262).
+// key named `_cache`, or a type-only Module import, passes.
 // `.constructor` (Function from any function) and `vm` / `node:vm` are
-// refused (ISSUE-263).
+// refused.
 const BOOT4 = 'apps/web/src/server/boot4.ts';
 const SHIM = 'apps/web/src/server/shim.ts';
 const loads = (path: string, token: string) =>
@@ -38,7 +38,7 @@ const UNDERSCORE_LOCALS = [
 ].join('\n');
 
 const harmless: readonly Row[] = [
-  // ISSUE-266: a .constructor value that is never called or new'd passes.
+  // A .constructor value that is never called or new'd passes.
   {
     shape: 'ISSUE-266 review: err.constructor.name',
     startTs: append(
@@ -109,7 +109,7 @@ const harmless: readonly Row[] = [
   },
 ];
 
-// ISSUE-268: the cannot-see list in scripts/runtime-role-gate.ts names these
+// The cannot-see list in scripts/runtime-role-gate.ts names these
 // forms. Each passes because the .constructor read is the owner of a member,
 // a tagged template, a call argument, a collection element or an object
 // property rather than the callee; a row turning red means the header list is stale.
@@ -162,7 +162,7 @@ const documentedLimits: readonly Row[] = [
 ];
 
 const refused: readonly Row[] = [
-  // ISSUE-267: resolution sees through every operand that can yield Module.
+  // Resolution sees through every operand that can yield Module.
   {
     shape: 'ISSUE-267 review: (0, M)._load',
     startTs: withImport("import M from 'node:module';").concat(
@@ -219,7 +219,7 @@ const refused: readonly Row[] = [
     ),
     expected: bypass('node:module._load'),
   },
-  // ISSUE-266: a .constructor value that is called or new'd is refused.
+  // A .constructor value that is called or new'd is refused.
   {
     shape: 'ISSUE-266 review: const F = fn.constructor; F(src)',
     startTs: append(
@@ -255,7 +255,7 @@ const refused: readonly Row[] = [
     ),
     expected: bypass('.constructor'),
   },
-  // ISSUE-262: resolution reaches the real binding through aliases.
+  // Resolution reaches the real binding through aliases.
   {
     shape: 'ISSUE-262: a const alias of Module, then M._load(...)',
     startTs: withImport("import Module from 'node:module';").concat(
@@ -293,7 +293,7 @@ const refused: readonly Row[] = [
     ).concat("void getBuiltinModule('vm');\n"),
     expected: bypass('process.getBuiltinModule'),
   },
-  // ISSUE-263: Function through any function's constructor.
+  // Function through any function's constructor.
   {
     shape: "ISSUE-263 review: (() => 1).constructor('return 1')()",
     startTs: append("(() => 1).constructor('return 1')();\n"),
@@ -317,7 +317,7 @@ const refused: readonly Row[] = [
     files: { [BOOT4]: "(() => 1).constructor('return 1')();\n" },
     expected: loads(BOOT4, '.constructor'),
   },
-  // ISSUE-263: vm and node:vm.
+  // Vm and node:vm.
   {
     shape:
       "ISSUE-263 review: import vm from 'node:vm'; vm.runInThisContext(...)",

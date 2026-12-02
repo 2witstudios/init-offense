@@ -6,7 +6,7 @@ import {
 } from './e2e-report-counts';
 
 /**
- * AUTH-6.2 release qualification: the complete auth browser suite, retries
+ * Release qualification: the complete auth browser suite, retries
  * disabled (already the standing config — see playwright.config.ts), run
  * three consecutive times against a fresh server per run (Playwright's
  * webServer is spawned and torn down by each invocation). Every one of the

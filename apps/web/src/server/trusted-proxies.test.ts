@@ -13,7 +13,7 @@ const route = (
 ) => `eth0\t${destination}\t${gateway}\t${flags}\t0\t0\t0\t${mask}\t0\t0\t0`;
 const table = (...routes: string[]) => [HEADER, ...routes, ''].join('\n');
 
-/** The route table measured on the staging machine (ISSUE-162, 2026-09-28). */
+/** The route table measured on the staging machine (2026-09-28). */
 const STAGING_TABLE = table(
   route('00000000', '610313AC', '0003', '00000000'),
   route('600313AC', '00000000', '0001', 'F8FFFFFF'),

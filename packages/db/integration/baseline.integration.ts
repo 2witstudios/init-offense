@@ -8,7 +8,7 @@ setupRitewayBun();
 const { databaseUrl: url } = requireTestServices(process.env);
 
 /**
- * ISSUE-6 and ISSUE-24: what the single baseline must leave in every
+ * What the single baseline must leave in every
  * migrated database, read from the catalog so a rule missing from the
  * migration fails here even when the Drizzle schema declares it.
  */

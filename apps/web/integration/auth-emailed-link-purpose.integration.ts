@@ -4,7 +4,7 @@ import { emailOf, linkFrom, tokenOf, userIdOf } from './fixtures';
 import { requireTestServices } from '@acme/config';
 
 /**
- * ISSUE-2: every emailed link is an opaque token whose purpose lives only
+ * Every emailed link is an opaque token whose purpose lives only
  * on the server, as the prefix of its stored SHA3-256 identifier. A token
  * issued for one flow must never redeem through another flow's confirm
  * page, even though both tokens have the same shape.

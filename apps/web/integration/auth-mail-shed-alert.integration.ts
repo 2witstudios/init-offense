@@ -9,10 +9,10 @@ import { serveEdge } from './ops-edge';
 import { CLIENT_IP_HEADER } from '../src/features/auth/client-ip';
 
 /**
- * ISSUE-220: a flood that fills the handed-off work's bound sheds sign-in
- * mail with everything else (DEC-73). That must reach an operator: the
+ * A flood that fills the handed-off work's bound sheds sign-in
+ * mail with everything else. That must reach an operator: the
  * composed app's logger tap counts every `auth.mail.shed`, and
- * `/api/ops/alerts` (what the AUTH-7.7 probe reads) fires `mail_shed` once
+ * `/api/ops/alerts` (what the probe reads) fires `mail_shed` once
  * the count over its window reaches the documented threshold.
  */
 requireTestServices(process.env);

@@ -154,7 +154,7 @@ CURRENT_EMAIL_UNDELIVERABLE`), and a passkey added/removed notice
 ## Retention of verification records
 
 Every emailed link writes a `verification` row. The identifier is the
-purpose and the SHA3-256 digest of the token (`sign-in:…`,
+purpose and the SHA3-256 digest of the token (`magic-link:sign-in:…`,
 `email-change-approve:…`, `email-change-verify:…`), never the token itself.
 The subject is inside `value`: the requested email for sign-in, and the
 account id plus both addresses for an email change (ADR 0025). Redeeming deletes the row; unredeemed rows

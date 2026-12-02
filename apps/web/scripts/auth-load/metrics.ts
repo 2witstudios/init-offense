@@ -19,7 +19,7 @@ const emptyTally = (): OutcomeTally => ({
 
 const SUCCESS_STATUSES = new Set([200, 201, 303]);
 // The one status the shipped rate limiter deliberately returns under load
-// (AUTH-6.7 AC4: "report deliberate 429s ... separately"); every other
+// ("report deliberate 429s ... separately"); every other
 // non-2xx/3xx status, 503 included, counts toward the unexpected-failure
 // rate the criterion caps at 1% — a 503 in a run with the real database and
 // Redis reachable throughout is a real capacity signal, not a fixture.
@@ -69,12 +69,11 @@ export function percentile(latenciesMs: readonly number[], p: number): number {
 }
 
 /**
- * The 99% success bar's admitted count and rate. AUTH-6.7 AC4 excludes only
+ * The 99% success bar's admitted count and rate. It excludes only
  * the magic-link segment's documented, deliberate 429 ceiling (it sits at
  * the shipped global rate limit by construction — see the harness README) —
  * a 429 storm on session-read or passkey-assertion is a real capacity
- * failure and must count against the bar, not be excluded from it
- * (ISSUE-165).
+ * failure and must count against the bar, not be excluded from it.
  */
 export function successRate(
   tallies: Record<'overall' | WorkloadOutcome['kind'], OutcomeTally>,
@@ -87,7 +86,7 @@ export function successRate(
   };
 }
 
-/** Unexpected 5xx as a share of offered traffic (AUTH-6.7 AC2: below 1%). */
+/** Unexpected 5xx as a share of offered traffic (below 1%). */
 export const unexpected5xxRate = (t: OutcomeTally): number => {
   const unexpected5xx = Object.entries(t.rejectedByStatus)
     .filter(([status]) => Number(status) >= 500)

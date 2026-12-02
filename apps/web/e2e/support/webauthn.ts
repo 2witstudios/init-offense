@@ -5,7 +5,7 @@ import { hydrated } from './hydration';
 
 // Every CDP command below is a bounded step: Playwright gives CDP no timeout
 // of its own, so a hung authenticator call would otherwise surface only as
-// the test's 30 s timeout, naming nothing (ISSUE-212).
+// the test's 30 s timeout, naming nothing.
 const readCredentials = async (session: CDPSession, authenticatorId: string) =>
   (
     await boundedStep('CDP WebAuthn.getCredentials', () =>
@@ -16,8 +16,7 @@ type Credentials = Awaited<ReturnType<typeof readCredentials>>;
 
 /**
  * Logs each navigator.credentials create() and get() the page makes, and
- * how it settled, into the diagnostics log through an exposed binding
- * (ISSUE-234). Every call passes through unchanged: a line for the call
+ * how it settled, into the diagnostics log through an exposed binding. Every call passes through unchanged: a line for the call
  * with none for its end means the ceremony never settled in the page.
  */
 const traced = new WeakSet<Page>();
@@ -175,9 +174,9 @@ export async function savePasskeyOffer(page: Page) {
 
 /**
  * Clicks a script button that starts a passkey ceremony and waits for that
- * ceremony's own verify answer. Hardening, not a proven fix (ISSUE-212):
+ * ceremony's own verify answer. Hardening, not a proven fix:
  * hydration first, because a click before React wires the handler is a
- * silent no-op (ISSUE-84), then the server's answer, bounded, so a ceremony
+ * silent no-op, then the server's answer, bounded, so a ceremony
  * that never reaches the server fails naming the endpoint it never called.
  */
 async function ceremony(

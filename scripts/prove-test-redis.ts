@@ -1,6 +1,6 @@
 #!/usr/bin/env bun
 /**
- * ISSUE-237 proof, run by hand: a throwaway Redis, never the shared stack,
+ * Isolation proof, run by hand: a throwaway Redis, never the shared stack,
  * so 100,000 foreign keys and a SIGKILLed run cannot disturb anyone's slot.
  *
  *   docker run -d --rm -p 127.0.0.1:6390:6379 redis:8.6.1-alpine \

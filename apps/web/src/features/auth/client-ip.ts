@@ -8,7 +8,7 @@ export const CLIENT_IP_HEADER = 'x-acme-client-ip';
 /** Internal header the ingress stamps: the keyed hash request logs carry. */
 export const CLIENT_ID_HASH_HEADER = 'x-acme-client-id-hash';
 /**
- * Fly's own authoritative single-value client address (AUTH-7.9): fly-proxy
+ * Fly's own authoritative single-value client address: fly-proxy
  * sets it on every request it forwards, so once the peer is a trusted
  * fly-proxy hop it needs no chain-walking heuristic the way
  * `X-Forwarded-For` does
@@ -30,8 +30,8 @@ export const clientIdHash = (subkey: string, client: string): string =>
 /**
  * Only the dotted IPv4-mapped form is read as IPv4 for the trust decision:
  * any other spelling of a trusted hop (`::a.b.c.d`, `::ffff:0:a.b.c.d`, a
- * zone id) is not that hop (DEC-39). Only the resolved client is made
- * canonical, for its buckets (`resolveClientIp`, ISSUE-257).
+ * zone id) is not that hop. Only the resolved client is made
+ * canonical, for its buckets (`resolveClientIp`).
  */
 const unmap = (address: string) =>
   address.toLowerCase().startsWith('::ffff:') && isIP(address.slice(7)) === 4
@@ -106,7 +106,7 @@ function resolveTrustedClient(input: ClientIpInput): string | null {
  * decided on each address as it arrives; the client it resolves to is
  * returned in canonical form (no zone id, and an IPv4-embedding IPv6 form
  * as its IPv4 address), so no two clients share a bucket through their
- * notation (ISSUE-257).
+ * notation.
  */
 export function resolveClientIp(input: ClientIpInput): string | null {
   const client = resolveTrustedClient(input);

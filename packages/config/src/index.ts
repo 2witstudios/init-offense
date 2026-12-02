@@ -50,7 +50,7 @@ const requireDeploymentIdentity = (
   },
   ctx: z.RefinementCtx,
 ) => {
-  // ISSUE-102: the schema owner lives only in the release-only migrator app
+  // The schema owner lives only in the release-only migrator app
   // (ADR 0041); a runtime machine holding it is a misplaced Fly secret.
   if (config.MIGRATION_DATABASE_URL !== undefined)
     ctx.addIssue({
@@ -156,7 +156,7 @@ const embedsIpv4 = (value: string) =>
 // Stricter than Better Auth on purpose (no leading-zero prefixes either).
 // The literal keyword instead trusts this machine's single default gateway,
 // resolved once at the server edge (apps/web/src/server/trusted-proxies.ts):
-// on Fly that is the one address fly-proxy connects from (ISSUE-162).
+// on Fly that is the one address fly-proxy connects from.
 const proxyAddress = z.union([
   z.ipv4(),
   z.cidrv4(),
@@ -183,8 +183,7 @@ const authFields = {
    * 64 characters from 32 random bytes (hex); see `bun auth:provision`.
    * Keys `recipientKey` (the suppression ledger and per-recipient
    * rate-limit buckets) independently of `BETTER_AUTH_SECRET`, so rotating
-   * the session-signing secret can never desynchronize them (ADR 0044,
-   * ISSUE-141).
+   * the session-signing secret can never desynchronize them (ADR 0044).
    */
   RECIPIENT_HASH_SECRET: secret(z.string().regex(/^\S{64}$/)),
   PUBLIC_APP_URL: z.url().refine((value) => {
@@ -218,7 +217,7 @@ const authFields = {
   AUTH_TRUSTED_PROXIES: commaList(proxyAddress),
   /**
    * Bearer credential for the read-only `/api/ops/alerts` and
-   * `/api/ops/metrics` probes (AUTH-7.7); required in production so the
+   * `/api/ops/metrics` probes; required in production so the
    * scheduled alert workflow, and nothing else, can read them.
    */
   OPS_PROBE_TOKEN: secret(z.string().min(32)).optional(),
@@ -275,7 +274,7 @@ export function readAuthConfig(
   return result.data;
 }
 /**
- * The migration runner's credential (ISSUE-39). Production (the release
+ * The migration runner's credential. Production (the release
  * command runs in the image, which sets NODE_ENV=production) migrates only
  * through MIGRATION_DATABASE_URL, the schema owner, and refuses one that
  * names the same role as the runtime DATABASE_URL, which production holds

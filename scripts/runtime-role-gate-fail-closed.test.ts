@@ -18,12 +18,12 @@ import {
 
 setupRitewayBun();
 
-// The gate fails closed on a start.ts it cannot read (ISSUE-221), and
-// refuses CommonJS loads (ISSUE-222), any use of the @acme/db refusal
-// beyond the one wiring (ISSUE-223), and prepare, listen or a second start
-// reached by another access form or a side-effect module (ISSUE-224).
+// The gate fails closed on a start.ts it cannot read, and
+// refuses CommonJS loads, any use of the @acme/db refusal
+// beyond the one wiring, and prepare, listen or a second start
+// reached by another access form or a side-effect module.
 const refused: readonly Row[] = [
-  // ISSUE-221: fail closed on a start.ts that does not parse or resolve.
+  // Fail closed on a start.ts that does not parse or resolve.
   {
     shape: 'ISSUE-221 review: an appended const = = ;;; }}}',
     startTs: append('const = = ;;; }}}\n'),
@@ -53,7 +53,7 @@ const refused: readonly Row[] = [
     ),
     expected: unresolved('@acme/no-such-package'),
   },
-  // ISSUE-222: CommonJS second calls.
+  // CommonJS second calls.
   {
     shape: 'ISSUE-222 review: a require() of ./listen-first called again',
     startTs: append(
@@ -78,7 +78,7 @@ const refused: readonly Row[] = [
     ),
     expected: bypass('createRequire('),
   },
-  // ISSUE-223: refuseSchemaAlteringRole only as the one refusal (main's rule).
+  // RefuseSchemaAlteringRole only as the one refusal (main's rule).
   {
     shape: 'ISSUE-223 review: void refuseSchemaAlteringRole;',
     startTs: append('void refuseSchemaAlteringRole;\n'),
@@ -89,7 +89,7 @@ const refused: readonly Row[] = [
     startTs: append("await refuseSchemaAlteringRole(app, 'x' as never);\n"),
     expected: NOT_FROM_DB,
   },
-  // ISSUE-224: prepare and listen by any access form, and side-effect modules.
+  // Prepare and listen by any access form, and side-effect modules.
   {
     shape: "ISSUE-224 review: server['listen'](3000)",
     startTs: append("server['listen'](3000);\n"),

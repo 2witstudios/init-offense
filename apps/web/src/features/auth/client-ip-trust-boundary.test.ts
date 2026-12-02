@@ -16,7 +16,7 @@ const deployedEntries = (): readonly string[] => {
   return match[1]!.split(',').filter(Boolean);
 };
 
-/** fly-proxy's peer address measured on the staging machine (ISSUE-162). */
+/** fly-proxy's peer address measured on the staging machine. */
 const MEASURED_GATEWAY = '172.19.3.97';
 
 /** The deployed config as the server edge resolves it on that machine. */
@@ -79,7 +79,7 @@ describe('AUTH_TRUSTED_PROXIES trust boundary (ISSUE-162/DEC-39)', () => {
     });
   });
   /**
-   * The gateway spelled in a form main never trusted (ISSUE-257 review):
+   * The gateway spelled in a form main never trusted:
    * the trust decision is made on the peer as it arrives, and only the
    * stamped client is canonical.
    */

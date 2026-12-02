@@ -14,7 +14,7 @@ test('readUserConnections omits members scored in the past, one at a time, witho
   // the Redis server clock, so the filter is proven by the scores alone. The
   // hashes carry a long TTL throughout, so a read that omits a member must
   // have done so by its score, not because the hash disappeared. The read
-  // never writes (ISSUE-46): the lapsed members are still stored afterwards,
+  // never writes: the lapsed members are still stored afterwards,
   // so putting a ZREMRANGEBYSCORE back into the read fails this test.
   withRedis(url, async ({ redis, raw, key, serverNowMs }) => {
     const userId = createId();

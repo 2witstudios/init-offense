@@ -1,5 +1,5 @@
 /**
- * `bun scripts/post-restore-invalidate.ts`: AUTH-7.6's post-restore step,
+ * `bun scripts/post-restore-invalidate.ts`: the post-restore step,
  * the command the restore runbook (`docs/operations/restore-rehearsal.md`)
  * invokes before a restored database takes traffic. Deletes every session
  * and verification row (`Database.purgeAllForRestore`) and clears the auth

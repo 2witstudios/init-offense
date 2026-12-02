@@ -4,7 +4,7 @@ import { emailOf, userIdOf } from './fixtures';
 import { requireTestServices } from '@acme/config';
 
 /**
- * ISSUE-3, carried onto ISSUE-2's opaque tokens: split from
+ * Direct redemption over the opaque tokens: split from
  * `auth-email-change.integration.ts` to keep each file under the lint's
  * line limit. Proves the mounted `/api/auth` route refuses to redeem an
  * email-change token directly, and that Better Auth's own JWT

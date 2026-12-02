@@ -16,7 +16,7 @@ import {
 } from './stall-capture';
 
 /**
- * Per-test browser diagnostics for every spec (ISSUE-234, ISSUE-253): each
+ * Per-test browser diagnostics for every spec: each
  * watched page's console messages and uncaught errors, and every CDP
  * WebAuthn event and ceremony marker recorded through `recordDiagnostic`.
  * A failed test writes them to `browser-diagnostics.log` in its output
@@ -64,10 +64,10 @@ export function watchPage(page: Page) {
 }
 
 /**
- * Opens a page in `context`, bounded (ISSUE-253, ISSUE-277): a newPage that
+ * Opens a page in `context`, bounded: a newPage that
  * never answers fails by name within `limitMs` instead of as a bare 30 s
  * timeout, and leaves stall-evidence.log naming the layer that stopped, the
- * browser, the driver or our server (ISSUE-279). The page is watched, so a
+ * browser, the driver or our server. The page is watched, so a
  * failed test keeps its console and errors. The one route to a page: the
  * lint gate rejects a direct newPage anywhere else.
  */
@@ -103,9 +103,9 @@ export async function openPage(
 }
 
 /**
- * Every spec's test (ISSUE-253; a lint rule rejects importing Playwright's
+ * Every spec's test (a lint rule rejects importing Playwright's
  * own). Every test records Playwright's protocol traffic, so a failed test
- * keeps protocol.log and a stalled page creation can be judged (ISSUE-279).
+ * keeps protocol.log and a stalled page creation can be judged.
  * Its page opens through openPage, and a failed test keeps its
  * browser-diagnostics.log beside its trace.
  */

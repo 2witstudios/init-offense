@@ -42,7 +42,7 @@ adoptProcessApp(
 
 createSelfSignedTlsEdge({ appPort, edgePort });
 
-// ISSUE-279: this process's event-loop delay, one log line a second, so a
+// This process's event-loop delay, one log line a second, so a
 // stalled test's evidence shows whether our server was starved in the
 // window (a starved or stopped server writes no line at all). Timer drift,
 // not monitorEventLoopDelay: Bun's histogram misses a blocked loop.

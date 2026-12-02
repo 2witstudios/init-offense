@@ -1,6 +1,6 @@
 #!/usr/bin/env bun
 /**
- * ISSUE-260 proof, run by `bun proof:test-postgres` after the SIGKILL proof:
+ * Orphan proof, run by `bun proof:test-postgres` after the SIGKILL proof:
  * a runner is SIGKILLed while its suite keeps running, so its sessions stay
  * open and idle for good (a hung orphan). The run database is kept while the
  * suite could still be live, and dropped, sessions terminated, once its
@@ -8,8 +8,7 @@
  * dropped, however old its sessions, because its runner holds the lock.
  *
  * Both runs are the hold suite (`startHeldRun`): it waits for a release file,
- * so nothing here depends on how long a real suite takes or on the clock
- * (ISSUE-270); every control prints what it observed when it fails.
+ * so nothing here depends on how long a real suite takes or on the clock; every control prints what it observed when it fails.
  */
 import { sweepTestRunDatabases } from '@acme/db/test-runs';
 import {

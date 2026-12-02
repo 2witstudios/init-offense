@@ -1,7 +1,7 @@
 import { AUTH_BRAND_PALETTE } from './brand-palette';
 import { confirmPanelStyles } from './confirm-panel-style';
 
-/** Same-origin, fixed paths (AUTH-4.7): this route cannot see build hashes. */
+/** Same-origin, fixed paths: this route cannot see build hashes. */
 const INSTRUMENT_SANS_PATH = '/fonts/instrument-sans-latin.woff2';
 
 const lightDark = (key: keyof typeof AUTH_BRAND_PALETTE.light) =>

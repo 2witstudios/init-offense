@@ -14,7 +14,7 @@ import { instrumented, type DatabaseEventSink } from './instrumented';
 import { deleteExpiredBatch, type RetentionBatch } from './retention';
 
 /**
- * The email area (ISSUE-8 AC1, ADR 0025): delivery ledger, suppressions and
+ * The email area (ADR 0025): delivery ledger, suppressions and
  * verification retention, composed into `createDatabase`.
  */
 export const emailDeliveryOperations = ({
@@ -25,7 +25,7 @@ export const emailDeliveryOperations = ({
   readonly eventSink?: DatabaseEventSink | undefined;
 }) => ({
   /**
-   * Retention (AUTH-7.5a): one bounded batch of verification rows whose
+   * Retention: one bounded batch of verification rows whose
    * expiry is before the cutoff, a predicate live rows can never satisfy.
    */
   async purgeExpiredVerifications(input: RetentionBatch) {
@@ -42,7 +42,7 @@ export const emailDeliveryOperations = ({
     );
   },
   /**
-   * Retention (ISSUE-8 AC5): one bounded batch of webhook dedupe rows
+   * Retention: one bounded batch of webhook dedupe rows
    * received before the cutoff. A provider retries an event for hours, not
    * weeks, so a pruned event ID is never replayed.
    */
@@ -60,7 +60,7 @@ export const emailDeliveryOperations = ({
     );
   },
   /**
-   * Retention (ISSUE-8 AC5): one bounded batch of delivery diagnostics
+   * Retention: one bounded batch of delivery diagnostics
    * whose last status change is before the cutoff. Suppressions live in
    * `email_suppression` and are never pruned here: a hard bounce or
    * complaint must keep stopping mail after its delivery row is gone.

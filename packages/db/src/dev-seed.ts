@@ -5,7 +5,7 @@ import { seedVersions } from './schema/seed-versions';
 import { users } from './schema/users';
 
 /**
- * Dev and demo content for `bun db:seed` (ISSUE-8 AC4): fixed-id people.
+ * Dev and demo content for `bun db:seed`: fixed-id people.
  * Reference data every environment needs is not seed content; the
  * migrations insert it (ADR 0038). A product adds its own seeded rows here,
  * upserted in the same transaction so a reseed stays idempotent.
@@ -17,7 +17,7 @@ export type DevSeed = {
   readonly people: ReadonlyArray<{
     readonly userId: string;
     readonly username: string;
-    /** AUTH-7.6's restore rehearsal seed: a verified email, absent by default. */
+    /** The restore rehearsal seed: a verified email, absent by default. */
     readonly email?: string;
     readonly emailVerified?: boolean;
   }>;

@@ -23,7 +23,7 @@ export const declineOfferToApp = async (page: Page) => {
 
 /**
  * Reaches one of the passkey offer's decline choices with the keyboard
- * alone (plain Tab, in every engine — ISSUE-75: WebKit skipped them on Tab
+ * alone (plain Tab, in every engine — WebKit skipped them on Tab
  * while they were links) and activates it with Enter, landing on the
  * destination.
  */

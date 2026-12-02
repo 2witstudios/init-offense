@@ -124,8 +124,7 @@ export async function addPasskeyFromSettings(page: Page) {
  */
 export async function passkeySignInAfterSignOut(page: Page) {
   // The button's own handler navigates to /sign-in once sign-out resolves;
-  // wait for that navigation instead of racing it with another. Hardening
-  // (ISSUE-212): it is a script button, so wait for hydration first.
+  // wait for that navigation instead of racing it with another. Hardening: it is a script button, so wait for hydration first.
   const signOut = page.getByRole('button', { name: 'Sign out', exact: true });
   await hydrated(signOut);
   await signOut.click();

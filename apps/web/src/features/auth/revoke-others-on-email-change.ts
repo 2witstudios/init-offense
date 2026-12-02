@@ -10,10 +10,10 @@ import { EMAIL_CHANGE_VERIFY_PATH } from './email-change';
 export const SESSION_CLEANUP_FAILED_HEADER = 'x-acme-session-cleanup-failed';
 
 /**
- * ISSUE-3 AC3: the email change's final hop (`/email-change/verify`
+ * The email change's final hop (`/email-change/verify`
  * redeeming a verify-purpose token, the one that sets a session cookie,
  * proving live access to the new mailbox) must revoke every other session
- * for the account (AUTH-5.6), whoever calls the endpoint: the confirm page,
+ * for the account, whoever calls the endpoint: the confirm page,
  * a direct request, or `auth.api.verifyEmailChange`. A `hooks.after`
  * matcher on the endpoint itself cannot be skipped by the caller: Better
  * Auth runs it for the HTTP router and for `auth.api.*` alike

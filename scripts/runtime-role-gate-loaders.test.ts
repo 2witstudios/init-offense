@@ -12,8 +12,8 @@ import {
 setupRitewayBun();
 
 // eval and Function are refused however they are reached, not only as bare
-// globals (ISSUE-240), and so is every Module loader entry point, by any
-// owner, key or import (ISSUE-258), in start.ts and in a module it loads.
+// globals, and so is every Module loader entry point, by any
+// owner, key or import, in start.ts and in a module it loads.
 const BOOT3 = 'apps/web/src/server/boot3.ts';
 const loads = (path: string, token: string) =>
   `start.ts loads ${path}, which bypasses the start-up gate with ${token}; start only through startProductionServer (ISSUE-228)`;
@@ -48,7 +48,7 @@ const harmless: readonly Row[] = [
 ];
 
 const refused: readonly Row[] = [
-  // ISSUE-240: eval and Function through globalThis or destructuring.
+  // Eval and Function through globalThis or destructuring.
   {
     shape: 'ISSUE-240 review: globalThis.eval(...)',
     startTs: append('globalThis.eval("import(\'./listen-first\')");\n'),
@@ -87,7 +87,7 @@ const refused: readonly Row[] = [
     files: { [BOOT3]: 'globalThis.eval("import(\'./listen-first\')");\n' },
     expected: loads(BOOT3, 'eval('),
   },
-  // ISSUE-258: Module loader entry points, however reached.
+  // Module loader entry points, however reached.
   {
     shape: "ISSUE-258 review: Module._load('./listen-first')",
     startTs: withModule(MODULE_IMPORT).concat(

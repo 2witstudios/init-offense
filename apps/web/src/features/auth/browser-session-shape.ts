@@ -2,7 +2,7 @@ import type { BetterAuthPlugin } from 'better-auth';
 import { createAuthMiddleware } from 'better-auth/api';
 
 /**
- * Keys no browser-reachable auth response may carry (ISSUE-5 AC7): the
+ * Keys no browser-reachable auth response may carry: the
  * session token is the httpOnly cookie's own value, and `ipAddress` is the
  * raw client address. Better Auth returns both in `/get-session`,
  * `/passkey/verify-authentication` and `/passkey/verify-registration` (with

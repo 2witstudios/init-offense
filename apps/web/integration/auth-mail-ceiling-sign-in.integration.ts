@@ -5,13 +5,13 @@ import { counts } from './fixtures';
 import { requireTestServices } from '@acme/config';
 
 /**
- * ISSUE-54 AC2: the whole-application magic-link ceilings (120/minute,
+ * The whole-application magic-link ceilings (120/minute,
  * 3,000/day) protect Resend quota and domain reputation. Every send counts
  * against them, but only sign-ups (links to addresses with no account) are
  * held back, so one client rotating IPv6 /128 addresses and plus-addressed
  * recipients can drain them to delay new sign-ups but never deny sign-in.
  *
- * ISSUE-182 and ISSUE-188: a saturated ceiling answers an unknown address
+ * A saturated ceiling answers an unknown address
  * exactly as an existing account's, sends it no mail, and is spent alike by
  * both, so neither the answer nor a caller's own follow-up request reveals
  * which address has an account. Only operators see the saturation, in the

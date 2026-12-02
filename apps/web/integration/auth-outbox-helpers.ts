@@ -4,7 +4,7 @@ import { SQL } from 'bun';
 import { testDatabaseUrl, withSql } from './fixtures';
 
 /**
- * RT-2.2: shared fixtures for suites that assert an auth operation appends a
+ * Shared fixtures for suites that assert an auth operation appends a
  * `session.revoked` outbox row to the acting user's inbox topic
  * (`user:<userId>:inbox`).
  */
@@ -22,8 +22,8 @@ const cleanupOutboxFor = (userId: string) =>
   );
 
 /**
- * Forces one genuine Postgres-level `appendOutboxEvent` failure (RT-2.2v
- * minor 3), scoped to exactly one topic: a `BEFORE INSERT` trigger that
+ * Forces one genuine Postgres-level `appendOutboxEvent` failure,
+ * scoped to exactly one topic: a `BEFORE INSERT` trigger that
  * raises only for that topic's rows, dropped again once `work` settles.
  * Renaming the shared `outbox` table away for the duration of `work` would
  * fail every unrelated insert and drain and hold an ACCESS EXCLUSIVE lock
@@ -31,7 +31,7 @@ const cleanupOutboxFor = (userId: string) =>
  * this fixture's own topic. Its `CREATE`/`DROP TRIGGER` still queue behind
  * every open transaction that wrote `outbox`, and every later insert queues
  * behind them, which is why the root `test:integration` runs one
- * workspace at a time (ISSUE-61, ISSUE-100). Two real consumers:
+ * workspace at a time. Two real consumers:
  * `auth-session-revoked-outbox.integration.ts` and
  * `auth-email-change-atomicity.integration.ts`.
  */

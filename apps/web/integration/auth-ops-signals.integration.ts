@@ -11,7 +11,7 @@ import { cookieHeader, createTestApp, linkFrom, tokenOf } from './fixtures';
 import { sampleOf, serveEdge } from './ops-edge';
 
 /**
- * ISSUE-190: every AUTH-7.7 signal `withAlertRecording` derives from the
+ * Every alert signal `withAlertRecording` derives from the
  * logger, proven through the composition start.ts runs (`createApp`'s
  * logger, `createProductionServer`, the real route handlers or the real
  * retention sweep) rather than by calling a recorder directly. The HTTP
@@ -77,8 +77,7 @@ describe('ISSUE-190 mail delivery failure signals', () => {
 /**
  * The limiter and every alert marker share one Redis. Its outage must reach
  * /api/ops/metrics as refused requests and, once it outlasts the 2-minute
- * threshold, /api/ops/alerts as limiter_unavailable from the first refusal
- * (ISSUE-191). The app's clock is stepped so the outage spans the threshold
+ * threshold, /api/ops/alerts as limiter_unavailable from the first refusal. The app's clock is stepped so the outage spans the threshold
  * without waiting it out.
  */
 describe('ISSUE-190 and ISSUE-191 rate limiter unavailable signals', () => {

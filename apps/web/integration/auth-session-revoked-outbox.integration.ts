@@ -29,7 +29,7 @@ const signInOnce = async (
   const response = await redeemMagicLink(auth, token);
   const cookie = response.headers.get('set-cookie')?.split(';')[0] ?? '';
   // Read on the server through auth.api: browser responses carry no session
-  // token (ISSUE-63).
+  // token.
   const body = await auth.instance.api.getSession({
     headers: new Headers({ cookie }),
     query: { disableCookieCache: true },
@@ -49,11 +49,11 @@ const sessionExists = async (admin: SQL, token: string): Promise<boolean> => {
 };
 
 /**
- * RT-2.2v nit: a real-fault forced-failure proof for every self-service
+ * A real-fault forced-failure proof for every self-service
  * revoke endpoint. `/revoke-session` is Better Auth's own delete, so its
  * doorbell is the best-effort `sessionRevokedOutboxPlugin` append: a failure
  * never fails the call. `/revoke-other-sessions` and `/revoke-sessions` are
- * Acme's serialized revoke-all (ISSUE-22, `revoke-sessions.ts`), whose
+ * Acme's serialized revoke-all (`revoke-sessions.ts`), whose
  * append shares the DELETE's transaction (ADR 0032 §5): a failure rolls the
  * whole revocation back and the call reports the outage.
  */
@@ -165,7 +165,7 @@ const insertOutboxRow = (admin: SQL, topic: string) =>
     .catch(() => 'refused');
 
 /**
- * RT-2.2f-r1 minor: nothing enforced that `withOutboxInsertBlockedForTopic`'s
+ * Nothing else enforces that `withOutboxInsertBlockedForTopic`'s
  * `BEFORE INSERT` trigger only rejects its own topic — if the `if new.topic
  * = …` guard were ever dropped, every other test using the helper would
  * still pass (they only insert on their own already-blocked topic), and

@@ -4,7 +4,7 @@ import { appConfig } from '../../../app-config';
 const BRAND = appConfig.brand.displayName;
 
 /**
- * Public template API (AUTH-3.9): stage 5 produces every authentication
+ * Public template API: stage 5 produces every authentication
  * message through this one function, by kind plus its safe variables. No
  * variant carries recipient data beyond the single link it authenticates or
  * points to (rule: never include the recipient's other data).
@@ -114,7 +114,7 @@ function emailChangeConfirm(url: string): RenderedAuthEmail {
 }
 
 /**
- * ISSUE-119: sent to an address another account asked to move to, once
+ * Sent to an address another account asked to move to, once
  * that account's old inbox approved, when this address already has an
  * account. It stands where the confirmation link would, so the requester
  * cannot tell the two apart; its one link only points to the account's

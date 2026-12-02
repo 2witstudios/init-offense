@@ -10,7 +10,7 @@ export type FormAction<S> = (state: Awaited<S>, form: FormData) => Promise<S>;
  * JavaScript on, a server action is a fetch the page makes; a dropped
  * connection rejects it before the action's own catch ever runs, and a
  * rejection inside `useActionState` replaces the page with the root error
- * screen (ISSUE-94).
+ * screen.
  */
 export const answerUnavailableOnThrow =
   <S>(
@@ -47,7 +47,7 @@ export function useFormAction<S>(
 
 /**
  * Hands keyboard focus to the element `targetId` names once each new
- * answer has settled (ISSUE-107). A form disables its controls while its
+ * answer has settled. A form disables its controls while its
  * answer is on the way, and a disabled control drops focus to <body>. The
  * answer the page was rendered with owes no focus. A new answer owes focus
  * until the state it leads to has rendered: while `settled` is false the

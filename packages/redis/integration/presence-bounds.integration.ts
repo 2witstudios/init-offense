@@ -12,7 +12,7 @@ setupRitewayBun();
 const { redisUrl: url } = requireTestServices(process.env);
 
 /**
- * ISSUE-46: every presence read is bounded and read-only, and the online
+ * Every presence read is bounded and read-only, and the online
  * sweep is bounded by the limit cap.
  */
 test('readOnlinePresence bounds its result to the given limit', () =>
@@ -32,7 +32,7 @@ test('readOnlinePresence bounds its result to the given limit', () =>
   }));
 
 test('readOnlinePresence never writes: an expired online member is still stored after a read', () =>
-  // The negative control for ISSUE-46: putting ZREMRANGEBYSCORE back into
+  // The negative control for putting ZREMRANGEBYSCORE back into
   // readOnlinePresenceScript deletes the ghost below and fails this test.
   withRedis(url, async ({ redis, raw, key, serverNowMs }) => {
     const liveUserId = createId();
@@ -79,7 +79,7 @@ test('sweepOnlinePresence removes expired members and keeps live ones', () =>
   }));
 
 test('a sweep at the limit cap removes exactly the cap from a larger backlog, and the next sweep drains the rest', () =>
-  // ISSUE-46: the sweep passes every expired member to one ZREM through
+  // The sweep passes every expired member to one ZREM through
   // Lua's unpack, which fails past about 8,000 values ("too many results to
   // unpack", nothing removed). The cap keeps every accepted limit far below
   // that; this proves the cap itself against real Redis.
@@ -104,7 +104,7 @@ test('a sweep at the limit cap removes exactly the cap from a larger backlog, an
   }));
 
 test('readUserConnections returns at most its bound, latest expiry first', () =>
-  // ISSUE-46: the per-user read is bounded like the online read, so an
+  // The per-user read is bounded like the online read, so an
   // user with many live connections never makes one read unbounded.
   withRedis(url, async ({ redis }) => {
     const userId = createId();

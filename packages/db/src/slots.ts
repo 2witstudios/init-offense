@@ -23,7 +23,7 @@ function quoteLiteral(value: string, pattern: RegExp, label: string): string {
 export type SlotRole = { readonly user: string; readonly password: string };
 
 /**
- * The one place the local and CI test logins are provisioned (ISSUE-6):
+ * The one place the local and CI test logins are provisioned:
  * `bun slot:up`, `bun db:reset` and CI's `bun db:roles` all call it after
  * migrating. The browser suite's loopback-only login is a member of the
  * baseline's `acme_web` runtime role and holds no grant of its own, so it

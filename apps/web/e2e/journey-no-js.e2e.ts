@@ -69,7 +69,7 @@ test.describe('with JavaScript off', () => {
       page.getByRole('heading', { name: /next time, one tap/i }),
     ).toBeVisible();
     expectNotInUrl(page, name);
-    // ISSUE-75: the decline choices are real buttons plain Tab reaches, and
+    // The decline choices are real buttons plain Tab reaches, and
     // Enter activates them, with no script at all — not only a click.
     await declineByKeyboard(page, 'Not now');
 

@@ -14,7 +14,7 @@ const GLOBAL_MINUTE_MAX = 120;
  * for the whole test. Each attempt starts a fresh window and sends one
  * request past the ceiling; the window is held only once its real counter
  * is seen past the ceiling, so a window that expired while the machine was
- * slow is filled again instead of pinned half empty (ISSUE-281).
+ * slow is filled again instead of pinned half empty.
  */
 export async function saturateGlobalMinute(
   flows: {

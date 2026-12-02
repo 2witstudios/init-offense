@@ -194,7 +194,7 @@ describe('AUTH-5.6 change the recovery email', () => {
     const confirmLink = linkFrom(mails[before]!);
     await flows.confirmEmailPost(tokenOf(confirmLink));
     // Replayed while the change is still pending, so only consumption
-    // (not the account having already moved) can refuse it (ISSUE-2).
+    // (not the account having already moved) can refuse it.
     const approvalReplay = await flows.confirmEmailPost(tokenOf(confirmLink));
     const mailsAfterApprovalReplay = mails.length - before;
     const verifyLink = linkFrom(mails[before + 1]!);

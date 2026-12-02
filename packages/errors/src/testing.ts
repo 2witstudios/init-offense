@@ -2,7 +2,7 @@ import { assert } from 'riteway/bun';
 import { isAppError, type ErrorCode } from './index';
 
 /**
- * Test support for expected failures (ISSUE-11). A bare `.toThrow()` passes
+ * Test support for expected failures. A bare `.toThrow()` passes
  * on any stray `TypeError`; these read the factory-minted code instead, so a
  * test names the refusal it expects and fails on every other outcome.
  */

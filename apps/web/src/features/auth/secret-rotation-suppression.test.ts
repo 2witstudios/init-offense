@@ -13,8 +13,7 @@ import type { AuthEmailMessage } from './server';
 setupRitewayBun();
 
 // A "rotated" BETTER_AUTH_SECRET: 64 non-whitespace characters, distinct
-// from authTestEnv's, and never mixed with RECIPIENT_HASH_SECRET (ISSUE-141,
-// ADR 0044). Whatever this value is, the suppression ledger must not care.
+// from authTestEnv's, and never mixed with RECIPIENT_HASH_SECRET (ADR 0044). Whatever this value is, the suppression ledger must not care.
 const ROTATED_BETTER_AUTH_SECRET =
   '16a070d4491a6987b85e1c5b7dc27640d5eefdc1e03eedcc45ad7a1dded681eb'.slice(
     0,

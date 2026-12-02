@@ -14,7 +14,7 @@ const TRUSTED_PEER = '10.0.0.7';
 const TRUSTED_PROXIES = ['10.0.0.0/8'];
 
 /**
- * ISSUE-257: every IPv4-embedding or zone-id form, and the plain address the
+ * Every IPv4-embedding or zone-id form, and the plain address the
  * ingress must stamp for it, so none reaches Better Auth's `getIP` (which
  * would fold an embedded IPv4 into the all-zero /64) or `clientNetworks`.
  */

@@ -65,7 +65,7 @@ export type LinkRequest = {
  * action's last answer, so a post made without JavaScript renders the step
  * it led to. Each answer settles the request in flight, timed by this
  * browser's clock so the resend countdown never depends on the server's,
- * and hands focus to the step it leads to (ISSUE-107).
+ * and hands focus to the step it leads to.
  */
 export function useLinkRequest(
   requestLink: RequestLinkAction,

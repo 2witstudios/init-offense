@@ -1,6 +1,6 @@
 import { isIP } from 'node:net';
 
-/** The networks a client's magic-link requests are also counted per (AUTH-3.10). */
+/** The networks a client's magic-link requests are also counted per. */
 export type NetworkScope = 'ipv6_56' | 'ipv6_48' | 'ipv4_24';
 
 export type ClientNetwork = {
@@ -61,7 +61,7 @@ const embeddedIPv4 = (groups: readonly string[]): string =>
     .join('.');
 
 /**
- * One client address in the form it is keyed by (ISSUE-257): an IPv6 zone
+ * One client address in the form it is keyed by: an IPv6 zone
  * id is dropped, and an IPv6 address that embeds an IPv4 one is that IPv4
  * address. The ingress stamps this form (`client-ip.ts`), so no embedding
  * form reaches Better Auth's `getIP`, which would fold it into the all-zero
@@ -99,7 +99,7 @@ export function clientNetworks(
   if (address === null) return [];
   if (isIP(address) === 4) return [ipv4Network(address)];
   const groups = ipv6Groups(address);
-  // Every address left in ::/96 carries no client (AUTH-3.10.1): no network
+  // Every address left in ::/96 carries no client: no network
   // rather than one shared bucket.
   if (zeros(groups.slice(0, 7))) return [];
   const [g0, g1, g2, g3 = '0000'] = groups;

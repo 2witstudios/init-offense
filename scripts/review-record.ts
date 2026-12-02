@@ -1,5 +1,10 @@
 #!/usr/bin/env bun
-import { documentationOnly } from './review-diff';
+import {
+  documentationOnly,
+  parseRiskTiers,
+  routineChange,
+  type RiskTiers,
+} from './review-diff';
 /**
  * The review-record status. A PR's head SHA gets `review-record`
  * success only from a published independent review record for that exact
@@ -10,7 +15,8 @@ import { documentationOnly } from './review-diff';
  * verifier, run from main by .github/workflows/review-record.yml, is the
  * only code that can mint it.
  */
-import { appendFileSync } from 'node:fs';
+import { appendFileSync, existsSync, readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
 import {
   driveUrl,
   loadProjectConfig,
@@ -44,12 +50,17 @@ export type ReviewRules = {
   readonly driveId: string;
   readonly apiUrl: string;
   readonly integrationCommand: string;
+  readonly riskTiers: RiskTiers;
 };
 
-export const reviewRules = (config: ProjectConfig): ReviewRules => ({
+export const reviewRules = (
+  config: ProjectConfig,
+  riskTiers: RiskTiers,
+): ReviewRules => ({
   driveId: requireDriveId(config),
   apiUrl: config.pagespace.apiUrl,
   integrationCommand: config.gates.integrationCommand,
+  riskTiers,
 });
 
 const escapeRegExp = (text: string): string =>
@@ -209,7 +220,7 @@ export function verifyReviewRecord(
   records: readonly RecordPage[],
   /** Linked pages that could not be read: any one fails the check. */
   unreadable: readonly string[],
-  rules: Pick<ReviewRules, 'integrationCommand'>,
+  rules: Pick<ReviewRules, 'integrationCommand' | 'riskTiers'>,
 ): Verdict {
   const [missing] = unreadable;
   if (missing !== undefined)
@@ -226,6 +237,13 @@ export function verifyReviewRecord(
     );
   });
   const [first] = forSha;
+  // A routine change needs no record, but a record written for this SHA is
+  // still judged below: a reviewer's request for changes binds either way.
+  if (!first && routineChange(pr.diff, pr.headSha, rules.riskTiers))
+    return {
+      state: 'success',
+      description: ROUTINE_CHANGE,
+    };
   if (!first)
     return {
       state: 'pending',
@@ -263,11 +281,13 @@ export function verifyReviewRecord(
   };
 }
 
+export const ROUTINE_CHANGE =
+  'Routine paths only (policy/risk-tiers.json): the required checks decide';
+
 export const APP_NOT_CONFIGURED = 'review App not configured (GRD-6.2)';
 
 /**
- * Whether the review-record App can be used yet. Until the owner creates it
- * (GRD-6.2), the check is skipped with a notice instead of failing every
+ * Whether the review-record App can be used yet. Until the owner creates it, the check is skipped with a notice instead of failing every
  * PR; once its id and key exist, verification enforces. The gate itself
  * never sets a status, so it can never report success.
  */
@@ -284,9 +304,17 @@ export function reviewAppGate(
 
 // ------------------------------------------------------------------- edges
 
+/** The tiers of the checkout that runs the verifier: main's, never the PR's. */
+export function loadRiskTiers(): RiskTiers {
+  const path = resolve(import.meta.dir, '../policy/risk-tiers.json');
+  return parseRiskTiers(
+    existsSync(path) ? readFileSync(path, 'utf8') : undefined,
+  );
+}
+
 export async function main(repository: string, prNumber: number) {
   const config = loadProjectConfig();
-  const rules = reviewRules(config);
+  const rules = reviewRules(config, loadRiskTiers());
   const { pr, comments } = fetchPullRequest(repository, prNumber);
   const ids = linkedPageIds([pr.body, ...comments], rules);
   const { records, unreadable } = await readRecords(ids, rules.driveId);

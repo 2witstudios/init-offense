@@ -56,7 +56,7 @@ export const elapse = async (testApp: TestApp, ...buckets: string[]) => {
  * past `max` and its key is still there (PEXPIRE answers 0 for a key that
  * expired). A window that elapsed while a loaded machine was still setting
  * up reads as not saturated, so the caller saturates again instead of
- * holding open a window that never filled (ISSUE-281).
+ * holding open a window that never filled.
  */
 export const holdOpenIfSaturated = async (
   testApp: TestApp,

@@ -1,11 +1,11 @@
 /**
- * AUTH-7.7's alert thresholds, snapshot shape and pure evaluation. Reading
+ * The alert thresholds, snapshot shape and pure evaluation. Reading
  * the snapshot from Redis lives in `alert-snapshot.ts`.
  */
 export const MINUTE_MS = 60_000;
 
 /**
- * The AUTH-7.7 alert thresholds, named once so `evaluateAlerts` and its
+ * The alert thresholds, named once so `evaluateAlerts` and its
  * tests read the same numbers the runbook documents
  * (`docs/operations/auth-delivery.md`).
  */
@@ -17,8 +17,8 @@ export const ALERT_THRESHOLDS = {
   auth5xxRate: 0.01,
   retentionMissedMs: 2 * 60 * MINUTE_MS,
   /**
-   * ISSUE-220: handed-off auth mail work shed past its bound (512 holding
-   * a slot, 64 waiting; DEC-73, DEC-76) over the trailing window. A
+   * Handed-off auth mail work shed past its bound (512 holding
+   * a slot, 64 waiting) over the trailing window. A
    * saturated minute with some real sign-in traffic can shed a stray task,
    * so it fires on a sustained count, 20 in 10 minutes, well below what any
    * flood that fills the bound sheds (every request past the 576 held or
@@ -27,7 +27,7 @@ export const ALERT_THRESHOLDS = {
   mailShedWindowMinutes: 10,
   mailShedCount: 20,
   /**
-   * AUTH-3.10: magic-link requests denied for their network (IPv6 /56 or
+   * Magic-link requests denied for their network (IPv6 /56 or
    * /48, IPv4 /24) over the trailing window. A network over its limit is
    * already refused, so this is for operators to see a flood, not to stop
    * it: 300 in 10 minutes is more than a busy shared network trips by
@@ -42,8 +42,7 @@ export type AlertSnapshot = {
   readonly nowIso: string;
   /**
    * Whether the Redis-backed markers below were read. `unreachable` leaves
-   * them at their empty values, which `evaluateAlerts` then ignores
-   * (ISSUE-191).
+   * them at their empty values, which `evaluateAlerts` then ignores.
    */
   readonly redisState: 'read' | 'unreachable';
   readonly storageUnavailableSinceIso: string | null;
@@ -55,12 +54,12 @@ export type AlertSnapshot = {
     readonly windowMinutes: number;
   };
   readonly retentionLastSuccessIso: string | null;
-  /** `auth.mail.shed` events over the trailing window (ISSUE-220). */
+  /** `auth.mail.shed` events over the trailing window. */
   readonly mailShed: {
     readonly count: number;
     readonly windowMinutes: number;
   };
-  /** `auth.rate_limit.network_denied` events over the trailing window (AUTH-3.10). */
+  /** `auth.rate_limit.network_denied` events over the trailing window. */
   readonly networkDenied: {
     readonly count: number;
     readonly windowMinutes: number;
@@ -200,11 +199,11 @@ const ALERT_CHECKS: readonly AlertCheck[] = [
   checkNetworkLimited,
 ];
 
-/** The one check whose state this process keeps without Redis (ISSUE-191). */
+/** The one check whose state this process keeps without Redis. */
 const IN_PROCESS_CHECKS: readonly AlertCheck[] = [checkLimiterUnavailable];
 
 /**
- * AUTH-7.7's four alert conditions, evaluated from a snapshot the caller
+ * The four alert conditions, evaluated from a snapshot the caller
  * already read (`readAlertSnapshot` in `alert-snapshot.ts`). Pure: every threshold and duration
  * decision is a function of the inputs, so this is fully testable without
  * Redis, a clock, or the network.

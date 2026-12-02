@@ -7,7 +7,7 @@ import { createTestApp, type TestApp } from './fixtures';
 import { CLIENT_IP_HEADER } from '../src/features/auth/client-ip';
 
 /**
- * The residual ADR 0025 records against DEC-41 (ISSUE-185, DEC-76): a real
+ * The residual ADR 0025 records against a real
  * send holds its handed-off slot for a provider round trip, and a dropped
  * sign-up frees its slot in milliseconds. That difference can be seen only
  * through shedding, and shedding happens only once the whole occupancy
@@ -19,7 +19,7 @@ import { CLIENT_IP_HEADER } from '../src/features/auth/client-ip';
  * target's own work fills it; in production it takes a flood holding all
  * AFTER_RESPONSE_MAX_RUNNING slots (ADR 0025 gives the rate).
  *
- * No step waits on elapsed time (ISSUE-280). The provider round trip is a
+ * No step waits on elapsed time. The provider round trip is a
  * latch the test holds until the canary is decided: a real send holds its
  * slot for exactly that long however loaded the machine is, and a dropped
  * sign-up has released its slot before the canary is sent. The admit-or-shed

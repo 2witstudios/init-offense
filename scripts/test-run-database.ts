@@ -1,6 +1,5 @@
 /**
- * The effectful half of one integration run's own database (ADR 0034,
- * ISSUE-238): sweep the databases dead runs left, make and migrate this
+ * The effectful half of one integration run's own database (ADR 0034): sweep the databases dead runs left, make and migrate this
  * run's, hand its URL to the work, and always drop it afterwards. The
  * runner's single admin connection holds the run's liveness lock for the
  * whole call, so a run killed anywhere in it leaves a database the next
@@ -24,13 +23,13 @@ const withDatabase = (url: string, database: string): string => {
 };
 
 /**
- * Watches a suite process while it runs (ISSUE-250): every `pollMs` it asks
+ * Watches a suite process while it runs: every `pollMs` it asks
  * whether the run's liveness lock is gone (Postgres cut the runner's
  * connection and Bun reconnected without it). A lost lock kills the suite at
  * once, because a concurrent run's sweep could otherwise take the database
  * out from under it, and reports `lost`; the run then fails loudly. Checked
  * once more after the suite exits, so a lock lost at the very end still fails.
- * A run that outlasts `maxRunMs` (the bound its own sweep protects, ISSUE-272)
+ * A run that outlasts `maxRunMs` (the bound its own sweep protects)
  * is killed and reported `timeout`, so no run is ever longer than the bound
  * a concurrent sweep uses to tell a hung orphan from a live run.
  */

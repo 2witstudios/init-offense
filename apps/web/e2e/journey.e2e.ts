@@ -45,8 +45,7 @@ test('anonymous visits are sent to sign-in and the whole loop ends on the protec
   // Recoverable errors: invalid, then a name someone else already owns.
   // The other account only has to own a name, so it signs up through the
   // real handlers without a second page: this page's own loop already walks
-  // the UI, and repeating it cost a third of the test on a loaded machine
-  // (ISSUE-204).
+  // the UI, and repeating it cost a third of the test on a loaded machine.
   const other = await page
     .context()
     .browser()!

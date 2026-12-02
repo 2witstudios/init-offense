@@ -6,7 +6,7 @@ import type { AuthDeliveryLedger, AuthEmailSender } from './mail-types';
 import { recipientKey } from './recipient-key';
 
 /**
- * ISSUE-54: every auth mail, required or best-effort, goes through this
+ * Every auth mail, required or best-effort, goes through this
  * one path, and it honours suppression before anything reaches the
  * transport. A ledger outage is a failed send (callers fail closed or log),
  * never an implicit allow.

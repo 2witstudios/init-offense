@@ -12,7 +12,7 @@ import { isUniqueViolation } from './unique-violation';
 export type EmailChangeCompletion = 'changed' | 'stale';
 
 /**
- * The auth area (ISSUE-8 AC1): Better Auth's own adapter plus Acme's
+ * The auth area: Better Auth's own adapter plus Acme's
  * email-change completion and three session-revocation operations. Drizzle
  * stays inside this module; callers receive the adapter as an opaque
  * capability, never a table or a transaction handle.
@@ -37,7 +37,7 @@ export const authOperations = ({
   return {
     authAdapter,
     /**
-     * RT-2.2 (plan revision 4.1, ADR 0032 §5): appends one `session.revoked`
+     * Appends one `session.revoked`
      * outbox row in its own short transaction, for a caller that has already
      * confirmed a session delete outside Acme's control (Better Auth's own
      * revoke endpoints). Never wraps the delete itself.
@@ -48,14 +48,14 @@ export const authOperations = ({
       );
     },
     /**
-     * ISSUE-99 (AUTH-5.6): the email change's final step, in one
+     * The email change's final step, in one
      * transaction. It moves the account from `email` to `newEmail` (marked
      * verified, since the caller just proved the new inbox) and deletes every
      * outstanding emailed sign-in link whose subject is the old address, so a
      * link mailed there before the change can neither sign in to the account
      * nor, once the address is free, sign up a new account there. The links
-     * are the rows whose identifier starts with `<signInPurpose>:` (the
-     * caller's emailed-link purpose prefix, ADR 0025) and whose JSON value
+     * are the rows whose identifier starts with `signInPrefix` (the
+     * caller's stored sign-in identifier prefix, ADR 0025) and whose JSON value
      * names the old address, compared case-insensitively. `stale`, changing
      * nothing, when the account no longer holds `email` or `newEmail` is
      * taken in the meantime (the unique index decides a race).
@@ -64,7 +64,7 @@ export const authOperations = ({
       readonly userId: string;
       readonly email: string;
       readonly newEmail: string;
-      readonly signInPurpose: string;
+      readonly signInPrefix: string;
     }): Promise<EmailChangeCompletion> {
       return instrumented(eventSink, 'completeEmailChange', async () => {
         try {
@@ -87,7 +87,7 @@ export const authOperations = ({
             await tx
               .delete(verifications)
               .where(
-                sql`case when starts_with(${verifications.identifier}, ${`${input.signInPurpose}:`}) then lower(${verifications.value}::jsonb ->> 'email') = lower(${input.email}) else false end`,
+                sql`case when starts_with(${verifications.identifier}, ${input.signInPrefix}) then lower(${verifications.value}::jsonb ->> 'email') = lower(${input.email}) else false end`,
               );
             return 'changed';
           });
@@ -98,13 +98,13 @@ export const authOperations = ({
       });
     },
     /**
-     * ISSUE-103: deletes the session `token` unless its account still holds
+     * Deletes the session `token` unless its account still holds
      * `email`, the address the sign-in that just created it proved, and
      * reports whether it did. One statement, run after that session's insert
      * has committed: an email change whose address switch committed first is
      * seen by this statement's snapshot, and one that commits later is
      * followed by its revoke-all, which the insert's user-row lock orders
-     * after the insert (ISSUE-22), so either way no session proved by the
+     * after the insert, so either way no session proved by the
      * old address outlives the change. The session has not yet reached its
      * client, so there is nothing to announce: no `session.revoked` append.
      */
@@ -140,7 +140,7 @@ export const authOperations = ({
       );
     },
     /**
-     * The one revoke-all (ISSUE-22, owner decision 2026-09-23): revokes
+     * The one revoke-all (owner decision 2026-09-23): revokes
      * every session for `userId` except `keepToken` (every session when it
      * is null), serialized in the database against session creation for
      * that user. It first takes the user row `FOR UPDATE`; every session
@@ -189,7 +189,7 @@ export const authOperations = ({
       );
     },
     /**
-     * Retention (AUTH-7.5): one bounded batch of session rows whose expiry
+     * Retention: one bounded batch of session rows whose expiry
      * is before the cutoff. `revokeOtherSessions` and
      * `revokeSessionUnlessAddressHeld` already delete a revoked session
      * immediately, so nothing "revoked" is ever left for this sweep to
@@ -208,7 +208,7 @@ export const authOperations = ({
       );
     },
     /**
-     * AUTH-7.6: the post-restore step. Unconditionally deletes every session
+     * The post-restore step. Unconditionally deletes every session
      * and verification row, run once against a freshly restored database
      * before it takes traffic, so a pre-restore session cookie or emailed
      * link can never authenticate against the restored copy. Unlike

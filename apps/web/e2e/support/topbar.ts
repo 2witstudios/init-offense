@@ -4,8 +4,8 @@ import { expect, type Page } from '@playwright/test';
  * From the first paint until `settle`, checks on every frame that the
  * topmost element at the centre of each topbar link named in `names` (its
  * aria-label, else its text) is that link: never a sidebar or rail layer
- * painted over the topbar (ISSUE-19), nor another topbar control laid over
- * it, as the search box once covered the logo on phones (ISSUE-67). Call
+ * painted over the topbar, nor another topbar control laid over
+ * it, as the search box once covered the logo on phones. Call
  * before the navigation it should watch.
  */
 export async function watchTopbarLinks(page: Page, names: readonly string[]) {

@@ -5,8 +5,8 @@ import { instanceSpawnOptions } from '../scripts/auth-load/two-instances';
 setupRitewayBun();
 
 /**
- * ISSUE-151: proves the real wiring `instance-process.ts` runs (not a copy
- * of its logic elsewhere) — the gap the ISSUE-150 real-process test left,
+ * Proves the real wiring `instance-process.ts` runs (not a copy
+ * of its logic elsewhere) — the gap the real-process test left,
  * since that test only exercised an inline reimplementation. Importing
  * this module never runs it: `wireInstanceLifecycle` only fires under
  * `import.meta.main`, which is false here.

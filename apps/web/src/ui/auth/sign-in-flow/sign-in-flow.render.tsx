@@ -25,7 +25,7 @@ const laterOf = (now: string, sentAt: string): string =>
   now > sentAt ? now : sentAt;
 
 /**
- * Where keyboard focus lands once a link answer has rendered (ISSUE-107):
+ * Where keyboard focus lands once a link answer has rendered:
  * back on the email field when refused, on the inbox step's heading when
  * sent. A signed-in page is on its way out, so it takes no focus.
  */

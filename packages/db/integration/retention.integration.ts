@@ -70,7 +70,7 @@ test("a batch deletes exactly its limit of its own rows, never another suite's, 
   // that reached them would take them first (the batch deletes oldest first).
   const other = `rt-${createId().slice(0, 10)}`;
   // Year 1, not 2001: other suites date rows in 2001, and a cutoff there
-  // makes this batch compete for them (ISSUE-255). Nothing else is this old,
+  // makes this batch compete for them. Nothing else is this old,
   // so the cutoff reaches only this test's rows.
   const at = '0001-01-01T00:00:00.000Z';
   const [deliveries] = tables.filter(

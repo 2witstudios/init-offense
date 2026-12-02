@@ -37,7 +37,7 @@ export type AfterResponseLimits = {
 };
 
 /**
- * Work that runs after the auth handler has produced its answer (ISSUE-185):
+ * Work that runs after the auth handler has produced its answer:
  * `around` runs one request and, once its handler has returned or thrown,
  * starts the work that request queued with `defer`. Work queued outside a
  * request (a direct `auth.api` call) starts at once, and the caller is still
@@ -47,7 +47,7 @@ export type AfterResponseLimits = {
  * `maxQueued` wait for a slot, and a piece arriving past both is shed
  * before it starts (so before any account lookup, whatever the address),
  * logged as `auth.mail.shed` with the backlog's size, and its unmailed
- * token expires unused (DEC-73). Its database steps go through `dbStep`,
+ * token expires unused. Its database steps go through `dbStep`,
  * at most `dbSteps` at once.
  *
  * `settled` resolves when every piece has finished, so a shutdown can wait

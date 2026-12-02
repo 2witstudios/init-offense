@@ -9,7 +9,7 @@ export type PasskeyEnrollment =
   | { readonly kind: 'unavailable' };
 
 /**
- * The seam AUTH-5.x fills with the real registration ceremony. Until then it
+ * The seam the real registration ceremony fills. Until then it
  * reports `unavailable`, and the offer says so: enrolling is never faked.
  */
 export type PasskeyEnrollmentSeam = {
@@ -46,8 +46,7 @@ const outcomeFor = (error: ClientError): PasskeyEnrollment => {
 };
 
 /**
- * Real WebAuthn registration behind the onboarding and settings offers
- * (AUTH-5.1). `supportsPasskeys` gates browsers without the API so they see
+ * Real WebAuthn registration behind the onboarding and settings offers. `supportsPasskeys` gates browsers without the API so they see
  * `unavailable` instead of a ceremony that can never start.
  */
 export function createPasskeyEnrollment({

@@ -1,0 +1,21 @@
+{
+  "routine": [
+    "apps/web/src/features/**",
+    "apps/web/src/ui/**",
+    "apps/web/src/app/(shell)/**",
+    "apps/web/e2e/**",
+    "packages/domain/src/**",
+    "scenarios/**"
+  ],
+  "protectedWithin": [
+    "**/auth/**",
+    "**/access/**",
+    "**/ops/**",
+    "**/legal/**",
+    "**/api/**",
+    "**/*auth*",
+    "**/*secret*",
+    "**/*token*",
+    "**/*consent*"
+  ]
+}
